@@ -1,0 +1,681 @@
+[
+  {
+    "name": "official_games",
+    "url": "https://m-league.jp/api/mleague/data?kind=games",
+    "requested_at": "2026-12-07T12:55:24.168912+00:00",
+    "http_status": 200,
+    "sha256": "14156d1ab805be8254345bfcc3a17a6f86b3befc7f7f77ab52378dd910684865"
+  },
+  {
+    "name": "portraits",
+    "url": "https://m-league.jp/team-player-assets.json",
+    "requested_at": "2026-12-07T12:55:25.566781+00:00",
+    "http_status": 200,
+    "sha256": "99f82e0b9ede1b93a2dc392c825321faa2c3059edb38d0ce2c38e31fabf9b7f4"
+  },
+  {
+    "name": "team_drivens",
+    "url": "https://m-league.jp/api/mleague/team?slug=drivens",
+    "requested_at": "2026-12-07T12:55:26.140112+00:00",
+    "http_status": 200,
+    "sha256": "5c72fe666c14cd1a4531734baff95095e677789c6a92b70dbf89a899a4c7cf04"
+  },
+  {
+    "name": "team_furinkazan",
+    "url": "https://m-league.jp/api/mleague/team?slug=furinkazan",
+    "requested_at": "2026-12-07T12:55:26.669565+00:00",
+    "http_status": 200,
+    "sha256": "0cd67f7acc2c84d8d88baec3963939d4d78bed422548b334305e311f4923f671"
+  },
+  {
+    "name": "team_fightclub",
+    "url": "https://m-league.jp/api/mleague/team?slug=fightclub",
+    "requested_at": "2026-12-07T12:55:27.363034+00:00",
+    "http_status": 200,
+    "sha256": "41a8b122cb65e03dda1f215f1df398a3475c46fb9c9b38209ac5a4ea390d351c"
+  },
+  {
+    "name": "team_abemas",
+    "url": "https://m-league.jp/api/mleague/team?slug=abemas",
+    "requested_at": "2026-12-07T12:55:27.889448+00:00",
+    "http_status": 200,
+    "sha256": "cf76ac7d44e5acbda5bfa9e537cdcfb73076cc933be5b14da83606d71d74931c"
+  },
+  {
+    "name": "team_phoenix",
+    "url": "https://m-league.jp/api/mleague/team?slug=phoenix",
+    "requested_at": "2026-12-07T12:55:28.448829+00:00",
+    "http_status": 200,
+    "sha256": "4e52e79dfaf4f8b7214800c85e957e1c09ebc3db5a32ab1e2266e78c4d0d15fe"
+  },
+  {
+    "name": "team_raiden",
+    "url": "https://m-league.jp/api/mleague/team?slug=raiden",
+    "requested_at": "2026-12-07T12:55:28.978420+00:00",
+    "http_status": 200,
+    "sha256": "da5acdea98bbe1f35be34b80ea3be4ca08271c0bcc2eeeb3a4eed991601c5888"
+  },
+  {
+    "name": "team_pirates",
+    "url": "https://m-league.jp/api/mleague/team?slug=pirates",
+    "requested_at": "2026-12-07T12:55:29.535248+00:00",
+    "http_status": 200,
+    "sha256": "f4cf2daf14210bf4a7b605837838ccc187c00fea51f0549ac79635f56607694e"
+  },
+  {
+    "name": "team_sakuraknights",
+    "url": "https://m-league.jp/api/mleague/team?slug=sakuraknights",
+    "requested_at": "2026-12-07T12:55:30.068983+00:00",
+    "http_status": 200,
+    "sha256": "73a4464336b152e67a951d17ed222bc05cd258cdb74b4a72f68404475babd203"
+  },
+  {
+    "name": "team_beast",
+    "url": "https://m-league.jp/api/mleague/team?slug=beast",
+    "requested_at": "2026-12-07T12:55:30.603353+00:00",
+    "http_status": 200,
+    "sha256": "862976cd0196455c884c7bc39de97af8de6f4c2affd0f6fb04a21d04c8997b78"
+  },
+  {
+    "name": "team_jets",
+    "url": "https://m-league.jp/api/mleague/team?slug=jets",
+    "requested_at": "2026-12-07T12:55:31.174135+00:00",
+    "http_status": 200,
+    "sha256": "e47d041c60f987bd3f15058bda878adcb311f8dcd7d6dd6e730e7af8e4ec7a3d"
+  },
+  {
+    "name": "series",
+    "url": "https://api.abema.io/v1/video/series/444-1",
+    "requested_at": "2026-12-07T12:55:31.759620+00:00",
+    "http_status": 200,
+    "sha256": "f7f51545d68a04d9fff417e496c5617ba0f779dd9ff050dc9ea7daf8ef9fe709"
+  },
+  {
+    "name": "programs_0",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=0&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:32.750897+00:00",
+    "http_status": 200,
+    "sha256": "0bdd5d7b4751125d18fe093a7652e23a75104e27b015b4dee6d189277f8227aa"
+  },
+  {
+    "name": "programs_100",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=100&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:33.338438+00:00",
+    "http_status": 200,
+    "sha256": "8e6b03d93516abdd000b58448343bebc8a0f1c8c604434edea8a9f0d273e2dcc"
+  },
+  {
+    "name": "programs_200",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=200&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:33.961421+00:00",
+    "http_status": 200,
+    "sha256": "a49dbbbdf73dbd5ade0d3af73d66ef2ed2eb8f8a0f1a609243f7e08a0012e178"
+  },
+  {
+    "name": "programs_300",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=300&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:34.751080+00:00",
+    "http_status": 200,
+    "sha256": "ae9c3020884eb7c8d3dac2290498e859c6626cff432f90dfba52bd8ff2e0f5ad"
+  },
+  {
+    "name": "programs_400",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=400&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:35.326847+00:00",
+    "http_status": 200,
+    "sha256": "7c32793087e9887b6a34c367be673cb024f45ff993b25035ee3d4ab274b89ff0"
+  },
+  {
+    "name": "programs_500",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=500&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:35.914044+00:00",
+    "http_status": 200,
+    "sha256": "dd4d39fe9c9744a3940a672f4edff94617798ff6b110d2a6fe9dbe66945ce4d6"
+  },
+  {
+    "name": "programs_600",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=600&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:36.726568+00:00",
+    "http_status": 200,
+    "sha256": "5be30a9d94c1ea1266d842d5a45f06ba9177b72d1cda6fd0d1a5eb643c40fafa"
+  },
+  {
+    "name": "programs_700",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=700&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:37.441060+00:00",
+    "http_status": 200,
+    "sha256": "bf20d1c354ab64bf932fdc14c27e8930375b3b11a7ad58bea0e1d1a0e5cf32ad"
+  },
+  {
+    "name": "programs_800",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=800&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:38.066831+00:00",
+    "http_status": 200,
+    "sha256": "02ecfea507d9f7c752fe6c321f47869054eb384143bf783d0a2cd331bcbe58dd"
+  },
+  {
+    "name": "programs_900",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=900&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:38.878653+00:00",
+    "http_status": 200,
+    "sha256": "eecc239b3b89a54a4f7e9651a8ab44265997f180e7b065c3ae8415fe52485e50"
+  },
+  {
+    "name": "programs_repeat",
+    "url": "https://api.abema.io/v1/video/series/444-1/programs?seriesVersion=1796647707470587262&seasonId=444-1_s90&offset=0&limit=100&order=seq",
+    "requested_at": "2026-12-07T12:55:39.470961+00:00",
+    "http_status": 200,
+    "sha256": "0bdd5d7b4751125d18fe093a7652e23a75104e27b015b4dee6d189277f8227aa"
+  },
+  {
+    "name": "episode_444-1_s90_p169",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p169",
+    "requested_at": "2026-12-07T12:55:39.915650+00:00",
+    "http_status": 200,
+    "sha256": "98a76f0f228d8e882fc03ff893dd6a74e7228bf0cc026e4361c886a002515e2d"
+  },
+  {
+    "name": "episode_444-1_s90_p170",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p170",
+    "requested_at": "2026-12-07T12:55:40.828232+00:00",
+    "http_status": 200,
+    "sha256": "bbcf6f610f2b3d8ed6d6926a64dbe2ed03a60cb9d6293d8c394c7a3658571e06"
+  },
+  {
+    "name": "episode_444-1_s90_p171",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p171",
+    "requested_at": "2026-12-07T12:55:41.569711+00:00",
+    "http_status": 200,
+    "sha256": "326cc44f0dbb96c8714d5bfe47ab77b7f76da1eeb142b53590e68bd44e3c5ac1"
+  },
+  {
+    "name": "episode_444-1_s90_p172",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p172",
+    "requested_at": "2026-12-07T12:55:42.490205+00:00",
+    "http_status": 200,
+    "sha256": "eef445af21e6cab0e842c36db4147f59ad9ec4959ccc61376765930184a085f4"
+  },
+  {
+    "name": "episode_444-1_s90_p173",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p173",
+    "requested_at": "2026-12-07T12:55:43.197622+00:00",
+    "http_status": 200,
+    "sha256": "fcde3799109648c65902594fcad1554f5b57a445c4e3623161a72cfe140d83c4"
+  },
+  {
+    "name": "episode_444-1_s90_p174",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p174",
+    "requested_at": "2026-12-07T12:55:43.930446+00:00",
+    "http_status": 200,
+    "sha256": "0763b7a80260e3242d65491b20c42fbafcf1c5f8122d457a1b5b44ad53a27515"
+  },
+  {
+    "name": "episode_444-1_s90_p175",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p175",
+    "requested_at": "2026-12-07T12:55:44.667440+00:00",
+    "http_status": 200,
+    "sha256": "1f9774d7efff28b0c7cd36b236c7534a8e91ff540e08b9f61de232611e5ba698"
+  },
+  {
+    "name": "episode_444-1_s90_p176",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p176",
+    "requested_at": "2026-12-07T12:55:45.396483+00:00",
+    "http_status": 200,
+    "sha256": "3e2be68ae5a7ef6634466930a8f338dfdbc011d7c796803135c545f9c6e7e149"
+  },
+  {
+    "name": "episode_444-1_s90_p177",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p177",
+    "requested_at": "2026-12-07T12:55:46.157832+00:00",
+    "http_status": 200,
+    "sha256": "58709145d1196c6072f5080466baf2643f6a167e8cffd9493cab32cf48979152"
+  },
+  {
+    "name": "episode_444-1_s90_p178",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p178",
+    "requested_at": "2026-12-07T12:55:46.755557+00:00",
+    "http_status": 200,
+    "sha256": "e705057297ff302de3462b9fcd261ea76481ebc72605f3ee1073fb22fa68069d"
+  },
+  {
+    "name": "episode_444-1_s90_p179",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p179",
+    "requested_at": "2026-12-07T12:55:47.358286+00:00",
+    "http_status": 200,
+    "sha256": "c66981efd324798060699dfb356d9749e066517c4086637f2286404f3351cd3a"
+  },
+  {
+    "name": "episode_444-1_s90_p180",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p180",
+    "requested_at": "2026-12-07T12:55:48.286373+00:00",
+    "http_status": 200,
+    "sha256": "ed200c0764e15c54bc55e5011ed706ac24bd1394a18959d53ad1f3bc727f21e7"
+  },
+  {
+    "name": "episode_444-1_s90_p181",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p181",
+    "requested_at": "2026-12-07T12:55:49.041079+00:00",
+    "http_status": 200,
+    "sha256": "9f62691e99d2aff0948057d1be493533315b3de6c594ff9bb1b4ff6d27be0995"
+  },
+  {
+    "name": "episode_444-1_s90_p182",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p182",
+    "requested_at": "2026-12-07T12:55:49.772070+00:00",
+    "http_status": 200,
+    "sha256": "c601e81691cc2dbe13d500506cc773a54713ed2a3df336a38c2e70bc4a2afc2a"
+  },
+  {
+    "name": "episode_444-1_s90_p183",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p183",
+    "requested_at": "2026-12-07T12:55:50.407253+00:00",
+    "http_status": 200,
+    "sha256": "25b66f47008f307a0425e0577c26a26f5f6456bf0a0fd59bb091c0668355d200"
+  },
+  {
+    "name": "episode_444-1_s90_p184",
+    "url": "https://api.abema.io/v1/video/programs/444-1_s90_p184",
+    "requested_at": "2026-12-07T12:55:51.133666+00:00",
+    "http_status": 200,
+    "sha256": "fc3e29a587bac2e76eb2e98deeb6ca297c539de518ab8aca154b70cab547a3e1"
+  },
+  {
+    "name": "timetable",
+    "url": "https://api.abema.io/v1/timetable/dataSet?debug=false",
+    "requested_at": "2026-12-07T12:55:52.165591+00:00",
+    "http_status": 200,
+    "sha256": "d7ae3c409961bed9833cc81b2af95249ee05faf0b4269d735fa5ba0d9fdebe9f"
+  },
+  {
+    "name": "x",
+    "url": "https://x.com/m_league_",
+    "requested_at": "2026-12-07T12:55:53.792239+00:00",
+    "http_status": 200,
+    "sha256": "257cb83e0c504923ad5fde3c975544a04218eecd0ed0a1e67d9e81db049421bd"
+  },
+  {
+    "name": "mynavi",
+    "url": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+    "requested_at": "2026-12-07T12:55:54.792481+00:00",
+    "http_status": 200,
+    "sha256": "a212ed119d6359eb6b0cb81fd27916281b38c58b13d883a1580a0d8b8a06cf43"
+  },
+  {
+    "name": "watch_L001_S025_0045_01A",
+    "url": "https://mj-news.net/mleague/games/2026-11-30-a1",
+    "requested_at": "2026-12-07T12:55:55.571849+00:00",
+    "http_status": 200,
+    "sha256": "6d903059ed9b8a199963136795d58b2be668906b4553b27630152497288ecc76"
+  },
+  {
+    "name": "watch_L001_S025_0045_01B",
+    "url": "https://mj-news.net/mleague/games/2026-11-30-b1",
+    "requested_at": "2026-12-07T12:55:56.325571+00:00",
+    "http_status": 200,
+    "sha256": "9f6bcb452d13faf3b8d1539ee78a885b9cb14dc5144b30ff8d63482383d3bb67"
+  },
+  {
+    "name": "watch_L001_S025_0045_02A",
+    "url": "https://mj-news.net/mleague/games/2026-11-30-a2",
+    "requested_at": "2026-12-07T12:55:56.972583+00:00",
+    "http_status": 200,
+    "sha256": "c003ca68574375b41bab905ce541cf933603a9393cacacd6d03725c723993b4e"
+  },
+  {
+    "name": "watch_L001_S025_0045_02B",
+    "url": "https://mj-news.net/mleague/games/2026-11-30-b2",
+    "requested_at": "2026-12-07T12:55:57.740711+00:00",
+    "http_status": 200,
+    "sha256": "c60e55b413814da9a133d9e3e33d143f8201a0e54fb12e4130b6fe8bcab3c54f"
+  },
+  {
+    "name": "watch_L001_S025_0046_01A",
+    "url": "https://mj-news.net/mleague/games/2026-12-01-a1",
+    "requested_at": "2026-12-07T12:55:58.434914+00:00",
+    "http_status": 200,
+    "sha256": "4a38b30d5a94200dde970861c05664366e009811d31291a638959d37dc74ab7e"
+  },
+  {
+    "name": "watch_L001_S025_0046_01B",
+    "url": "https://mj-news.net/mleague/games/2026-12-01-b1",
+    "requested_at": "2026-12-07T12:55:59.508469+00:00",
+    "http_status": 200,
+    "sha256": "635abad1fb529c58f42d2421d1547843059f2ea32d7b38f19cac21798e3e32ce"
+  },
+  {
+    "name": "watch_L001_S025_0046_02A",
+    "url": "https://mj-news.net/mleague/games/2026-12-01-a2",
+    "requested_at": "2026-12-07T12:56:00.177697+00:00",
+    "http_status": 200,
+    "sha256": "185e5a5f8b6b87bde493036815ebca4413b3cede2d458a62d55b522bcdbe63bc"
+  },
+  {
+    "name": "watch_L001_S025_0046_02B",
+    "url": "https://mj-news.net/mleague/games/2026-12-01-b2",
+    "requested_at": "2026-12-07T12:56:00.852483+00:00",
+    "http_status": 200,
+    "sha256": "9188332315f245dce6ddd0314de6827a1971d20eb098c3d824862416e21eae57"
+  },
+  {
+    "name": "watch_L001_S025_0047_01A",
+    "url": "https://mj-news.net/mleague/games/2026-12-03-a1",
+    "requested_at": "2026-12-07T12:56:01.513952+00:00",
+    "http_status": 200,
+    "sha256": "61404fc747aaf6e02bac88b58f61dcc1bec27998675ce0af1848643a472200ba"
+  },
+  {
+    "name": "watch_L001_S025_0047_01B",
+    "url": "https://mj-news.net/mleague/games/2026-12-03-b1",
+    "requested_at": "2026-12-07T12:56:02.208568+00:00",
+    "http_status": 200,
+    "sha256": "c0ef6ab6a2c4743e47eda6cf6657469513e847270c4e516d49cf42b2ab778621"
+  },
+  {
+    "name": "watch_L001_S025_0047_02A",
+    "url": "https://mj-news.net/mleague/games/2026-12-03-a2",
+    "requested_at": "2026-12-07T12:56:02.834894+00:00",
+    "http_status": 200,
+    "sha256": "ced25449268eaf8fb3bb83a56c9f87ff13154e363b7060f6cc6fccf08797f6ca"
+  },
+  {
+    "name": "watch_L001_S025_0047_02B",
+    "url": "https://mj-news.net/mleague/games/2026-12-03-b2",
+    "requested_at": "2026-12-07T12:56:03.527259+00:00",
+    "http_status": 200,
+    "sha256": "d7c6ff6dee82d08c8b779263ed25f23b9408cc3d0f43b0ba8bd915175f5bae9f"
+  },
+  {
+    "name": "watch_L001_S025_0048_01A",
+    "url": "https://mj-news.net/mleague/games/2026-12-04-a1",
+    "requested_at": "2026-12-07T12:56:04.180429+00:00",
+    "http_status": 200,
+    "sha256": "3ff72caa61e192b92ddbb28aede7ad29f0efea352e8f97292e8d4036bfb0dd70"
+  },
+  {
+    "name": "watch_L001_S025_0048_01B",
+    "url": "https://mj-news.net/mleague/games/2026-12-04-b1",
+    "requested_at": "2026-12-07T12:56:05.937270+00:00",
+    "http_status": 200,
+    "sha256": "f15e901871c8803c5426d1ba521e81752624ca44223bdb21546b7036fe7af3bf"
+  },
+  {
+    "name": "watch_L001_S025_0048_02A",
+    "url": "https://mj-news.net/mleague/games/2026-12-04-a2",
+    "requested_at": "2026-12-07T12:56:07.439612+00:00",
+    "http_status": 200,
+    "sha256": "6dfb1dfba4ee04ea0772cd2ae62df7009b0bcdf2eb1fdcf599c220eec73bae19"
+  },
+  {
+    "name": "watch_L001_S025_0048_02B",
+    "url": "https://mj-news.net/mleague/games/2026-12-04-b2",
+    "requested_at": "2026-12-07T12:56:08.114557+00:00",
+    "http_status": 200,
+    "sha256": "daac109f85a4cbcfc573255b784cdc5a0ac1855dae024bd9333869619b676ff4"
+  },
+  {
+    "name": "watch_L001_S025_0049_01A",
+    "url": "https://mj-news.net/mleague/games/2026-12-07-a1",
+    "requested_at": "2026-12-07T12:56:08.835117+00:00",
+    "http_status": 200,
+    "sha256": "6e76af60877557bc9225c460d187425e878418f04bf8ee18064243b0d6839b22"
+  },
+  {
+    "name": "watch_L001_S025_0049_01B",
+    "url": "https://mj-news.net/mleague/games/2026-12-07-b1",
+    "requested_at": "2026-12-07T12:56:09.552697+00:00",
+    "http_status": 200,
+    "sha256": "da4769a7cc225d10f72c2c0ef75e1c9e29a3191f5102f22ded048b74f83f89cb"
+  },
+  {
+    "name": "watch_L001_S025_0049_02A",
+    "url": "https://mj-news.net/mleague/games/2026-12-07-a2",
+    "requested_at": "2026-12-07T12:56:10.226359+00:00",
+    "http_status": 200,
+    "sha256": "9c281993202cce6c3672cfb29c9814a863ed68d43da20bceb444acc9c8d0742c"
+  },
+  {
+    "name": "watch_L001_S025_0049_02B",
+    "url": "https://mj-news.net/mleague/games/2026-12-07-b2",
+    "requested_at": "2026-12-07T12:56:11.496589+00:00",
+    "http_status": 200,
+    "sha256": "1340f056ad3c2a9c81d79f2b28cd93b702192d89e6fff62263ecb6b4a2787bb9"
+  },
+  {
+    "name": "page_8ZgAnnsHF9AQr3",
+    "url": "https://abema.tv/channels/mahjong-2/slots/8ZgAnnsHF9AQr3",
+    "requested_at": "2026-12-07T12:56:12.122730+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_8fry2Gb19ah3Qs",
+    "url": "https://abema.tv/channels/mahjong-2/slots/8fry2Gb19ah3Qs",
+    "requested_at": "2026-12-07T12:56:13.018729+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_8fry3AbALqxfTD",
+    "url": "https://abema.tv/channels/mahjong-2/slots/8fry3AbALqxfTD",
+    "requested_at": "2026-12-07T12:56:13.845376+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_8jGpdceZ9w7eqV",
+    "url": "https://abema.tv/channels/mahjong-2/slots/8jGpdceZ9w7eqV",
+    "requested_at": "2026-12-07T12:56:14.718232+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_8jGpdvXWA3BbRy",
+    "url": "https://abema.tv/channels/mahjong-2/slots/8jGpdvXWA3BbRy",
+    "requested_at": "2026-12-07T12:56:15.627418+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_91ZoJ9YbUudaRm",
+    "url": "https://abema.tv/channels/mahjong-2/slots/91ZoJ9YbUudaRm",
+    "requested_at": "2026-12-07T12:56:16.677948+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_9rEvQ8pBWFbMgB",
+    "url": "https://abema.tv/channels/mahjong-2/slots/9rEvQ8pBWFbMgB",
+    "requested_at": "2026-12-07T12:56:17.487363+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_9rEvRLnDvsxjbD",
+    "url": "https://abema.tv/channels/mahjong-2/slots/9rEvRLnDvsxjbD",
+    "requested_at": "2026-12-07T12:56:18.514605+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_Ah7radqJPRxiPh",
+    "url": "https://abema.tv/channels/mahjong-2/slots/Ah7radqJPRxiPh",
+    "requested_at": "2026-12-07T12:56:19.431749+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_8jGpaamAVPBzFZ",
+    "url": "https://abema.tv/channels/mahjong/slots/8jGpaamAVPBzFZ",
+    "requested_at": "2026-12-07T12:56:20.757131+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_8jGpd1Z3ucnS2B",
+    "url": "https://abema.tv/channels/mahjong/slots/8jGpd1Z3ucnS2B",
+    "requested_at": "2026-12-07T12:56:22.119255+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_91ZoJkXs8orWeb",
+    "url": "https://abema.tv/channels/mahjong/slots/91ZoJkXs8orWeb",
+    "requested_at": "2026-12-07T12:56:23.367934+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_91ZoKMx3F2YXhH",
+    "url": "https://abema.tv/channels/mahjong/slots/91ZoKMx3F2YXhH",
+    "requested_at": "2026-12-07T12:56:24.566769+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_9rEvRMV3iMgwc3",
+    "url": "https://abema.tv/channels/mahjong/slots/9rEvRMV3iMgwc3",
+    "requested_at": "2026-12-07T12:56:25.747149+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_9rEvTAoiEZ6eaj",
+    "url": "https://abema.tv/channels/mahjong/slots/9rEvTAoiEZ6eaj",
+    "requested_at": "2026-12-07T12:56:26.969657+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_ARNd755BKuD8Ph",
+    "url": "https://abema.tv/channels/mahjong/slots/ARNd755BKuD8Ph",
+    "requested_at": "2026-12-07T12:56:28.134345+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_ARNd7NkScLiy9R",
+    "url": "https://abema.tv/channels/mahjong/slots/ARNd7NkScLiy9R",
+    "requested_at": "2026-12-07T12:56:29.458012+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_DjHRzWuWa522MD",
+    "url": "https://abema.tv/channels/mahjong/slots/DjHRzWuWa522MD",
+    "requested_at": "2026-12-07T12:56:33.228476+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p169",
+    "url": "https://abema.tv/video/episode/444-1_s90_p169",
+    "requested_at": "2026-12-07T12:56:36.978509+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p170",
+    "url": "https://abema.tv/video/episode/444-1_s90_p170",
+    "requested_at": "2026-12-07T12:56:40.905218+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p171",
+    "url": "https://abema.tv/video/episode/444-1_s90_p171",
+    "requested_at": "2026-12-07T12:56:42.170133+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p172",
+    "url": "https://abema.tv/video/episode/444-1_s90_p172",
+    "requested_at": "2026-12-07T12:56:43.427968+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p173",
+    "url": "https://abema.tv/video/episode/444-1_s90_p173",
+    "requested_at": "2026-12-07T12:56:44.954214+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p174",
+    "url": "https://abema.tv/video/episode/444-1_s90_p174",
+    "requested_at": "2026-12-07T12:56:46.314334+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p175",
+    "url": "https://abema.tv/video/episode/444-1_s90_p175",
+    "requested_at": "2026-12-07T12:56:47.894469+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p176",
+    "url": "https://abema.tv/video/episode/444-1_s90_p176",
+    "requested_at": "2026-12-07T12:56:49.241921+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p177",
+    "url": "https://abema.tv/video/episode/444-1_s90_p177",
+    "requested_at": "2026-12-07T12:56:53.163610+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p178",
+    "url": "https://abema.tv/video/episode/444-1_s90_p178",
+    "requested_at": "2026-12-07T12:56:56.941319+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p179",
+    "url": "https://abema.tv/video/episode/444-1_s90_p179",
+    "requested_at": "2026-12-07T12:57:00.978160+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p180",
+    "url": "https://abema.tv/video/episode/444-1_s90_p180",
+    "requested_at": "2026-12-07T12:57:04.786674+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p181",
+    "url": "https://abema.tv/video/episode/444-1_s90_p181",
+    "requested_at": "2026-12-07T12:57:06.089053+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p182",
+    "url": "https://abema.tv/video/episode/444-1_s90_p182",
+    "requested_at": "2026-12-07T12:57:07.340775+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p183",
+    "url": "https://abema.tv/video/episode/444-1_s90_p183",
+    "requested_at": "2026-12-07T12:57:08.591088+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  },
+  {
+    "name": "page_444-1_s90_p184",
+    "url": "https://abema.tv/video/episode/444-1_s90_p184",
+    "requested_at": "2026-12-07T12:57:10.160057+00:00",
+    "http_status": 200,
+    "sha256": "e5b9b77c8f3fb0267f34bcdd4ba240ace0c183a6a2f3f94bba163e6a1d1a1f55"
+  }
+]

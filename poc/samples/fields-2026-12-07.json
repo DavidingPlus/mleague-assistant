@@ -1,0 +1,189 @@
+{
+  "series": {
+    "id": "str",
+    "genre": [
+      "id",
+      "name",
+      "subGenres"
+    ],
+    "title": "str",
+    "content": "str",
+    "seasons": "list",
+    "orderedSeasons": "list",
+    "copyrights": "list",
+    "label": [
+      "someFree"
+    ],
+    "version": "str",
+    "imageUpdatedAt": "int",
+    "programOrder": "str",
+    "sharedLink": [
+      "copy",
+      "line",
+      "twitter"
+    ],
+    "thumbComponent": [
+      "extension",
+      "filename",
+      "query",
+      "urlPrefix"
+    ],
+    "thumbPortraitComponent": [
+      "extension",
+      "filename",
+      "query",
+      "urlPrefix"
+    ],
+    "onDemandTypes": "list",
+    "freeBenefitTag": "str",
+    "contentPattern": "int",
+    "originalLogoURL": "str"
+  },
+  "program": {
+    "id": "str",
+    "series": [
+      "id",
+      "label",
+      "thumbComponent",
+      "thumbPortraitComponent",
+      "title"
+    ],
+    "season": [
+      "id",
+      "name",
+      "order",
+      "sequence",
+      "thumbComponent"
+    ],
+    "info": [
+      "duration"
+    ],
+    "providedInfo": [
+      "sceneThumbImgs",
+      "thumbImg"
+    ],
+    "episode": [
+      "content",
+      "number",
+      "title"
+    ],
+    "credit": [
+      "casts",
+      "copyrights",
+      "released"
+    ],
+    "mediaStatus": [],
+    "label": [],
+    "imageUpdatedAt": "int",
+    "endAt": "int",
+    "transcodeVersion": "str",
+    "sharedLink": [
+      "copy",
+      "line",
+      "twitter"
+    ],
+    "viewingPoint": [],
+    "download": [
+      "enable",
+      "retentionHours"
+    ],
+    "externalContent": [
+      "marks"
+    ],
+    "broadcastRegionPolicy": "int",
+    "timelineThumbComponent": [
+      "extension",
+      "urlPrefix"
+    ],
+    "terms": "list",
+    "episodeGroupId": "str",
+    "trialWatching": []
+  },
+  "episode": {
+    "id": "str",
+    "series": [
+      "id",
+      "label",
+      "thumbComponent",
+      "thumbPortraitComponent",
+      "title"
+    ],
+    "season": [
+      "id",
+      "name",
+      "order",
+      "sequence",
+      "thumbComponent"
+    ],
+    "genre": [
+      "id",
+      "name",
+      "subGenres"
+    ],
+    "info": [
+      "duration"
+    ],
+    "providedInfo": [
+      "sceneThumbImgs",
+      "thumbImg"
+    ],
+    "episode": [
+      "content",
+      "number",
+      "title"
+    ],
+    "credit": [
+      "casts",
+      "copyrights",
+      "released"
+    ],
+    "mediaStatus": [],
+    "label": [
+      "newest"
+    ],
+    "imageUpdatedAt": "int",
+    "endAt": "int",
+    "transcodeVersion": "str",
+    "sharedLink": [
+      "copy",
+      "line",
+      "twitter"
+    ],
+    "playback": [
+      "arin",
+      "dash",
+      "dashIPTV",
+      "hls"
+    ],
+    "viewingPoint": [
+      "suggestion"
+    ],
+    "nextProgramInfo": [
+      "broadcastRegionPolicy",
+      "endAt",
+      "imageUpdatedAt",
+      "programId",
+      "sceneThumbImages",
+      "terms",
+      "thumbImg",
+      "title"
+    ],
+    "download": [
+      "enable",
+      "retentionHours"
+    ],
+    "externalContent": [
+      "marks"
+    ],
+    "broadcastRegionPolicy": "int",
+    "timelineThumbComponent": [
+      "extension",
+      "urlPrefix"
+    ],
+    "terms": "list",
+    "episodeGroupId": "str",
+    "skipVmap": "bool",
+    "trialWatching": [],
+    "playbackMarkers": "list"
+  }
+}

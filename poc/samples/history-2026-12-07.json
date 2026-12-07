@@ -1,0 +1,108 @@
+{
+  "release": "20261205-0037-427eee44",
+  "published_at": "2026-12-05T00:38:53Z",
+  "asset_url": "https://github.com/konoui/m-league-game-db/releases/download/20261205-0037-427eee44/metadata.zip",
+  "asset_size": 22273194,
+  "sha256": "6db269380d0c6234e4ae5379b9cda5e4094db5782a99603f6be7f63f9f53bfac",
+  "http_status": null,
+  "year_mapping_last_date": "2026-12-04",
+  "matched_games": 16,
+  "checks": [
+    {
+      "match_id": "L001_S025_0045_01A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0045_02A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0045_01B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0045_02B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0046_01A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0046_02A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0046_01B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0046_02B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0047_01A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0047_02A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0047_01B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0047_02B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0048_01A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0048_02A",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0048_01B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    },
+    {
+      "match_id": "L001_S025_0048_02B",
+      "date_equal": true,
+      "round_equal": true,
+      "lineup_equal": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-name: Official JSON to Douyu
+name: Collect Viewing Data
 
 on:
   workflow_dispatch:
@@ -11,13 +11,13 @@ on:
 permissions:
   contents: read
 
-# Serialize this repository's probe runs; this cannot control other users of an egress IP.
+# Serialize this repository's collection runs; this cannot control other users of an egress IP.
 concurrency:
   group: douyu-metadata-probe
   cancel-in-progress: false
 
 jobs:
-  probe:
+  collect:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -48,13 +48,13 @@ jobs:
               output.write(f'date={day.isoformat()}\n')
 
       - name: Test matching and spoiler-safe output
-        run: python -m unittest discover -s poc -p 'test_*.py' -v
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
 
       - name: Collect and validate viewing data
         id: collect
         env:
           MATCH_DATE: ${{ steps.date.outputs.date }}
-        run: python poc/probe_douyu.py --date "$MATCH_DATE" --output poc/output/ci
+        run: python scripts/probe_douyu.py --date "$MATCH_DATE" --output scripts/output/ci
 
       - name: Show validation summary
         if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
@@ -64,12 +64,12 @@ jobs:
           import os
           from pathlib import Path
 
-          path = Path('poc/output/ci/summary.md')
+          path = Path('scripts/output/ci/summary.md')
           summary = path.read_text(encoding='utf-8') if path.exists() else 'No report generated; inspect collection logs and requests.json.\n'
           print(summary)
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
               output.write(summary)
-          report_path = Path('poc/output/ci/report.json')
+          report_path = Path('scripts/output/ci/report.json')
           if report_path.exists():
               report = json.loads(report_path.read_text(encoding='utf-8'))
               if report['collection']['warning_count']:
@@ -82,9 +82,9 @@ jobs:
         with:
           name: douyu-diagnostics-${{ steps.date.outputs.date }}-${{ github.run_attempt }}
           path: |
-            poc/output/ci/report.json
-            poc/output/ci/requests.json
-            poc/output/ci/summary.md
+            scripts/output/ci/report.json
+            scripts/output/ci/requests.json
+            scripts/output/ci/summary.md
           if-no-files-found: warn
           retention-days: 14
 
@@ -94,6 +94,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: douyu-viewing-${{ steps.date.outputs.date }}-${{ github.run_attempt }}
-          path: poc/output/ci/viewing.json
+          path: scripts/output/ci/viewing.json
           if-no-files-found: error
           retention-days: 14

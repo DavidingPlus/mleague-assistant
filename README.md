@@ -1,7 +1,7 @@
 # mleague-assistant
 一个专注于无剧透观赛体验的 M-League 赛事助手，提供赛事日程、出场阵容、直播入口及比赛回放链接。
 
-项目主体是 Vue 3 + TypeScript + Vite 单页应用，源码、静态资源和构建配置直接位于仓库根目录；`poc/` 提供数据采集验证，`docs/` 保存计划与实测记录。
+项目主体是 Vue 3 + TypeScript + Vite 单页应用，源码、静态资源和构建配置直接位于仓库根目录；`scripts/` 提供数据采集验证，`docs/` 保存计划与实测记录。
 
 ## 启动与构建
 
@@ -34,7 +34,7 @@ mleague-assistant/
 ├── pnpm-lock.yaml
 ├── tsconfig.json
 ├── vite.config.ts
-├── poc/                    # 数据采集实验、测试与样本
+├── scripts/                # 数据采集脚本、测试与样本
 ├── docs/                   # 计划、实测记录与历史证据
 └── .github/workflows/      # 手动数据采集验证
 ```
@@ -43,7 +43,7 @@ mleague-assistant/
 
 页面直接读取静态 JSON，不请求官网或斗鱼 API。
 
-- 内置 [viewing.json](public/viewing.json) 与仓库已有的 [验证样本](poc/samples/viewing-2026-12-08-douyu.json) 一致：36 场、12 个桌级录播分段；采集于北京时间 2026-12-08 10:50:33，官网快照为 10:34:45。这是本地 PoC 快照，未自动替换为新 CI 产物。
+- 内置 [viewing.json](public/viewing.json) 与仓库已有的 [验证样本](scripts/samples/viewing-2026-12-08-douyu.json) 一致：36 场、12 个桌级录播分段；采集于北京时间 2026-12-08 10:50:33，官网快照为 10:34:45。这是本地 PoC 快照，未自动替换为新 CI 产物。
 - 初始选择 JSON 的参考日。点击 12 月 7 日可查看已公布阵容与 A 桌录播分段；参考日 12 月 8 日展示待公布阵容与待确认入口。
 - 点击“导入 JSON”选择新的 CI `viewing.json`（最多 2 MB），直接在浏览器内读取，不上传文件。也可替换 `public/viewing.json` 后刷新。
 - 可切换日期、筛选 A/B 桌。无比赛日期显示空状态。
@@ -69,13 +69,13 @@ mleague-assistant/
 
 后续计划由 GitHub Actions 在赛前、两场之间和赛后更新数据，校验并去剧透后发布 JSON 供前端读取。当前页面展示快照时间，名单暂未取得时显示待定；精确更新延迟测量不作为继续开发的前置条件。观看权限由所选平台按用户自己的网络和账户判断。
 
-手动 [Official JSON to Douyu 工作流](.github/workflows/probe.yml) 运行匹配测试及端到端 PoC。采集成功即可上传安全观赛 JSON，未开播及回放覆盖不足保留为待验证；补充主播搜索错误记为告警，主要来源错误和搜索限流仍阻断上传。操作方式见 [PoC 运行说明](poc/README.md#github-actions)；尚未配置定时更新或站点数据发布。
+手动 [Collect Viewing Data 工作流](.github/workflows/collect-viewing-data.yml) 运行匹配测试及端到端 PoC。采集成功即可上传安全观赛 JSON，未开播及回放覆盖不足保留为待验证；补充主播搜索错误记为告警，主要来源错误和搜索限流仍阻断上传。操作方式见 [采集脚本运行说明](scripts/README.md#github-actions)；尚未配置定时更新或站点数据发布。
 
 - [项目路线图](docs/roadmap.md)
 - [官网 JSON → 斗鱼实测结果](docs/douyu-results.md)
 - [本轮验证计划](docs/douyu-poc-plan.md)
 - [Phase 1 实测结果](docs/.archived/phase1/phase1-results.md)
 - [手动 CI 实测结果](docs/.archived/phase1/ci-results.md)
-- [PoC 环境与运行说明](poc/README.md)
+- [采集脚本环境与运行说明](scripts/README.md)
 
 本项目为非官方赛事助手。当前 PoC 输出元数据关联及候选，不等同于已核实所有转播授权、视频播放或逐场完整回放；具体覆盖和待验证项以本轮报告为准。

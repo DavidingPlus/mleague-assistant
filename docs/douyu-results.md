@@ -8,13 +8,13 @@
 
 ## 运行及证据
 
-- [脚本](../poc/probe_douyu.py)：仅使用 Python 3.11 标准库。
-- [匹配测试](../poc/test_probe_douyu.py)：包含管道级模拟、日期、桌号冲突、录播分段、过期直播标题、短视频过滤、业务错误与限流、采集和覆盖判定、去剧透及接口范围检查。
-- [安全观赛快照](../poc/samples/viewing-2026-12-08-douyu.json)、[报告](../poc/samples/report-2026-12-08-douyu.json)、[请求记录](../poc/samples/requests-2026-12-08-douyu.json)。
+- [脚本](../scripts/probe_douyu.py)：仅使用 Python 3.11 标准库。
+- [匹配测试](../scripts/test_probe_douyu.py)：包含管道级模拟、日期、桌号冲突、录播分段、过期直播标题、短视频过滤、业务错误与限流、采集和覆盖判定、去剧透及接口范围检查。
+- [安全观赛快照](../scripts/samples/viewing-2026-12-08-douyu.json)、[报告](../scripts/samples/report-2026-12-08-douyu.json)、[请求记录](../scripts/samples/requests-2026-12-08-douyu.json)。
 
 最终采用的一轮联网采样共 35 次请求，均为 HTTP 200，接口业务错误和请求异常为 0。首末请求开始时间为北京时间 10:50:33–10:50:59。先前探索还遇到过搜索接口 HTTP 200 但返回“kw 不能为空”的业务错误；本轮成功不代表接口长期稳定。
 
-最终代码已用该轮完整缓存离线重放，保留原采集时间；离线重放不是新一轮联网采样。原始响应位于被 Git 忽略的 `poc/output/douyu-2026-12-08-fixed/raw/`。
+最终代码已用该轮完整缓存离线重放，保留原采集时间；离线重放不是新一轮联网采样。原始响应位于被 Git 忽略的 `scripts/output/douyu-2026-12-08-fixed/raw/`。
 
 ## 逐项核对
 

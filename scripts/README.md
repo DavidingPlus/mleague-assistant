@@ -1,4 +1,4 @@
-# 官网 JSON → 斗鱼入口 PoC
+# 数据采集脚本：官网 JSON → 斗鱼入口
 
 当前只验证这一条线路：读取官网 JSON 中的真实比赛，自动搜索斗鱼直播间、主播及视频，核对日期、桌号、战队和场次，再检查候选观看页元数据。不会请求视频流。
 
@@ -8,11 +8,11 @@
 
 ```powershell
 conda activate mleague-assistant
-python -m unittest discover -s poc -p 'test_*.py' -v
-python poc/probe_douyu.py --date 2026-12-08 --output poc/output/douyu-2026-12-08
+python -m unittest discover -s scripts -p 'test_*.py' -v
+python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-2026-12-08
 ```
 
-`--date` 默认为日本当天，官网比赛窗口为前后各七天及当天。输出目录位于 Git 忽略的 `poc/output/`。
+`--date` 默认为日本当天，官网比赛窗口为前后各七天及当天。输出目录位于 Git 忽略的 `scripts/output/`。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -25,7 +25,7 @@ python poc/probe_douyu.py --date 2026-12-08 --output poc/output/douyu-2026-12-08
 完整缓存可以用同一目录离线复现：
 
 ```powershell
-python poc/probe_douyu.py --date 2026-12-08 --output poc/output/douyu-2026-12-08 --offline
+python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-2026-12-08 --offline
 ```
 
 离线运行保留原采集时间和请求记录，不代表重新联网验证。查询逻辑改变后可能需要新的缓存。
@@ -57,7 +57,7 @@ python poc/probe_douyu.py --date 2026-12-08 --output poc/output/douyu-2026-12-08
 
 ## GitHub Actions
 
-现有 [工作流](../.github/workflows/probe.yml) 已改为 **Official JSON to Douyu**，仅支持手动触发，运行上述新测试和新脚本。推送到默认分支后，通过 **Actions → Official JSON to Douyu → Run workflow** 选择日本日期。
+现有 [工作流](../.github/workflows/collect-viewing-data.yml) 名为 **Collect Viewing Data**，仅支持手动触发，运行上述新测试和新脚本。推送到默认分支后，通过 **Actions → Collect Viewing Data → Run workflow** 选择日本日期。
 
 诊断报告和摘要在部分验证、被阻断或失败时仍尽量上传；观赛 JSON 在采集成功且离线测试通过时上传，允许覆盖仍为 `partial`，告警会在 Actions 日志显示。同一仓库的采集工作流串行运行，避免彼此叠加搜索请求；这不能控制其他仓库或其他用户的出口流量。原始响应不上传。工作流尚未包含定时采集、前端构建或站点发布。
 

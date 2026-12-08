@@ -90,7 +90,7 @@ flowchart TD
 
 核心官网 JSON 与 CI 可行性已经验证，后续直接实现简化主流程。下列多来源清单保留原实验状态；尚未完成的 ABEMA、X、资讯站时效等项目不再作为 MVP 的必做门槛。斗鱼观看资源继续按实际需要核实。
 
-2026-12-07 已完成本轮 PoC，核心元数据链路在 2026-11-30 至 2026-12-14 的 36 场窗口内可行。完整证据见 [Phase 1 实测报告](.archived/phase1/phase1-results.md)，运行方式见 [poc/README.md](../poc/README.md)。仍需跨发布时间验证完整回放增量、阵容更新延迟及长期稳定性；观看页面在当前网络下受地区限制。**本阶段尚未无条件全部验收通过。**
+2026-12-07 已完成本轮 PoC，核心元数据链路在 2026-11-30 至 2026-12-14 的 36 场窗口内可行。完整证据见 [Phase 1 实测报告](.archived/phase1/phase1-results.md)，运行方式见 [scripts/README.md](../scripts/README.md)。仍需跨发布时间验证完整回放增量、阵容更新延迟及长期稳定性；观看页面在当前网络下受地区限制。**本阶段尚未无条件全部验收通过。**
 
 手动 GitHub Actions 已成功运行，证据见 [CI 实测结果](.archived/phase1/ci-results.md)。原有 ABEMA 样本继续作为历史证据；后续仅为官网 JSON 和斗鱼实现正式更新流程。
 
@@ -256,7 +256,7 @@ mleague-assistant/
 ├── pnpm-lock.yaml
 ├── tsconfig.json
 ├── vite.config.ts
-├── poc/                    # 数据获取实验，验证后逐步迁移或清理
+├── scripts/                # 数据采集脚本、测试与样本
 ├── tests/                  # 前端数据测试
 ├── docs/                   # 数据源、架构及部署说明
 └── .github/
@@ -288,7 +288,7 @@ mleague-assistant/
 
 当前已完成官网 JSON → 斗鱼桌级录播关联的手动 CI 验证及本地网页原型，最新证据见 [斗鱼实测记录](douyu-results.md) 和 [网页运行与验证说明](../README.md)。下面保留演进记录，历史多来源结果见 [原 Phase 1 报告](.archived/phase1/phase1-results.md)。
 
-2026-12-08 已添加 [手动 CI 验证工作流](../.github/workflows/probe.yml)，复用主 PoC、离线测试及观赛字段白名单检查，保存诊断和通过校验的观赛 JSON 产物。定时更新、跨运行增量状态与站点 JSON 发布未实现，不据此勾选 CI 完整验收项。
+2026-12-08 已添加 [手动 CI 验证工作流](../.github/workflows/collect-viewing-data.yml)，复用主 PoC、离线测试及观赛字段白名单检查，保存诊断和通过校验的观赛 JSON 产物。定时更新、跨运行增量状态与站点 JSON 发布未实现，不据此勾选 CI 完整验收项。
 
 同日用户提供的首次 CI 摘要显示：76 次请求中仅 X 返回 HTTP 403，生成了 36 场窗口的报告，交叉核对失败数为 0，但被原严格规则阻断。已将无法获取或解析 X 公告改为显式补充来源告警，保留请求错误；名单冲突、其他来源错误与白名单校验仍阻断产物。
 

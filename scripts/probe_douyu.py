@@ -328,6 +328,6 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', type=date.fromisoformat, default=datetime.now(JST).date())
-    parser.add_argument('--output', default='poc/output/douyu')
+    parser.add_argument('--output', default='scripts/output/douyu')
     parser.add_argument('--offline', action='store_true', help='Reuse the exact captured metadata without network')
     raise SystemExit(run(parser.parse_args()))

@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
-poc/output/
+scripts/output/
 .venv/
 .cache/
 node_modules/

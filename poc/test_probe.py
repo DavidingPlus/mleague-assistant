@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from probe import MetadataIE, candidates, local_date, parse_mynavi, parse_x, program_delta, replay_identity
+from probe import MetadataIE, blocking_issues, candidates, local_date, parse_mynavi, parse_x, program_delta, replay_identity
 
 
 def validate_sample(sample):
@@ -34,6 +34,13 @@ def validate_sample(sample):
 
 
 class ProbeTest(unittest.TestCase):
+    def test_source_warning_does_not_hide_matching_or_other_source_failures(self):
+        warning = {'kind': 'x_probe_failed', 'severity': 'warning', 'error_type': 'HTTPError'}
+        failures = [{'kind': 'cross_check_failed'}, {'kind': 'abema_probe_failed'},
+                    {'kind': 'replay_ambiguous'}, {'kind': 'unknown_issue', 'severity': 'error'}]
+        self.assertEqual(blocking_issues([warning]), [])
+        self.assertEqual(blocking_issues([warning, *failures]), failures)
+
     def test_incremental_ids_are_idempotent(self):
         self.assertEqual(program_delta(['p1', 'p2'], ['p2', 'p3']), {'added_ids': ['p3'], 'removed_ids': ['p1']})
         self.assertEqual(program_delta(['p1', 'p2'], ['p2', 'p1']), {'added_ids': [], 'removed_ids': []})

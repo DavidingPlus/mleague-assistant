@@ -68,6 +68,7 @@ jobs:
           import json
           import os
           from pathlib import Path
+          from probe import blocking_issues
           from test_probe import validate_sample
 
           directory = Path('poc/output/ci')
@@ -87,6 +88,7 @@ jobs:
               'replay_matches': metrics.get('replay_matches'),
               'issues': report['issues'] if report else None,
           }
+          print(json.dumps(diagnostics, ensure_ascii=False, indent=2))
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
               summary.write('## Metadata probe\n\n```json\n')
               summary.write(json.dumps(diagnostics, ensure_ascii=False, indent=2))
@@ -94,7 +96,7 @@ jobs:
                             'This snapshot does not verify cross-run increments or user playback.\n')
           if report is None:
               raise SystemExit('No report generated; inspect request diagnostics and collection logs')
-          if report['issues']:
+          if blocking_issues(report['issues']):
               raise SystemExit('Source or matching issues found; viewing JSON will not be uploaded')
           sample = json.loads((directory / 'viewing.json').read_text(encoding='utf-8'))
           validate_sample(sample)

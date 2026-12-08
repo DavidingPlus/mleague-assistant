@@ -41,6 +41,10 @@ def program_delta(before, after):
     return {'added_ids': sorted(set(after) - set(before)), 'removed_ids': sorted(set(before) - set(after))}
 
 
+def blocking_issues(issues):
+    return [issue for issue in issues if issue.get('severity') != 'warning']
+
+
 def dump(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -316,7 +320,8 @@ def run(args):
                 found[0]['lineup_sources'].append(row['source'])
         dump(directory / 'announcements.json', announcements)
     except Exception as error:
-        issues.append({'kind': 'x_probe_failed', 'error_type': type(error).__name__})
+        # X supplements the official lineup; an unavailable feed does not invalidate other sources.
+        issues.append({'kind': 'x_probe_failed', 'severity': 'warning', 'error_type': type(error).__name__})
     try:
         rows = parse_mynavi(capture.get('mynavi', MYNAVI), team_names)
         if not rows:
@@ -381,9 +386,11 @@ def run(args):
     dump(directory / 'viewing.json', sample)
     dump(directory / 'report.json', {'metrics': metrics, 'issues': issues})
     print(json.dumps({k: v for k, v in metrics.items() if k not in ('cross_checks', 'page_checks')}, ensure_ascii=False, indent=2))
-    print('Cross-check failures:', sum(not c['equal'] for c in checks), 'Issues:', len(issues))
+    print('Cross-check failures:', sum(not c['equal'] for c in checks),
+          'Issues:', len(issues), 'Blocking issues:', len(blocking_issues(issues)))
+    print(json.dumps({'issues': issues}, ensure_ascii=False, indent=2))
     print('Output:', directory)
-    return 1 if any(i['kind'].endswith('_failed') for i in issues) else 0
+    return 1 if any(i['kind'].endswith('_failed') for i in blocking_issues(issues)) else 0
 
 
 if __name__ == '__main__':

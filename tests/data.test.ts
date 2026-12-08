@@ -1,10 +1,22 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { commentatorEntries, formatTime, parseViewing, resourcesForTable } from '../src/data.ts'
+import { commentatorEntries, defaultMatchDate, formatTime, parseViewing, resourcesForTable } from '../src/data.ts'
 import { portraitForPlayer } from '../src/portraits.ts'
 
-const snapshot = () => JSON.parse(readFileSync(new URL('../public/viewing.json', import.meta.url), 'utf8'))
+const snapshot = () => JSON.parse(readFileSync(new URL('../scripts/samples/viewing-2026-12-08-season.json', import.meta.url), 'utf8'))
+
+test('the automatically published website snapshot remains valid on match days and days off', () => {
+  const current = parseViewing(JSON.parse(readFileSync(new URL('../public/viewing.json', import.meta.url), 'utf8')))
+  assert.ok(current.matches.length > 0)
+  assert.ok(defaultMatchDate(current))
+})
+
+test('a refreshed snapshot defaults to the latest match day when its reference date is a day off', () => {
+  const data = parseViewing(snapshot())
+  assert.equal(defaultMatchDate({ ...data, reference_date: '2026-12-09' }), '2026-12-08')
+  assert.equal(defaultMatchDate({ ...data, reference_date: '2026-09-01' }), '2026-09-14')
+})
 
 test('real snapshot supports pending lineups and table-level recording parts without inventing matches', () => {
   const data = parseViewing(snapshot())

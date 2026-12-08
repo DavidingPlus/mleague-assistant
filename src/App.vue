@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
-import { commentatorEntries, formatDate, formatTime, parseViewing } from './data'
+import { commentatorEntries, defaultMatchDate, formatDate, formatTime, parseViewing } from './data'
 import { portraitForPlayer } from './portraits'
 import { GITHUB_DATA_URL, SYNC_INTERVAL_MS, cacheSnapshot, fetchSnapshot, isNewerOrEqual, readCachedSnapshot } from './sync'
 import teams from './teams.json'
@@ -40,7 +40,7 @@ const teamLogo = (slug: string) => Object.hasOwn(teams, slug) ? teams[slug as ke
 function useData(value: unknown, label: string) {
   const parsed = parseViewing(value)
   data.value = parsed
-  selectedDate.value = parsed.matches.some(m => m.date === parsed.reference_date) ? parsed.reference_date : parsed.matches[0]!.date
+  selectedDate.value = defaultMatchDate(parsed)
   tableFilter.value = 'all'
   source.value = label
   error.value = ''
@@ -48,7 +48,7 @@ function useData(value: unknown, label: string) {
 function applyUpdate(parsed: ViewingData, label: string) {
   data.value = parsed
   if (!parsed.matches.some(m => m.date === selectedDate.value)) {
-    selectedDate.value = parsed.matches.some(m => m.date === parsed.reference_date) ? parsed.reference_date : parsed.matches[0]!.date
+    selectedDate.value = defaultMatchDate(parsed)
   }
   source.value = label
   error.value = ''

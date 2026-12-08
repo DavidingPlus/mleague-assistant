@@ -153,6 +153,10 @@ export function formatDate(date: string, options: Intl.DateTimeFormatOptions): s
   return new Intl.DateTimeFormat('zh-CN', { ...options, timeZone: 'Asia/Tokyo' }).format(new Date(`${date}T00:00:00+09:00`))
 }
 
+export function defaultMatchDate(data: ViewingData): string {
+  return data.matches.filter(m => m.date <= data.reference_date).at(-1)?.date ?? data.matches[0]!.date
+}
+
 export function formatTime(timestamp: string): string {
   return new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
     hourCycle: 'h23', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp))

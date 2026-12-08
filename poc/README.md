@@ -2,11 +2,11 @@
 
 只验证元数据与关联关系，不请求视频流，不包含正式 Provider 或 Web 前端。
 
-后续方案已确定为 GitHub Actions 采集、校验并发布 JSON，国内观看入口优先斗鱼。**当前脚本与样本仍为已完成的 ABEMA／官网 PoC，没有接入斗鱼或 CI。** 现有样本可用于页面原型；待验证项及后续顺序见 [路线图](../docs/roadmap.md)。
+后续方案已确定为 GitHub Actions 采集、校验并发布 JSON，国内观看入口优先斗鱼。**当前脚本与样本仍为 ABEMA／官网 PoC，已添加手动 CI 验证工作流，尚未接入斗鱼。** 现有样本可用于页面原型；待验证项及后续顺序见 [路线图](../docs/roadmap.md)。
 
 ## 环境与运行
 
-以下命令保留用于本地复现实验（Python 3.11），后续正式联网采集迁至 GitHub Actions，工作流尚待实现：
+以下命令保留用于本地复现实验（Python 3.11），CI 运行方式见下节：
 
 ```powershell
 conda activate mleague-assistant
@@ -41,7 +41,20 @@ python poc/probe.py --date 2026-12-07 --offline
 python poc/probe_history.py --date 2026-12-07 --offline
 ```
 
-`--offline` 需要同一天的完整缓存；仓库不提供原始缓存。`samples/` 是经字段检查的实测快照，**不代表当前赛程或当前链接可播放**。正式采集、增量同步和发布机制留到后续阶段。
+`--offline` 需要同一天的完整缓存；仓库不提供原始缓存。`samples/` 是经字段检查的实测快照，**不代表当前赛程或当前链接可播放**。正式采集、增量同步和站点数据发布机制留到后续阶段。
+
+## GitHub Actions 手动验证
+
+工作流为 [Metadata probe](../.github/workflows/probe.yml)。工作流推送到默认分支后，在仓库的 **Actions → Metadata probe → Run workflow** 手动触发（[GitHub 操作说明](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)）。`date` 可留空（日本当天），或指定 `YYYY-MM-DD`；窗口仍为前后各七天。
+
+工作流使用 Ubuntu 和 Python 3.11，先运行离线测试，再运行主 PoC。不需要配置额外 Secret，仓库权限仅为读取。历史补充库及斗鱼未接入本轮工作流。
+
+- 运行摘要显示采集结果、请求错误、官网快照年龄、匹配数量和问题列表。
+- `probe-diagnostics-<date>-<attempt>` 保存 `report.json` 和 `requests.json`；采集或校验失败时仍尽量上传已生成的报告。官网等必需来源提前失败时，可能只有请求清单及步骤日志。
+- `viewing-<date>-<attempt>` 仅在采集成功、报告无问题且生成的观赛 JSON 通过现有字段白名单及日期检查后上传。
+- 产物保留 14 天；不上传 `raw/`、历史压缩包或整个输出目录。运行失败会标红，不把诊断文件上传成功当作采集通过。
+
+当前仅保存 Actions 产物，不写回仓库、不部署站点，也未配置定时触发。每次运行使用全新输出目录，不恢复跨运行 ID 状态，因此不能据此验证完整回放的增量发现或更新延迟。CI 连通性仍需首次实际运行确认，观看权限需单独在用户网络下验证。
 
 ## 已知边界
 

@@ -1,0 +1,155 @@
+"""Offline regression checks for match identity and spoiler-safe discovery output."""
+
+import argparse
+from contextlib import redirect_stdout
+from datetime import date
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from probe_douyu import Capture, OFFICIAL, associate, identity, match_rows, run
+
+
+def official_fixture():
+    games = []
+    for day in (7, 8):
+        for desk in (0, 1):
+            for number in (1, 2):
+                games.append({'id': f'{day}-{desk}-{number}', 'date': f'2026-12-{day:02d}T10:00:00Z',
+                    'desk': desk, 'no': number, 'complete': True, 'players': [
+                        {'teamId': f'T{desk}{n}', 'team': f'Team{desk}{n}', 'slug': f'team{desk}{n}',
+                         'playerId': f'P{desk}{n}', 'name': f'Player{desk}{n}', 'rank': n, 'point': 99.9}
+                        for n in reversed(range(4))]})
+    return {'games': games, 'season': {'year': 2026}, 'mode': 'api', 'stale': False,
+            'fetchedAt': '2026-12-08T01:00:00Z'}
+
+
+class DouyuProbeTest(unittest.TestCase):
+    def setUp(self):
+        self.matches = match_rows(official_fixture(), date(2026, 12, 8))
+        self.teams = list({p['team_id']: p for m in self.matches for p in m['players']}.values())
+
+    def test_utc_midnight_uses_japanese_match_date_and_removes_scores(self):
+        data = official_fixture()
+        data['games'][0]['date'] = '2026-12-06T15:00:00Z'
+        rows = match_rows(data, date(2026, 12, 8))
+        self.assertEqual(rows[0]['date'], '2026-12-07')
+        self.assertEqual([p['team_id'] for p in rows[0]['players']], ['T00', 'T01', 'T02', 'T03'])
+        self.assertNotIn('rank', json.dumps(rows))
+        self.assertNotIn('point', json.dumps(rows))
+
+    def test_recording_hour_and_anchor_nickname_are_not_match_numbers(self):
+        result = identity('【2026-12-4 21点场】A2哥：M联赛 A桌', 2026, self.teams)
+        self.assertEqual(result['dates'], ['2026-12-04'])
+        self.assertEqual(result['tables'], ['A'])
+        self.assertEqual(result['rounds'], [])
+        self.assertEqual(identity('M联赛 1/5 B桌', 2026, self.teams)['dates'], ['2027-01-05'])
+        self.assertFalse(identity('FM联赛FPP第八周周决赛', 2026, self.teams)['event_named'])
+
+    def test_date_and_table_without_event_evidence_remain_candidates(self):
+        evidence = identity('2026-12-7 A桌，其他比赛', 2026, self.teams)
+        status, ids = associate(evidence, self.matches)
+        self.assertEqual(status, 'candidate_only')
+        self.assertEqual(len(ids), 2)
+
+    def test_four_team_names_confirm_a_table_but_not_a_single_match(self):
+        evidence = identity('2026-12-7 A桌 Team00 Team01 Team02 Team03', 2026, self.teams)
+        status, ids = associate(evidence, self.matches)
+        self.assertEqual(status, 'table_metadata')
+        self.assertEqual(ids, ['7-0-1', '7-0-2'])
+        evidence['rounds'] = [2]
+        self.assertEqual(associate(evidence, self.matches), ('match_metadata', ['7-0-2']))
+
+    def test_conflicting_table_teams_and_multiple_dates_do_not_match(self):
+        evidence = identity('2026-12-7 B桌 Team00 Team01 Team02 Team03', 2026, self.teams)
+        self.assertEqual(associate(evidence, self.matches), ('identity_conflict', []))
+        evidence = identity('2026-12-7 2026-12-8 M联赛 A桌', 2026, self.teams)
+        self.assertEqual(associate(evidence, self.matches), ('insufficient_identity', []))
+        self.assertEqual(associate(identity('M联赛 A桌', 2026, self.teams), self.matches), ('insufficient_identity', []))
+
+    def test_media_and_untrusted_watch_urls_are_blocked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            capture = Capture(Path(directory))
+            for url in ['https://www.douyu.com/lapi/live/getH5Play/1',
+                        'https://v.douyu.com/stream/a.m3u8', 'https://example.com/show/a']:
+                with self.assertRaises(ValueError):
+                    capture.get(url)
+
+    def test_http_200_application_error_is_not_a_successful_search(self):
+        response = BytesIO(b'{"error":1,"msg":"kw cannot be empty","data":{}}')
+        response.status = 200
+        with tempfile.TemporaryDirectory() as directory:
+            capture = Capture(Path(directory))
+            with patch('probe_douyu.urlopen', return_value=response), patch('probe_douyu.time.sleep'):
+                with self.assertRaisesRegex(ValueError, 'application error 1: kw cannot be empty'):
+                    capture.get('https://www.douyu.com/japi/search/api/searchVideo?kw=A')
+            self.assertEqual(capture.requests[0]['http_status'], 200)
+
+    def test_real_pipeline_keeps_partial_coverage_and_unsafe_titles_out_of_output(self):
+        title = '【2026-12-7 23点场】B桌 Team10 Team11 Team12 Team13 SECRET_SCORE'
+        def get(capture, url, as_json=True):
+            if url == OFFICIAL:
+                return official_fixture()
+            if '/searchVideo?' in url:
+                return {'data': {'relateVideo': [{'hashId': 'abc123', 'roomId': 12, 'upId': 'author',
+                    'owner': 'Commentator', 'title': title, 'uploadDate': '2026-12-08'}]}}
+            if '/search' in url:
+                return {'data': {}}
+            if '/authorShowVideoList?' in url:
+                return {'data': {'list': []}}
+            if '/betard/' in url:
+                return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'nickname': 'Commentator',
+                                 'show_status': 1, 'videoLoop': 0}}
+            if '/show/' in url:
+                return '<title>' + title + '</title>'
+            raise AssertionError(url)
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
+            def init(capture, directory, offline=False):
+                capture.directory, capture.offline = directory, offline
+                capture.requests = [{'requested_at': '2026-12-08T02:00:00Z'}]
+            with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
+                status = run(args)
+            self.assertEqual(status, 1)
+            sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+            report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(report['validation']['status'], 'partial')
+            self.assertEqual(report['validation']['past_replay_tables'], ['B'])
+            self.assertEqual(report['validation']['single_match_replay_resources'], 0)
+            replay = next(r for r in sample['resources'] if r['kind'] == 'replay')
+            self.assertEqual(replay['evidence']['dates'], ['2026-12-07'])
+            self.assertEqual(replay['granularity'], 'recording_part')
+            self.assertEqual(replay['match_ids'], ['7-1-1', '7-1-2'])
+            for text in [json.dumps(sample), json.dumps(report)]:
+                self.assertNotIn('SECRET_SCORE', text)
+                self.assertNotIn('"title"', text)
+                self.assertNotIn('"rank"', text)
+                self.assertNotIn('"point"', text)
+
+            def stale_live(capture, url, as_json=True):
+                if '/betard/' in url:
+                    return {'room': {'room_name': '2026-12-7 M联赛 A桌', 'show_status': 1, 'videoLoop': 0}}
+                return get(capture, url, as_json)
+            with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', stale_live), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 1)
+            sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+            report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
+            self.assertFalse(any(r['kind'] == 'live' for r in sample['resources']))
+            self.assertEqual(next(r['status'] for r in report['resources'] if r['kind'] == 'live'), 'stale_live_identity')
+
+            def highlight(capture, url, as_json=True):
+                result = get(capture, url, as_json)
+                if '/searchVideo?' in url:
+                    result['data']['relateVideo'][0]['isShort'] = 1
+                return result
+            with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', highlight), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 1)
+            sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+            self.assertFalse(any(r['kind'] == 'replay' for r in sample['resources']))
+
+
+if __name__ == '__main__':
+    unittest.main()

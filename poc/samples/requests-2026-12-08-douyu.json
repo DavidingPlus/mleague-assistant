@@ -1,0 +1,212 @@
+[
+  {
+    "url": "https://m-league.jp/api/mleague/data?kind=games",
+    "requested_at": "2026-12-08T02:50:33.317039+00:00",
+    "http_status": 200,
+    "sha256": "a415c417dc11cd5d00813c6fc48d0e27e0186707517d1af7a131c6c32113ae5f"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchShow?kw=M%E8%81%94%E8%B5%9B&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:34.465400+00:00",
+    "http_status": 200,
+    "sha256": "d396b1984d5aaccfc97d7d5e9b8e7e3ae3363b6088d33d51c167742054bbbb91"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchShow?kw=A%E6%A1%8C&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:35.075034+00:00",
+    "http_status": 200,
+    "sha256": "47f309030a9f07754a0fd4b4b7274b05bc91846ec9a362d62f79b119ec0329e0"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchShow?kw=B%E6%A1%8C&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:35.560499+00:00",
+    "http_status": 200,
+    "sha256": "47f309030a9f07754a0fd4b4b7274b05bc91846ec9a362d62f79b119ec0329e0"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchUser?kw=M%E8%81%94%E8%B5%9B&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:36.034468+00:00",
+    "http_status": 200,
+    "sha256": "850df74c540e59cd54ff89611d3b1fa40508c0c0989f9e9d415907891f31cfe9"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchUser?kw=A%E6%A1%8C&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:36.572251+00:00",
+    "http_status": 200,
+    "sha256": "08a1c73c71de2030969e2587d8aee736b815f3f7460ba93845b8b81674c725fc"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchUser?kw=B%E6%A1%8C&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:37.129217+00:00",
+    "http_status": 200,
+    "sha256": "c17b0d358cfc34abe3dd0fb62de12c3913fd4838b76fc93138edb2e7b19007d1"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchVideo?kw=M%E8%81%94%E8%B5%9B&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:37.672608+00:00",
+    "http_status": 200,
+    "sha256": "5b2fdd5beac018bf834abf4a0c926615af0d37cca4686b3f48be15f3dff857ec"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchVideo?kw=A%E6%A1%8C&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:38.440576+00:00",
+    "http_status": 200,
+    "sha256": "6e2561dcdb274d48c4b3f49d5a1f1a9c0eda213f133f30e8fec377a45e67890a"
+  },
+  {
+    "url": "https://www.douyu.com/japi/search/api/searchVideo?kw=B%E6%A1%8C&page=1&pageSize=30",
+    "requested_at": "2026-12-08T02:50:39.062841+00:00",
+    "http_status": 200,
+    "sha256": "1bcf6ea7eac3ee6fa0eb6e93ec6e571e11af24f72e737b68cd33e7a226eb346a"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=01wNRNN2Ywq2&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:39.708122+00:00",
+    "http_status": 200,
+    "sha256": "3782d702c20fe06a82882e6ebee0357e23402dac61bc87ff068e26c93e595055"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=1q72ep2bB6A9&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:40.804022+00:00",
+    "http_status": 200,
+    "sha256": "c96b99c2373b8f57152d0374a913ccdf98b7eeb599081428fb9fe5d8031bdc46"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=JPw9kjyr4A5X&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:41.353158+00:00",
+    "http_status": 200,
+    "sha256": "ce7982cb5122dae53fd916e5c8b9e326b95ddc78f2ebe523de7a35c330babd57"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=Kpdxg4rr2waW&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:41.881380+00:00",
+    "http_status": 200,
+    "sha256": "e747ff8802d8d477fc0a7038e99de562d9cdd00bc8b1fca7b1abf9e8838dfa90"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=OVAOb3zyrdQk&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:42.538201+00:00",
+    "http_status": 200,
+    "sha256": "7bfe8b56a4439ae03c843a65efa643f2881b7c754303b4afb12c6e945ad46628"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=QR7WRaLmVvAy&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:43.101969+00:00",
+    "http_status": 200,
+    "sha256": "8d228d959b221be2cb7a85f84c6f451031eb4c7dfecdd8b7502e1ef352ac6b72"
+  },
+  {
+    "url": "https://v.douyu.com/wgapi/vod/center/authorShowVideoList?up_id=ky6AZezNxdKW&page=1&limit=30",
+    "requested_at": "2026-12-08T02:50:43.657779+00:00",
+    "http_status": 200,
+    "sha256": "3320e8ca6d8b2ed541d853f4feb2fdd3a94f56165302f8776aa8c5cab4207b7b"
+  },
+  {
+    "url": "https://www.douyu.com/betard/202437",
+    "requested_at": "2026-12-08T02:50:44.207843+00:00",
+    "http_status": 200,
+    "sha256": "327e1904670f969cc9f3e06f498553233bcfb5daa7e3944af333705db1620533"
+  },
+  {
+    "url": "https://www.douyu.com/betard/12659282",
+    "requested_at": "2026-12-08T02:50:44.931278+00:00",
+    "http_status": 200,
+    "sha256": "e6b486114b1add47c2b05dd3eeb2920de55468a8cf3e24498fe9a5eeded37aba"
+  },
+  {
+    "url": "https://www.douyu.com/betard/1864290",
+    "requested_at": "2026-12-08T02:50:45.636208+00:00",
+    "http_status": 200,
+    "sha256": "3132a0a697fe6663a093789ee99d073741ae30bfd03878e7489a3afccd89e074"
+  },
+  {
+    "url": "https://www.douyu.com/betard/2732157",
+    "requested_at": "2026-12-08T02:50:46.377394+00:00",
+    "http_status": 200,
+    "sha256": "0d982a8c08853bd68aa2623616197f894b415e0ac48cf9d4417449417d409344"
+  },
+  {
+    "url": "https://www.douyu.com/betard/4581221",
+    "requested_at": "2026-12-08T02:50:47.095663+00:00",
+    "http_status": 200,
+    "sha256": "448417c26db1fb4221f94fd8104cfa1bd20bca6508709b5b371a90f47573b0b1"
+  },
+  {
+    "url": "https://www.douyu.com/betard/6619611",
+    "requested_at": "2026-12-08T02:50:47.807913+00:00",
+    "http_status": 200,
+    "sha256": "13f6e386ab4d42d4c4d61db1bda83451f6a54ba2d808938d83663f593a172008"
+  },
+  {
+    "url": "https://v.douyu.com/show/0Q8mMYx9dRJ749Ad",
+    "requested_at": "2026-12-08T02:50:48.534800+00:00",
+    "http_status": 200,
+    "sha256": "a27eefef6903d9b13ef55c2ddb04143ec8c6d6fd00016be384ce8338a3663329"
+  },
+  {
+    "url": "https://v.douyu.com/show/0zZVvP19oA47O4E2",
+    "requested_at": "2026-12-08T02:50:49.549869+00:00",
+    "http_status": 200,
+    "sha256": "71e17ddaf3927f2053e05bfa3a724fb726db634db11dc779b4226cf4dade616c"
+  },
+  {
+    "url": "https://v.douyu.com/show/2Bj8vGAEx1LMObnd",
+    "requested_at": "2026-12-08T02:50:50.466357+00:00",
+    "http_status": 200,
+    "sha256": "488d7eedd503e596e9828c6128ee0565f95e6d514265ceb9499f165020dafa01"
+  },
+  {
+    "url": "https://v.douyu.com/show/DO84vrGK8EX7edGr",
+    "requested_at": "2026-12-08T02:50:51.449276+00:00",
+    "http_status": 200,
+    "sha256": "20124ce90898d91965b07cecd8537d60a4e582b3fa85d550a8050a5b23e4bd50"
+  },
+  {
+    "url": "https://v.douyu.com/show/Kp1QM83gYd67k4bj",
+    "requested_at": "2026-12-08T02:50:52.351604+00:00",
+    "http_status": 200,
+    "sha256": "78e6ef6e46eead9366b676ca29939af1523354e84d2cd8b6579190f90c471d2d"
+  },
+  {
+    "url": "https://v.douyu.com/show/NbwE7ZxJxAdWn5Zz",
+    "requested_at": "2026-12-08T02:50:53.281565+00:00",
+    "http_status": 200,
+    "sha256": "7e561b959b04b8200b972236184069f560d27437e42f8d74ca6c1be2536ba66e"
+  },
+  {
+    "url": "https://v.douyu.com/show/Qyz171rZ5VJMBJj9",
+    "requested_at": "2026-12-08T02:50:54.257520+00:00",
+    "http_status": 200,
+    "sha256": "c4d28e6de758e6b770991693b0660892311b0ebb71d199caaff0dea942675413"
+  },
+  {
+    "url": "https://v.douyu.com/show/XqeO74aAllPMxywG",
+    "requested_at": "2026-12-08T02:50:55.158549+00:00",
+    "http_status": 200,
+    "sha256": "861bcd88c712bd51ed95d5c3c562426d3b4adf2047d690ba47ddf68bce83c2f8"
+  },
+  {
+    "url": "https://v.douyu.com/show/ZB5Kv9Oee1mMa93x",
+    "requested_at": "2026-12-08T02:50:56.218755+00:00",
+    "http_status": 200,
+    "sha256": "6b28e80a767ecd23ec96cc23a9417816fbab63043fcfc90483751e9d24613a86"
+  },
+  {
+    "url": "https://v.douyu.com/show/a2JEMJAb20o7Nxml",
+    "requested_at": "2026-12-08T02:50:57.168756+00:00",
+    "http_status": 200,
+    "sha256": "e90dde1e0cdd4ee91f69a16e6ee9cf00728b43b006e1dd5b29d14582101bd87e"
+  },
+  {
+    "url": "https://v.douyu.com/show/mPyq7oYKYXdW1gLY",
+    "requested_at": "2026-12-08T02:50:58.190689+00:00",
+    "http_status": 200,
+    "sha256": "78d80bda897ecc59d24c1c5a6e95a09a7ff40a789c5d9b9a19b550a205b2a40e"
+  },
+  {
+    "url": "https://v.douyu.com/show/n8GzMX1mQ9KW6qyP",
+    "requested_at": "2026-12-08T02:50:59.175979+00:00",
+    "http_status": 200,
+    "sha256": "a3af177311e92ecf70b10a2f666f10b0da69c4756e64a557f3e0a69af595bd1c"
+  }
+]

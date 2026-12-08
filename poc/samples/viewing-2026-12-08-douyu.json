@@ -1,0 +1,1666 @@
+{
+  "schema": "douyu-link-probe-1",
+  "reference_date": "2026-12-08",
+  "captured_at": "2026-12-08T02:50:33.317039+00:00",
+  "source_fetched_at": "2026-12-08T02:34:45.357Z",
+  "matches": [
+    {
+      "id": "L001_S025_0046_01A",
+      "date": "2026-12-01",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000033",
+          "name": "伊達 朱里紗"
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": "P0000011",
+          "name": "白鳥 翔"
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000017",
+          "name": "瀬戸熊 直樹"
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": "P0000026",
+          "name": "瑞原 明奈"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0046_02A",
+      "date": "2026-12-01",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000008",
+          "name": "高宮 まり"
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": "P0000027",
+          "name": "日向 藍子"
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000032",
+          "name": "本田 朋広"
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": "P0000020",
+          "name": "朝倉 康心"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0046_01B",
+      "date": "2026-12-01",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": "P0000001",
+          "name": "園田 賢"
+        },
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": "P0000004",
+          "name": "二階堂 亜樹"
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": "P0000050",
+          "name": "醍醐 大"
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": "P0000039",
+          "name": "HIRO 柴田"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0046_02B",
+      "date": "2026-12-01",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": "P0000063",
+          "name": "浅見 真紀"
+        },
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": "P0000004",
+          "name": "二階堂 亜樹"
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": "P0000015",
+          "name": "茅森 早香"
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": "P0000074",
+          "name": "逢川 恵夢"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0047_01A",
+      "date": "2026-12-03",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": "P0000003",
+          "name": "鈴木 たろう"
+        },
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": "P0000006",
+          "name": "勝又 健志"
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000008",
+          "name": "高宮 まり"
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": "P0000031",
+          "name": "東城 りお"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0047_02A",
+      "date": "2026-12-03",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": "P0000064",
+          "name": "渡辺 太"
+        },
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": "P0000091",
+          "name": "永井 孝典"
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000005",
+          "name": "滝沢 和典"
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": "P0000061",
+          "name": "中田 花奈"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0047_01B",
+      "date": "2026-12-03",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": "P0000047",
+          "name": "竹内 元太"
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000018",
+          "name": "黒沢 咲"
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": "P0000026",
+          "name": "瑞原 明奈"
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": "P0000113",
+          "name": "尻無濱 航"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0047_02B",
+      "date": "2026-12-03",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": "P0000114",
+          "name": "佐野 ひなこ"
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000032",
+          "name": "本田 朋広"
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": "P0000036",
+          "name": "鈴木 優"
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": "P0000023",
+          "name": "岡田 紗佳"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0048_01A",
+      "date": "2026-12-04",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000016",
+          "name": "萩原 聖人"
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": "P0000038",
+          "name": "仲林 圭"
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": "P0000075",
+          "name": "下石 戟"
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": "P0000065",
+          "name": "三浦 智博"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0048_02A",
+      "date": "2026-12-04",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000017",
+          "name": "瀬戸熊 直樹"
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": "P0000036",
+          "name": "鈴木 優"
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": "P0000061",
+          "name": "中田 花奈"
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": "P0000086",
+          "name": "石井 一馬"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0048_01B",
+      "date": "2026-12-04",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": "P0000022",
+          "name": "内川 幸太郎"
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000033",
+          "name": "伊達 朱里紗"
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": "P0000010",
+          "name": "多井 隆晴"
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": "P0000023",
+          "name": "岡田 紗佳"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0048_02B",
+      "date": "2026-12-04",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": "P0000006",
+          "name": "勝又 健志"
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000007",
+          "name": "佐々木 寿人"
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": "P0000012",
+          "name": "松本 吉弘"
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": "P0000030",
+          "name": "堀 慎吾"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0049_01A",
+      "date": "2026-12-07",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000005",
+          "name": "滝沢 和典"
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": "P0000010",
+          "name": "多井 隆晴"
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": "P0000050",
+          "name": "醍醐 大"
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": "P0000039",
+          "name": "HIRO 柴田"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0049_02A",
+      "date": "2026-12-07",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": "P0000008",
+          "name": "高宮 まり"
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": "P0000010",
+          "name": "多井 隆晴"
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": "P0000015",
+          "name": "茅森 早香"
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": "P0000074",
+          "name": "逢川 恵夢"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0049_01B",
+      "date": "2026-12-07",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": "P0000001",
+          "name": "園田 賢"
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000032",
+          "name": "本田 朋広"
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": "P0000113",
+          "name": "尻無濱 航"
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": "P0000060",
+          "name": "鈴木 大介"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0049_02B",
+      "date": "2026-12-07",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": "P0000003",
+          "name": "鈴木 たろう"
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": "P0000017",
+          "name": "瀬戸熊 直樹"
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": "P0000030",
+          "name": "堀 慎吾"
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": "P0000031",
+          "name": "東城 りお"
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0050_01A",
+      "date": "2026-12-08",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0050_02A",
+      "date": "2026-12-08",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0050_01B",
+      "date": "2026-12-08",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0050_02B",
+      "date": "2026-12-08",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0051_01A",
+      "date": "2026-12-10",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0051_02A",
+      "date": "2026-12-10",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0051_01B",
+      "date": "2026-12-10",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0051_02B",
+      "date": "2026-12-10",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0052_01A",
+      "date": "2026-12-11",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0052_02A",
+      "date": "2026-12-11",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0052_01B",
+      "date": "2026-12-11",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0052_02B",
+      "date": "2026-12-11",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0053_01A",
+      "date": "2026-12-14",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0053_02A",
+      "date": "2026-12-14",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T003",
+          "team": "KONAMI 麻雀格闘倶楽部",
+          "slug": "fightclub",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0053_01B",
+      "date": "2026-12-14",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0053_02B",
+      "date": "2026-12-14",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "team": "U-NEXT Pirates",
+          "slug": "pirates",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0054_01A",
+      "date": "2026-12-15",
+      "table": "A",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0054_02A",
+      "date": "2026-12-15",
+      "table": "A",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T002",
+          "team": "EX風林火山",
+          "slug": "furinkazan",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "team": "セガサミーフェニックス",
+          "slug": "phoenix",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "team": "BEAST X",
+          "slug": "beast",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "team": "EARTH JETS",
+          "slug": "jets",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0054_01B",
+      "date": "2026-12-15",
+      "table": "B",
+      "round": 1,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        }
+      ]
+    },
+    {
+      "id": "L001_S025_0054_02B",
+      "date": "2026-12-15",
+      "table": "B",
+      "round": 2,
+      "players": [
+        {
+          "team_id": "T001",
+          "team": "赤坂ドリブンズ",
+          "slug": "drivens",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "team": "渋谷ABEMAS",
+          "slug": "abemas",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "team": "TEAM RAIDEN / 雷電",
+          "slug": "raiden",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "team": "KADOKAWAサクラナイツ",
+          "slug": "sakuraknights",
+          "id": null,
+          "name": null
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "0Q8mMYx9dRJ749Ad",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/0Q8mMYx9dRJ749Ad",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0049_01A",
+        "L001_S025_0049_02A"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-07"
+        ],
+        "tables": [
+          "A"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T003",
+          "T004",
+          "T005",
+          "T011"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "0zZVvP19oA47O4E2",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/0zZVvP19oA47O4E2",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0047_01B",
+        "L001_S025_0047_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-03"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T005",
+          "T006",
+          "T007",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "2Bj8vGAEx1LMObnd",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/2Bj8vGAEx1LMObnd",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0046_01A",
+        "L001_S025_0046_02A"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-01"
+        ],
+        "tables": [
+          "A"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T003",
+          "T004",
+          "T006",
+          "T007"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "DO84vrGK8EX7edGr",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/DO84vrGK8EX7edGr",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0047_01B",
+        "L001_S025_0047_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-03"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T005",
+          "T006",
+          "T007",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "Kp1QM83gYd67k4bj",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/Kp1QM83gYd67k4bj",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0048_01B",
+        "L001_S025_0048_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-04"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T002",
+          "T003",
+          "T004",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "NbwE7ZxJxAdWn5Zz",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/NbwE7ZxJxAdWn5Zz",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0048_01B",
+        "L001_S025_0048_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-04"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T002",
+          "T003",
+          "T004",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "Qyz171rZ5VJMBJj9",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/Qyz171rZ5VJMBJj9",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0046_01A",
+        "L001_S025_0046_02A"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-01"
+        ],
+        "tables": [
+          "A"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T003",
+          "T004",
+          "T006",
+          "T007"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "XqeO74aAllPMxywG",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/XqeO74aAllPMxywG",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0049_01A",
+        "L001_S025_0049_02A"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-07"
+        ],
+        "tables": [
+          "A"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T003",
+          "T004",
+          "T005",
+          "T011"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "ZB5Kv9Oee1mMa93x",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/ZB5Kv9Oee1mMa93x",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0047_01B",
+        "L001_S025_0047_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-03"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T005",
+          "T006",
+          "T007",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "a2JEMJAb20o7Nxml",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/a2JEMJAb20o7Nxml",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0046_01A",
+        "L001_S025_0046_02A"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-01"
+        ],
+        "tables": [
+          "A"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T003",
+          "T004",
+          "T006",
+          "T007"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "mPyq7oYKYXdW1gLY",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/mPyq7oYKYXdW1gLY",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0048_01B",
+        "L001_S025_0048_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-04"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T002",
+          "T003",
+          "T004",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "n8GzMX1mQ9KW6qyP",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/n8GzMX1mQ9KW6qyP",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0048_01B",
+        "L001_S025_0048_02B"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-04"
+        ],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T002",
+          "T003",
+          "T004",
+          "T008"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    }
+  ]
+}

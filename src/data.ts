@@ -1,3 +1,5 @@
+import commentators from './commentators.json' with { type: 'json' }
+
 export type Table = 'A' | 'B'
 export type Player = { team_id: string; team: string; slug: string; id: string | null; name: string | null }
 export type Match = { id: string; date: string; table: Table; round: number; players: Player[] }
@@ -6,7 +8,7 @@ export type Resource = {
   kind: 'live' | 'replay'
   url: string
   author: string | null
-  granularity: 'match' | 'table_session' | 'recording_part'
+  granularity: 'match' | 'table_session' | 'recording_part' | 'event_session'
   match_ids: string[]
 }
 export type ViewingData = {
@@ -85,7 +87,7 @@ export function parseViewing(value: unknown): ViewingData {
   const resources = array(input.resources).map((raw): Resource => {
     const resource = object(raw)
     const kind = resource.kind
-    if (!['match_metadata', 'table_metadata'].includes(text(resource.status)) ||
+    if (!['match_metadata', 'table_metadata', 'event_metadata'].includes(text(resource.status)) ||
         (kind === 'replay' ? resource.page_status !== 'metadata_consistent' :
           kind !== 'live' || resource.page_status !== 'room_metadata_received' || resource.is_live !== true)) {
       throw new Error('存在未经元数据核对的观赛入口。')
@@ -98,12 +100,14 @@ export function parseViewing(value: unknown): ViewingData {
     }
     const matchIds = array(resource.match_ids).map(text)
     const linked = matchIds.map(id => byId.get(id))
+    const eventScope = resource.granularity === 'event_session' && resource.status === 'event_metadata'
     if (!linked.length || linked.some(match => !match) ||
-        new Set(linked.map(match => `${match!.date}/${match!.table}`)).size !== 1) {
+        new Set(linked.map(match => eventScope ? match!.date : `${match!.date}/${match!.table}`)).size !== 1) {
       throw new Error('观赛入口与比赛日期或桌号不一致。')
     }
     const granularity = resource.granularity
-    if (!['match', 'table_session', 'recording_part'].includes(text(granularity)) ||
+    if (!['match', 'table_session', 'recording_part', 'event_session'].includes(text(granularity)) ||
+        ((granularity === 'event_session') !== (resource.status === 'event_metadata')) ||
         (granularity === 'match' && (matchIds.length !== 1 || resource.status !== 'match_metadata'))) {
       throw new Error('观赛入口的场次粒度无效。')
     }
@@ -116,14 +120,27 @@ export function parseViewing(value: unknown): ViewingData {
     captured_at: timestamp(input.captured_at), source_fetched_at: timestamp(input.source_fetched_at),
     collection: { status: text(collection.status), warning_count: Number(collection.warning_count) },
     validation: { status: text(validation.status), playback_verified: validation.playback_verified === true },
-    matches, resources,
+    matches, resources: resources.filter(r => commentators.some(c => c.name === r.author &&
+      (r.kind !== 'live' || r.id === c.room_id))),
   }
 }
 
 // A table recording is listed once for the date/table, rather than under both matches.
-export function resourcesForTable(data: ViewingData, date: string, table: Table): Resource[] {
+export function resourcesForTable(data: ViewingData, date: string, table: Table, now = Date.now()): Resource[] {
   const ids = new Set(data.matches.filter(m => m.date === date && m.table === table).map(m => m.id))
-  return data.resources.filter(resource => resource.match_ids.some(id => ids.has(id)))
+  const today = new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  const age = now - Date.parse(data.captured_at)
+  return data.resources.filter(resource => resource.match_ids.some(id => ids.has(id)) &&
+    (resource.kind === 'replay' || (date === today && age >= 0 && age < 15 * 60 * 1000)))
+}
+
+export function commentatorEntries(data: ViewingData, date: string, table: Table, now = Date.now()) {
+  const resources = resourcesForTable(data, date, table, now)
+  return commentators.map(commentator => {
+    const found = resources.filter(r => r.author === commentator.name)
+    const live = found.filter(r => r.kind === 'live')
+    return { name: commentator.name, resources: live.length ? live : found.filter(r => r.kind === 'replay') }
+  })
 }
 
 export function formatDate(date: string, options: Intl.DateTimeFormatOptions): string {

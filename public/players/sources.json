@@ -1,0 +1,326 @@
+{
+  "retrieved_at": "2026-12-08T12:04:55.784Z",
+  "copyright": "照片版权归 M.LEAGUE、各战队及原摄影／发布者所有。来源：キンマweb（竹书房）。",
+  "players": [
+    {
+      "id": "P0000001",
+      "name": "園田 賢",
+      "page": "https://kinmaweb.jp/janshi/sonodaken",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_園田賢.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000003",
+      "name": "鈴木 たろう",
+      "page": "https://kinmaweb.jp/janshi/suzukitarou/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_鈴木たろう.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000004",
+      "name": "二階堂 亜樹",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_二階堂亜樹.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000005",
+      "name": "滝沢 和典",
+      "page": "https://kinmaweb.jp/janshi/takizawakazunori",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_滝沢和典.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000006",
+      "name": "勝又 健志",
+      "page": "https://kinmaweb.jp/janshi/katsumatakenji",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_勝又健志.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000007",
+      "name": "佐々木 寿人",
+      "page": "https://kinmaweb.jp/janshi/sasakihisato",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_佐々木寿人.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000008",
+      "name": "高宮 まり",
+      "page": "https://kinmaweb.jp/janshi/takamiyamari",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_高宮まり.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000010",
+      "name": "多井 隆晴",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_多井隆晴.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000011",
+      "name": "白鳥 翔",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_白鳥翔.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000012",
+      "name": "松本 吉弘",
+      "page": "https://kinmaweb.jp/janshi/matsumotoyoshihiro",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_松本吉弘.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000015",
+      "name": "茅森 早香",
+      "page": "https://kinmaweb.jp/janshi/kayamorisayaka",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_茅森早香.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000016",
+      "name": "萩原 聖人",
+      "page": "https://kinmaweb.jp/janshi/hagiwaramasato",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_萩原聖人.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000017",
+      "name": "瀬戸熊 直樹",
+      "page": "https://kinmaweb.jp/janshi/setokumanaoki",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_瀬戸熊直樹.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000018",
+      "name": "黒沢 咲",
+      "page": "https://kinmaweb.jp/janshi/kurosawasaki",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_黒沢咲.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000020",
+      "name": "朝倉 康心",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_朝倉康心.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000022",
+      "name": "内川 幸太郎",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_内川幸太郎.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000023",
+      "name": "岡田 紗佳",
+      "page": "https://kinmaweb.jp/janshi/okadasayaka",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_岡田紗佳.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000026",
+      "name": "瑞原 明奈",
+      "page": "https://kinmaweb.jp/janshi/mizuharaakina",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_瑞原明奈.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000027",
+      "name": "日向 藍子",
+      "page": "https://kinmaweb.jp/janshi/hinataaiko",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_日向藍子.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000030",
+      "name": "堀 慎吾",
+      "page": "https://kinmaweb.jp/janshi/horishingo",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_堀慎吾.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000031",
+      "name": "東城 りお",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_東城りお.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000032",
+      "name": "本田 朋広",
+      "page": "https://kinmaweb.jp/janshi/honda-tomohiro",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_本田朋広.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000033",
+      "name": "伊達 朱里紗",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_伊達朱里紗.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000036",
+      "name": "鈴木 優",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_鈴木優.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000038",
+      "name": "仲林 圭",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_仲林圭.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000039",
+      "name": "HIRO 柴田",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_HIRO柴田.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000047",
+      "name": "竹内 元太",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_竹内元太.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000050",
+      "name": "醍醐 大",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_醍醐大.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000060",
+      "name": "鈴木 大介",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_鈴木大介.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000061",
+      "name": "中田 花奈",
+      "page": "https://kinmaweb.jp/janshi/nakada-kana",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_中田花奈.jpg",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000063",
+      "name": "浅見 真紀",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_浅見真紀.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000064",
+      "name": "渡辺 太",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_渡辺太.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000065",
+      "name": "三浦 智博",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_三浦智博.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000074",
+      "name": "逢川 恵夢",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_逢川恵夢.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000075",
+      "name": "下石 戟",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_下石戟.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000081",
+      "name": "阿久津 翔太",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_阿久津翔太.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000086",
+      "name": "石井 一馬",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_石井一馬.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000091",
+      "name": "永井 孝典",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_永井孝典.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000113",
+      "name": "尻無濱 航",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_尻無濱航.png",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "P0000114",
+      "name": "佐野 ひなこ",
+      "page": "https://kinmaweb.jp/",
+      "image": "https://kinmaweb.jp/wp-content/uploads/2026/09/batch_佐野ひなこ.png",
+      "width": 640,
+      "height": 960
+    }
+  ]
+}

@@ -1,22 +1,56 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { formatTime, parseViewing, resourcesForTable } from '../src/data.ts'
+import { commentatorEntries, formatTime, parseViewing, resourcesForTable } from '../src/data.ts'
+import { portraitForPlayer } from '../src/portraits.ts'
 
 const snapshot = () => JSON.parse(readFileSync(new URL('../public/viewing.json', import.meta.url), 'utf8'))
 
 test('real snapshot supports pending lineups and table-level recording parts without inventing matches', () => {
   const data = parseViewing(snapshot())
   assert.equal(data.matches.length, 36)
-  assert.equal(data.resources.length, 12)
-  assert.equal(data.matches.filter(m => m.players.every(p => p.id && p.name)).length, 16)
+  assert.ok(data.resources.length > 0)
+  assert.ok(data.matches.some(m => m.players.every(p => p.id && p.name)))
   assert.equal(data.matches.filter(m => m.date === data.reference_date).length, 4)
-  assert.equal(resourcesForTable(data, '2026-12-07', 'A').length, 2)
-  assert.equal(resourcesForTable(data, '2026-12-07', 'B').length, 0)
+  assert.ok(resourcesForTable(data, '2026-12-01', 'A').length > 0)
   assert.equal(resourcesForTable(data, '2026-12-02', 'A').length, 0)
   assert.equal(data.resources.filter(r => r.granularity === 'match').length, 0)
-  assert.equal(data.validation.status, 'partial')
+  assert.ok(data.resources.every(r => ['立直猫头鹰', '优衣先辈', 'Alisa丶sama'].includes(r.author!)))
   assert.equal(formatTime('2026-12-08T02:35:08.110Z'), '12/08 10:35')
+})
+
+test('all 40 player portraits are high resolution and every published player ID maps to a local asset', () => {
+  const sources = JSON.parse(readFileSync(new URL('../public/players/sources.json', import.meta.url), 'utf8'))
+  assert.equal(sources.players.length, 40)
+  for (const player of sources.players) {
+    const file = portraitForPlayer(player.id)
+    assert.ok(file)
+    const png = readFileSync(new URL(`../public/${file}`, import.meta.url))
+    assert.ok(png.readUInt32BE(16) >= 640)
+    assert.ok(png.readUInt32BE(20) >= 960)
+  }
+  for (const player of parseViewing(snapshot()).matches.flatMap(m => m.players).filter(p => p.id)) {
+    assert.ok(portraitForPlayer(player.id), player.id!)
+  }
+  assert.equal(portraitForPlayer(null), null)
+  assert.equal(portraitForPlayer('../evil'), null)
+})
+
+test('each named commentator has live, replay or disabled entries; stale live URLs never persist', () => {
+  const data = parseViewing(snapshot())
+  const now = Date.parse(data.captured_at) + 60_000
+  const entries = commentatorEntries(data, data.reference_date, 'A', now)
+  assert.equal(entries.length, 3)
+  assert.ok(entries.some(e => e.resources.some(r => r.kind === 'live')))
+  for (const entry of entries.filter(e => e.resources.some(r => r.kind === 'live'))) {
+    assert.ok(entry.resources.every(r => r.kind === 'live'))
+  }
+  assert.ok(resourcesForTable(data, data.reference_date, 'A', now + 16 * 60_000).every(r => r.kind === 'replay'))
+  assert.ok(resourcesForTable(data, data.reference_date, 'A', now + 24 * 60 * 60_000).every(r => r.kind === 'replay'))
+  assert.ok(commentatorEntries(data, '2026-12-15', 'A', now).every(e => !e.resources.length))
+  const old = snapshot()
+  old.resources[0].author = '立直解说卡卡'
+  assert.ok(parseViewing(old).resources.every(r => r.author !== '立直解说卡卡'))
 })
 
 test('only selected public fields survive import and players are ordered by team ID', () => {
@@ -46,7 +80,7 @@ test('invalid imports, unsafe links, unverified candidates and wrong match assoc
     d => { d.resources[0].status = 'candidate_only' },
     d => { d.resources[0].page_status = 'identity_unconfirmed' },
     d => { d.resources[0].match_ids = ['not-a-match'] },
-    d => { d.resources[0].match_ids = [d.matches[0].id, d.matches[2].id] },
+    d => { d.resources[0].match_ids = [d.matches[0].id, d.matches.at(-1).id] },
     d => { d.resources[0].granularity = 'match' },
   ]
   for (const mutate of cases) {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef } from 'vue'
-import { formatDate, formatTime, parseViewing, resourcesForTable } from './data'
+import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
+import { commentatorEntries, formatDate, formatTime, parseViewing } from './data'
+import { portraitForPlayer } from './portraits'
 import type { Table, ViewingData } from './data'
 
 const data = shallowRef<ViewingData | null>(null)
@@ -9,6 +10,12 @@ const tableFilter = ref<'all' | Table>('all')
 const loading = ref(true)
 const error = ref('')
 const source = ref('内置样本')
+const baseUrl = import.meta.env.BASE_URL
+const now = ref(Date.now())
+const failedPortraits = ref(new Set<string>())
+let clock: ReturnType<typeof setInterval>
+let refresh: ReturnType<typeof setInterval>
+const viewingEntries = (table: Table) => commentatorEntries(data.value!, selectedDate.value, table, now.value)
 const dates = computed(() => [...new Set(data.value?.matches.map(m => m.date) ?? [])].sort())
 const matches = computed(() => data.value?.matches.filter(m => m.date === selectedDate.value) ?? [])
 const tables = computed(() => (['A', 'B'] as Table[]).filter(table =>
@@ -41,6 +48,16 @@ async function loadSample() {
   }
 }
 
+async function refreshSample() {
+  if (source.value !== '内置样本' || loading.value) return
+  try {
+    const response = await fetch(`${baseUrl}viewing.json`, { cache: 'no-store' })
+    if (!response.ok) return
+    const parsed = parseViewing(await response.json())
+    if (source.value === '内置样本' && parsed.captured_at !== data.value?.captured_at) data.value = parsed
+  } catch { /* Keep the last valid snapshot if an update fails. */ }
+}
+
 async function importFile(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
@@ -63,7 +80,12 @@ function selectDate(event: Event) {
   else input.value = selectedDate.value
 }
 
-onMounted(loadSample)
+onMounted(() => {
+  loadSample()
+  clock = setInterval(() => { now.value = Date.now() }, 30_000)
+  refresh = setInterval(refreshSample, 60_000)
+})
+onUnmounted(() => { clearInterval(clock); clearInterval(refresh) })
 </script>
 
 <template>
@@ -100,15 +122,29 @@ onMounted(loadSample)
             <header class="table-heading"><div class="table-name"><span class="table-letter" :class="{ secondary: table === 'B' }">{{ table }}</span><div><h3>{{ table }} 桌</h3><span>{{ matches.filter(m => m.table === table).length }} 场比赛</span></div></div><span class="table-label">M-LEAGUE</span></header>
             <section v-for="match in matches.filter(m => m.table === table)" :key="match.id" class="match" :aria-label="`${table}桌第${match.round}场`">
               <div class="match-heading"><h4><span class="round-number">0{{ match.round }}</span>第{{ match.round === 1 ? '一' : '二' }}场</h4><span class="lineup-tag" :class="{ pending: match.players.some(p => !p.id || !p.name) }">{{ match.players.every(p => p.id && p.name) ? '阵容已公布' : '阵容待公布' }}</span></div>
-              <ul class="player-list"><li v-for="player in match.players" :key="player.team_id"><span class="team-icon" :class="player.slug" aria-hidden="true">{{ player.name?.trim().slice(0, 1) || '—' }}</span><span class="player-info"><strong :class="{ 'pending-name': !player.id || !player.name }">{{ player.id && player.name ? player.name : '选手待公布' }}</strong><span>{{ player.team }}</span></span></li></ul>
+              <ul class="player-list"><li v-for="player in match.players" :key="player.team_id"><img v-if="portraitForPlayer(player.id) && !failedPortraits.has(player.id!)" class="player-portrait" :src="`${baseUrl}${portraitForPlayer(player.id)}`" :alt="`${player.name}的照片`" width="48" height="64" loading="lazy" @error="failedPortraits.add(player.id!)" /><span v-else class="team-icon" :class="player.slug" aria-hidden="true">{{ player.name?.trim().slice(0, 1) || '—' }}</span><span class="player-info"><strong :class="{ 'pending-name': !player.id || !player.name }">{{ player.id && player.name ? player.name : '选手待公布' }}</strong><span>{{ player.team }}</span></span></li></ul>
             </section>
-            <footer class="watch-section"><div class="watch-heading"><h4>观赛入口</h4><span>斗鱼</span></div><div v-if="resourcesForTable(data, selectedDate, table).length" class="watch-links"><a v-for="(resource, index) in resourcesForTable(data, selectedDate, table)" :key="`${resource.kind}/${resource.id}`" :href="resource.url" target="_blank" rel="noopener noreferrer" :aria-label="`${table}桌${resource.kind === 'live' ? '直播' : '录播分段'} ${index + 1}，新窗口打开斗鱼`">{{ resource.kind === 'live' ? '直播入口' : resource.granularity === 'match' ? '单场录播' : '录播分段' }}<span class="link-number">{{ String(index + 1).padStart(2, '0') }}</span><span aria-hidden="true">↗</span></a><p>已核对观看页元数据 · 分段不代表完整单场回放</p></div><div v-else class="watch-empty"><span class="hollow-dot" />暂未取得观赛入口<span>直播待确认 / 回放待更新</span></div></footer>
+            <footer class="watch-section">
+              <div class="watch-heading"><h4>观赛入口</h4><span>斗鱼</span></div>
+              <div class="watch-links">
+                <div v-for="entry in viewingEntries(table)" :key="entry.name" class="commentator-entry">
+                  <span class="commentator-name">{{ entry.name }}</span>
+                  <template v-if="entry.resources.length">
+                    <a v-for="(resource, index) in entry.resources" :key="`${resource.kind}/${resource.id}`" :href="resource.url" target="_blank" rel="noopener noreferrer" :aria-label="`${entry.name} ${resource.kind === 'live' ? '直播' : '回放'} ${index + 1}，新窗口打开斗鱼`">
+                      {{ resource.kind === 'live' ? '直播' : '回放' }}<span v-if="entry.resources.length > 1">{{ index + 1 }}</span><span v-if="resource.granularity === 'event_session'" class="resource-scope">未分桌 / 双屏</span><span aria-hidden="true">↗</span>
+                    </a>
+                  </template>
+                  <button v-else type="button" disabled :aria-label="`${entry.name} 暂无对应资源`">暂无资源</button>
+                </div>
+                <p>按当日场次匹配 · 回放可能为分段 · 直播状态超过 15 分钟需更新数据</p>
+              </div>
+            </footer>
           </article>
         </div>
       </section>
 
       <aside class="data-note"><span class="note-symbol" aria-hidden="true">i</span><div><strong>{{ dayResources.some(r => r.kind === 'replay') ? '录播按当日桌号展示' : '入口与阵容以这份数据快照为准' }}</strong><p>未公布的选手保留待定。入口已核对元数据，仍不代表整场完整覆盖或实际播放已验证。</p></div></aside>
-      <footer class="page-footer"><span>M-LEAGUE 观赛日历 <span class="footer-divider">/</span> 简单看比赛</span><span>采集于 {{ formatTime(data.captured_at) }} · 北京时间<button class="text-button" type="button" @click="loadSample">恢复内置样本</button></span></footer>
+      <footer class="page-footer"><span>M-LEAGUE 观赛日历 <span class="footer-divider">/</span> 简单看比赛 · <a :href="`${baseUrl}players/sources.json`" target="_blank" rel="noopener noreferrer">选手照片来源</a></span><span>采集于 {{ formatTime(data.captured_at) }} · 北京时间<button class="text-button" type="button" @click="loadSample">恢复内置样本</button></span></footer>
     </template>
   </main>
 </template>

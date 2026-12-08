@@ -78,6 +78,7 @@ h2 { font-size: 17px; margin: 0; font-weight: 650; }
 .player-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
 .player-list li { min-width: 0; display: flex; align-items: center; gap: 9px; }
 .team-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: #edf0e9; color: #77826b; font-size: 12px; border: 1px solid #e4e9df; }
+.player-portrait { width: 48px; height: 64px; flex-shrink: 0; object-fit: cover; object-position: top; border-radius: 5px; background: #edf0e9; }
 .team-icon.fightclub, .team-icon.furinkazan { background: #f5e9e7; color: #a66d64; border-color: #eededa; }
 .team-icon.abemas, .team-icon.jets { background: #f3efe0; color: #9a8b4c; border-color: #eae3cb; }
 .team-icon.raiden, .team-icon.beast { background: #eeecf4; color: #8f7eaa; border-color: #e3dfed; }
@@ -97,6 +98,11 @@ h2 { font-size: 17px; margin: 0; font-weight: 650; }
 .watch-links { display: flex; flex-wrap: wrap; gap: 7px; }
 .watch-links a { text-decoration: none; display: inline-flex; gap: 8px; align-items: center; border: 1px solid #dbe5d7; padding: 8px 10px; border-radius: 4px; background: #f4f7f0; font-size: 10px; color: #537449; }
 .watch-links a:hover { background: #e9f1e2; border-color: #97b187; }
+.commentator-entry { width: 100%; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.commentator-name { font-size: 12px; min-width: 85px; color: #53634b; }
+.watch-links button:disabled { font-size: 12px; padding: 8px 10px; color: #737b71; border: 1px solid #dfe3dc; border-radius: 4px; background: #edf0eb; cursor: not-allowed; }
+.resource-scope { font-size: 10px; }
+.page-footer a { color: inherit; }
 .link-number { color: #849c78; font-size: 9px; }
 .watch-links p { flex-basis: 100%; margin: 5px 0 0; font-size: 9px; line-height: 1.7; color: #98a18f; }
 .data-note { display: flex; gap: 12px; border: 1px solid #e3e7dc; padding: 17px 20px; border-radius: 6px; margin-top: 23px; color: #7a8970; background: #eff2e980; }

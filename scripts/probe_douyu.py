@@ -20,6 +20,7 @@ SEARCH = 'https://www.douyu.com/japi/search/api/'
 USER_AGENT = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
               '(KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edg/114.0.1823.51')
 SEARCH_DELAY_SECONDS = 3
+COMMENTATORS = json.loads((Path(__file__).resolve().parents[1] / 'src/commentators.json').read_text(encoding='utf-8'))
 # Short names observed in Chinese commentary titles; unknown names are never guessed.
 ALIASES = {
     'drivens': ['赤坂', '掘机', '掘进'], 'furinkazan': ['风林火山', '風林火山', '火山'],
@@ -77,13 +78,17 @@ def identity(text, season_year, teams):
             except ValueError:
                 pass
     tables = {t.upper() for t in re.findall(r'(?<![a-z0-9])([ab])[桌卓]', text)}
+    if re.search(r'白[桌卓]', text):
+        tables.add('A')
+    if re.search(r'[黑黒][桌卓]', text):
+        tables.add('B')
     rounds = {int({'一': '1', '二': '2'}.get(r, r))
               for r in re.findall(r'第([12一二])(?:場|场|戦|战|試合|试合)', text)}
     team_ids = {t['team_id'] for t in teams
                 if any(normalized(alias) in compact for alias in [t['team'], *ALIASES.get(t['slug'], [])])}
     return {'dates': sorted(dates), 'tables': sorted(tables), 'rounds': sorted(rounds),
             'team_ids': sorted(team_ids),
-            'event_named': bool(re.search(r'(?<![a-z0-9])m(?:[-_.]?league|[联聯]赛|リーグ)', compact))}
+            'event_named': bool(re.search(r'(?<![a-z0-9])m(?:[-_.]?league|[联聯]赛|リーグ)', text))}
 
 
 def associate(evidence, matches):
@@ -99,6 +104,9 @@ def associate(evidence, matches):
         found = [m for m in found if set(evidence['team_ids']) <= {p['team_id'] for p in m['players']}]
     if not found:
         return 'identity_conflict', []
+    # Event-only / dual-screen feeds have no proven table; label that scope explicitly.
+    if evidence['event_named'] and not evidence['tables'] and not evidence['team_ids'] and not evidence['rounds']:
+        return 'event_metadata', [m['id'] for m in found]
     strong = len(evidence['team_ids']) == 4 or (evidence['event_named'] and len(evidence['tables']) == 1)
     if not strong:
         return 'candidate_only', [m['id'] for m in found]
@@ -196,46 +204,39 @@ def run(args):
     matches = match_rows(official, args.date)
     teams = list({p['team_id']: p for m in matches for p in m['players']}.values())
     season_year = official['season']['year']
-    rooms, videos = {}, {}
-    # Search broadly, then enforce identity locally; Douyu search may ignore date/table terms.
-    for endpoint in ('searchShow', 'searchUser', 'searchVideo'):
-        for keyword in ('M联赛', 'A桌', 'B桌'):
-            url = SEARCH + endpoint + '?' + urlencode({'kw': keyword, 'page': 1, 'pageSize': 30})
-            data = optional(url, supplementary=endpoint == 'searchUser').get('data', {})
-            for row in data.get('relateShow', []):
-                if row.get('rid'):
-                    rooms[str(row['rid'])] = int(identity(row.get('roomName', ''), season_year, teams)['event_named'])
-            for row in data.get('relateUser', []):
-                info = row.get('anchorInfo', {})
-                if info.get('rid'):
-                    rooms[str(info['rid'])] = max(rooms.get(str(info['rid']), 0),
-                        int(identity(info.get('description', ''), season_year, teams)['event_named']))
-            for row in data.get('relateVideo', []):
-                if row.get('hashId'):
-                    videos[row['hashId']] = {'id': row['hashId'], 'room_id': row.get('roomId'),
-                        'up_id': row.get('upId'), 'author': row.get('owner'), 'title': row.get('title', ''),
-                        'is_short': bool(row.get('isShort')), 'origin': 'video_search'}
-    # Expand authors discovered in relevant results; this also finds entries absent from search rankings.
-    up_ids = {v['up_id'] for v in videos.values() if v.get('up_id') and
-              (identity(v['title'], season_year, teams)['tables'] or
-               identity(v['title'], season_year, teams)['event_named'])}
-    for up_id in sorted(up_ids)[:8]:
+    rooms, videos, room_data = {}, {}, {}
+    authors = {normalized(c['name']): c for c in COMMENTATORS}
+    for commentator in COMMENTATORS:
+        rid = commentator['room_id']
+        room = optional('https://www.douyu.com/betard/' + rid).get('room', {})
+        if normalized(room.get('nickname') or room.get('owner_name')) != normalized(commentator['name']):
+            continue
+        rooms[rid], room_data[rid] = 1, room
+    # Fixed verified rooms avoid search rankings, and reject other authors even if search ignores kw.
+    for commentator in COMMENTATORS:
+        url = SEARCH + 'searchVideo?' + urlencode({'kw': commentator['name'], 'page': 1, 'pageSize': 30})
+        data = optional(url, supplementary=True).get('data', {})
+        for row in data.get('relateVideo', []):
+            author = authors.get(normalized(row.get('owner')))
+            if row.get('hashId') and author and str(row.get('roomId')) == author['room_id']:
+                videos[row['hashId']] = {'id': row['hashId'], 'room_id': row.get('roomId'),
+                    'up_id': row.get('upId'), 'author': author['name'], 'title': row.get('title', ''),
+                    'is_short': bool(row.get('isShort')), 'origin': 'video_search'}
+    # Read each verified author's recordings directly, even if video search returned nothing.
+    up_ids = {room['up_id'] for room in room_data.values() if room.get('up_id')}
+    for up_id in sorted(up_ids):
         url = 'https://v.douyu.com/wgapi/vod/center/authorShowVideoList?' + urlencode({'up_id': up_id, 'page': 1, 'limit': 30})
         for row in optional(url).get('data', {}).get('list', []):
             for video in row.get('video_list', []):
                 video_id = video.get('hash_id')
-                if video_id:
+                if video_id and normalized(video.get('author')) in authors:
                     videos.setdefault(video_id, {'id': video_id, 'room_id': None, 'up_id': up_id,
-                        'author': video.get('author'), 'title': video.get('title', ''),
+                        'author': authors[normalized(video.get('author'))]['name'], 'title': video.get('title', ''),
                         'is_short': False, 'origin': 'author_replays'})
-    for video in videos.values():
-        evidence = identity(video['title'], season_year, teams)
-        if video.get('room_id') and (evidence['event_named'] or len(evidence['team_ids']) == 4):
-            rooms[str(video['room_id'])] = max(rooms.get(str(video['room_id']), 0), 2)
     resources = []
     observed_day = datetime.fromisoformat(capture.requests[0]['requested_at']).astimezone(JST).date().isoformat()
-    for room_id in sorted(rooms, key=lambda rid: (-rooms[rid], int(rid)))[:16]:
-        room = optional('https://www.douyu.com/betard/' + room_id).get('room', {})
+    for room_id in sorted(rooms):
+        room = room_data.get(room_id, {})
         if not room:
             continue
         title = room.get('room_name', '')
@@ -250,9 +251,9 @@ def run(args):
         if stale_title:
             status, ids = 'stale_live_identity', []
         resources.append({'id': room_id, 'kind': 'live', 'url': 'https://www.douyu.com/' + room_id,
-            'room_id': room_id, 'author': room.get('nickname') or room.get('owner_name'),
+            'room_id': room_id, 'author': authors[normalized(room.get('nickname') or room.get('owner_name'))]['name'],
             'is_live': live, 'status': status if live else 'offline_candidate',
-            'granularity': 'match' if status == 'match_metadata' else 'table_session',
+            'granularity': 'match' if status == 'match_metadata' else 'event_session' if status == 'event_metadata' else 'table_session',
             'match_ids': ids, 'evidence': evidence, 'page_status': 'room_metadata_received'})
     excluded_clips = 0
     for video_id, video in sorted(videos.items()):
@@ -266,10 +267,10 @@ def run(args):
         # Date + table ties a recording to an event, but does not prove it contains either full match.
         resources.append({'id': video_id, 'kind': 'replay', 'url': 'https://v.douyu.com/show/' + video_id,
             'room_id': str(video['room_id']) if video.get('room_id') else None, 'author': video['author'],
-            'status': status, 'granularity': 'match' if status == 'match_metadata' else 'recording_part',
+            'status': status, 'granularity': 'match' if status == 'match_metadata' else 'event_session' if status == 'event_metadata' else 'recording_part',
             'match_ids': ids, 'evidence': evidence, 'page_status': 'not_checked'})
-    confirmed = [r for r in resources if r['status'] in ('table_metadata', 'match_metadata')]
-    for resource in [r for r in confirmed if r['kind'] == 'replay'][:24]:
+    confirmed = [r for r in resources if r['status'] in ('table_metadata', 'match_metadata', 'event_metadata')]
+    for resource in [r for r in confirmed if r['kind'] == 'replay'][:60]:
         try:
             html = capture.get(resource['url'], as_json=False)
             title_match = re.search(r'<title[^>]*>(.*?)</title>', html, re.S | re.I)
@@ -307,7 +308,7 @@ def run(args):
               'metrics': metrics, 'collection': collection, 'discovery': discovery,
               'validation': validation, 'issues': issues, 'resources': resources,
               'limits': {'search_pages_per_keyword': 1, 'search_delay_seconds': SEARCH_DELAY_SECONDS,
-                         'max_authors': 8, 'max_rooms': 16, 'max_page_checks': 24}}
+                         'max_authors': 3, 'max_rooms': 3, 'max_page_checks': 60}}
     dump(directory / 'viewing.json', sample)
     dump(directory / 'report.json', report)
     summary = '# Official JSON → Douyu link probe\n\n```json\n' + json.dumps(

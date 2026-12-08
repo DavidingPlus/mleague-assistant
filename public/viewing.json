@@ -1,23 +1,20 @@
 {
   "schema": "douyu-link-probe-1",
-  "reference_date": "2026-12-08",
+  "reference_date": "2026-12-09",
   "season": {
     "year": 2026,
     "name": "2026-27レギュラーシーズン"
   },
-  "captured_at": "2026-12-08T12:57:32.411358+00:00",
-  "source_fetched_at": "2026-12-08T12:39:01.864Z",
+  "captured_at": "2026-12-08T15:31:38.594709+00:00",
+  "source_fetched_at": "2026-12-08T14:39:31.646Z",
   "collection": {
     "status": "success",
     "error_count": 0,
     "warning_count": 0
   },
   "validation": {
-    "status": "passed",
-    "current_live_tables": [
-      "A",
-      "B"
-    ],
+    "status": "partial",
+    "current_live_tables": [],
     "past_replay_tables": [
       "A",
       "B"
@@ -6841,29 +6838,29 @@
           "team_id": "T002",
           "team": "EX風林火山",
           "slug": "furinkazan",
-          "id": "nagai_kosuke",
-          "name": "永井孝典"
+          "id": "P0000091",
+          "name": "永井 孝典"
         },
         {
           "team_id": "T007",
           "team": "U-NEXT Pirates",
           "slug": "pirates",
-          "id": "mizuhara_akina",
-          "name": "瑞原明奈"
+          "id": "P0000026",
+          "name": "瑞原 明奈"
         },
         {
           "team_id": "T008",
           "team": "KADOKAWAサクラナイツ",
           "slug": "sakuraknights",
-          "id": "hori_shingo",
-          "name": "堀慎吾"
+          "id": "P0000030",
+          "name": "堀 慎吾"
         },
         {
           "team_id": "T011",
           "team": "EARTH JETS",
           "slug": "jets",
-          "id": "miura_tomohiro",
-          "name": "三浦智博"
+          "id": "P0000065",
+          "name": "三浦 智博"
         }
       ]
     },
@@ -6913,29 +6910,29 @@
           "team_id": "T001",
           "team": "赤坂ドリブンズ",
           "slug": "drivens",
-          "id": "watanabe_futoshi",
-          "name": "渡辺太"
+          "id": "P0000064",
+          "name": "渡辺 太"
         },
         {
           "team_id": "T004",
           "team": "渋谷ABEMAS",
           "slug": "abemas",
-          "id": "shiratori_syo",
-          "name": "白鳥翔"
+          "id": "P0000011",
+          "name": "白鳥 翔"
         },
         {
           "team_id": "T005",
           "team": "セガサミーフェニックス",
           "slug": "phoenix",
-          "id": "sano_hinako",
-          "name": "佐野ひなこ"
+          "id": "P0000114",
+          "name": "佐野 ひなこ"
         },
         {
           "team_id": "T010",
           "team": "BEAST X",
           "slug": "beast",
-          "id": "nakada_kana",
-          "name": "中田花奈"
+          "id": "P0000061",
+          "name": "中田 花奈"
         }
       ]
     },
@@ -11242,7 +11239,6 @@
       "id": "0zZVvP1A9e37O4E2",
       "kind": "replay",
       "url": "https://v.douyu.com/show/0zZVvP1A9e37O4E2",
-      "room_id": null,
       "author": "立直解说卡卡",
       "status": "table_metadata",
       "granularity": "recording_part",
@@ -11250,20 +11246,6 @@
         "L001_S025_0033_01B",
         "L001_S025_0033_02B"
       ],
-      "evidence": {
-        "dates": [
-          "2026-11-09"
-        ],
-        "tables": [],
-        "rounds": [],
-        "team_ids": [
-          "T002",
-          "T003",
-          "T006",
-          "T010"
-        ],
-        "event_named": false
-      },
       "page_status": "metadata_consistent"
     },
     {
@@ -11343,7 +11325,7 @@
       "id": "2Bj8vGANYwoMObnd",
       "kind": "replay",
       "url": "https://v.douyu.com/show/2Bj8vGANYwoMObnd",
-      "room_id": null,
+      "room_id": "12659282",
       "author": "优衣先辈",
       "status": "table_metadata",
       "granularity": "recording_part",
@@ -11368,7 +11350,6 @@
       "id": "2Bj8vGANYzrMObnd",
       "kind": "replay",
       "url": "https://v.douyu.com/show/2Bj8vGANYzrMObnd",
-      "room_id": "202437",
       "author": "立直解说卡卡",
       "status": "table_metadata",
       "granularity": "recording_part",
@@ -11376,22 +11357,6 @@
         "L001_S025_0038_01B",
         "L001_S025_0038_02B"
       ],
-      "evidence": {
-        "dates": [
-          "2026-11-17"
-        ],
-        "tables": [
-          "B"
-        ],
-        "rounds": [],
-        "team_ids": [
-          "T003",
-          "T004",
-          "T008",
-          "T011"
-        ],
-        "event_named": false
-      },
       "page_status": "metadata_consistent"
     },
     {
@@ -12116,7 +12081,7 @@
       "id": "Kp1QM83R0Lp7k4bj",
       "kind": "replay",
       "url": "https://v.douyu.com/show/Kp1QM83R0Lp7k4bj",
-      "room_id": "12659282",
+      "room_id": null,
       "author": "优衣先辈",
       "status": "table_metadata",
       "granularity": "recording_part",
@@ -12641,7 +12606,6 @@
       "id": "ZB5Kv9OogK2Ma93x",
       "kind": "replay",
       "url": "https://v.douyu.com/show/ZB5Kv9OogK2Ma93x",
-      "room_id": null,
       "author": "立直解说卡卡",
       "status": "table_metadata",
       "granularity": "recording_part",
@@ -12649,22 +12613,6 @@
         "L001_S025_0034_01B",
         "L001_S025_0034_02B"
       ],
-      "evidence": {
-        "dates": [
-          "2026-11-10"
-        ],
-        "tables": [
-          "B"
-        ],
-        "rounds": [],
-        "team_ids": [
-          "T004",
-          "T006",
-          "T010",
-          "T011"
-        ],
-        "event_named": false
-      },
       "page_status": "metadata_consistent"
     },
     {
@@ -13294,41 +13242,13 @@
       "page_status": "metadata_consistent"
     },
     {
-      "id": "12659282",
-      "kind": "live",
-      "url": "https://www.douyu.com/12659282",
-      "room_id": "12659282",
-      "author": "优衣先辈",
-      "is_live": true,
-      "status": "table_metadata",
-      "granularity": "table_session",
-      "match_ids": [
-        "L001_S025_0050_01A",
-        "L001_S025_0050_02A"
-      ],
-      "evidence": {
-        "dates": [
-          "2026-12-08"
-        ],
-        "tables": [
-          "A"
-        ],
-        "rounds": [],
-        "team_ids": [],
-        "event_named": true,
-        "date_basis": "live_observation"
-      },
-      "page_status": "room_metadata_received"
-    },
-    {
-      "id": "202437",
-      "kind": "live",
-      "url": "https://www.douyu.com/202437",
+      "id": "6Aw87OgObQj7YGkg",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/6Aw87OgObQj7YGkg",
       "room_id": "202437",
       "author": "立直解说卡卡",
-      "is_live": true,
       "status": "table_metadata",
-      "granularity": "table_session",
+      "granularity": "recording_part",
       "match_ids": [
         "L001_S025_0050_01B",
         "L001_S025_0050_02B"
@@ -13347,23 +13267,19 @@
           "T005",
           "T010"
         ],
-        "event_named": false,
-        "date_basis": "live_observation"
+        "event_named": false
       },
-      "page_status": "room_metadata_received"
+      "page_status": "metadata_consistent"
     },
     {
-      "id": "2967459",
-      "kind": "live",
-      "url": "https://www.douyu.com/2967459",
-      "room_id": "2967459",
-      "author": "Alisa丶sama",
-      "is_live": true,
-      "status": "event_metadata",
-      "granularity": "event_session",
+      "id": "a2JEMJAbaJZ7Nxml",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/a2JEMJAbaJZ7Nxml",
+      "room_id": "202437",
+      "author": "立直解说卡卡",
+      "status": "table_metadata",
+      "granularity": "recording_part",
       "match_ids": [
-        "L001_S025_0050_01A",
-        "L001_S025_0050_02A",
         "L001_S025_0050_01B",
         "L001_S025_0050_02B"
       ],
@@ -13371,13 +13287,44 @@
         "dates": [
           "2026-12-08"
         ],
-        "tables": [],
+        "tables": [
+          "B"
+        ],
+        "rounds": [],
+        "team_ids": [
+          "T001",
+          "T004",
+          "T005",
+          "T010"
+        ],
+        "event_named": false
+      },
+      "page_status": "metadata_consistent"
+    },
+    {
+      "id": "yVmjvBAbmDQWqkNb",
+      "kind": "replay",
+      "url": "https://v.douyu.com/show/yVmjvBAbmDQWqkNb",
+      "room_id": null,
+      "author": "优衣先辈",
+      "status": "table_metadata",
+      "granularity": "recording_part",
+      "match_ids": [
+        "L001_S025_0050_01A",
+        "L001_S025_0050_02A"
+      ],
+      "evidence": {
+        "dates": [
+          "2026-12-08"
+        ],
+        "tables": [
+          "A"
+        ],
         "rounds": [],
         "team_ids": [],
-        "event_named": true,
-        "date_basis": "live_observation"
+        "event_named": true
       },
-      "page_status": "room_metadata_received"
+      "page_status": "metadata_consistent"
     }
   ]
 }

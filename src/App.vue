@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { commentatorEntries, formatDate, formatTime, parseViewing } from './data'
 import { portraitForPlayer } from './portraits'
+import { GITHUB_DATA_URL, SYNC_INTERVAL_MS, cacheSnapshot, fetchSnapshot, isNewerOrEqual, readCachedSnapshot } from './sync'
 import teams from './teams.json'
 import type { Table, ViewingData } from './data'
 
@@ -11,7 +12,12 @@ const selectedDate = ref('')
 const tableFilter = ref<'all' | Table>('all')
 const loading = ref(true)
 const error = ref('')
-const source = ref('赛季数据')
+const source = ref('内置数据')
+const syncing = ref(false)
+const syncState = ref<'checking' | 'online' | 'offline' | 'imported'>('checking')
+const syncMessage = ref('正在检查 GitHub 最新数据…')
+const lastCheckedAt = ref<string | null>(null)
+const lastSuccessfulSync = ref<string | null>(null)
 const now = ref(Date.now())
 const failedPortraits = ref(new Set<string>())
 let clock: ReturnType<typeof setInterval>
@@ -23,6 +29,7 @@ const matches = computed(() => data.value?.matches.filter(m => m.date === select
 const tables = computed(() => (['A', 'B'] as Table[]).filter(t => (tableFilter.value === 'all' || tableFilter.value === t) && matches.value.some(m => m.table === t)))
 const replayCount = computed(() => data.value?.resources.filter(r => r.kind === 'replay').length ?? 0)
 const seasonYear = computed(() => data.value?.season?.year ?? Number(dates.value[0]?.slice(0, 4) || 2026))
+const stale = computed(() => data.value && now.value - Date.parse(data.value.captured_at) >= 15 * 60 * 1000)
 const replayDates = computed(() => {
   const byId = new Map(data.value?.matches.map(m => [m.id, m.date]))
   return new Set(data.value?.resources.filter(r => r.kind === 'replay').flatMap(r => r.match_ids.map(id => byId.get(id))))
@@ -38,24 +45,55 @@ function useData(value: unknown, label: string) {
   source.value = label
   error.value = ''
 }
+function applyUpdate(parsed: ViewingData, label: string) {
+  data.value = parsed
+  if (!parsed.matches.some(m => m.date === selectedDate.value)) {
+    selectedDate.value = parsed.matches.some(m => m.date === parsed.reference_date) ? parsed.reference_date : parsed.matches[0]!.date
+  }
+  source.value = label
+  error.value = ''
+}
 async function loadSample() {
   loading.value = true
   error.value = ''
+  source.value = '内置数据'
   try {
-    const response = await fetch(`${baseUrl}viewing.json`, { cache: 'no-store' })
-    if (!response.ok) throw new Error('暂时无法读取赛季数据，请重试。')
-    useData(await response.json(), '赛季数据')
-  } catch (cause) { error.value = cause instanceof Error ? cause.message : '数据加载失败。' }
-  finally { loading.value = false }
+    const cached = readCachedSnapshot(window.localStorage)
+    if (cached && isNewerOrEqual(cached.data, data.value)) applyUpdate(cached.data, '本地缓存')
+  } catch { /* Storage may be unavailable in private or restricted browsing. */ }
+  try {
+    const local = await fetchSnapshot(`${baseUrl}viewing.json`)
+    if (isNewerOrEqual(local.data, data.value)) applyUpdate(local.data, '内置数据')
+  } catch { /* The GitHub request can still recover if the bundled file is unavailable. */ }
+  loading.value = false
+  await syncGitHub()
+  if (!data.value) error.value = '无法读取观赛数据，请检查网络后重试，或导入已有数据。'
 }
-async function refreshSample() {
-  if (source.value !== '赛季数据' || loading.value) return
+async function syncGitHub() {
+  if (source.value === '已导入数据' || syncing.value) return
+  syncing.value = true
+  syncState.value = 'checking'
+  syncMessage.value = '正在检查 GitHub 最新数据…'
   try {
-    const response = await fetch(`${baseUrl}viewing.json`, { cache: 'no-store' })
-    if (!response.ok) return
-    const parsed = parseViewing(await response.json())
-    if (source.value === '赛季数据' && parsed.captured_at !== data.value?.captured_at) data.value = parsed
-  } catch { /* Keep the last valid snapshot if an update fails. */ }
+    const snapshot = await fetchSnapshot(`${GITHUB_DATA_URL}?sync=${Date.now()}`)
+    if (source.value === '已导入数据') return
+    lastSuccessfulSync.value = new Date().toISOString()
+    syncState.value = 'online'
+    if (isNewerOrEqual(snapshot.data, data.value)) {
+      applyUpdate(snapshot.data, 'GitHub 数据')
+      let cached = false
+      try { cached = cacheSnapshot(snapshot, window.localStorage) } catch { /* Keep the valid data in memory. */ }
+      syncMessage.value = cached ? '已与 GitHub 同步' : '已与 GitHub 同步；浏览器未能保存离线缓存'
+    } else syncMessage.value = '已检查 GitHub，保留本地较新的数据'
+  } catch {
+    if (source.value !== '已导入数据') {
+      syncState.value = 'offline'
+      syncMessage.value = data.value ? '暂时无法同步 GitHub，继续使用已有数据' : '暂时无法连接 GitHub'
+    }
+  } finally {
+    lastCheckedAt.value = new Date().toISOString()
+    syncing.value = false
+  }
 }
 async function importFile(event: Event) {
   const input = event.target as HTMLInputElement
@@ -64,6 +102,8 @@ async function importFile(event: Event) {
   try {
     if (file.size > 5 * 1024 * 1024) throw new Error('请选择小于 5 MB 的观赛数据文件。')
     useData(JSON.parse(await file.text()), '已导入数据')
+    syncState.value = 'imported'
+    syncMessage.value = '正在使用手动导入的数据，自动同步已暂停'
   } catch (cause) { error.value = cause instanceof SyntaxError ? '请选择有效的 viewing.json 文件。' : cause instanceof Error ? cause.message : '导入失败。' }
   finally { input.value = '' }
 }
@@ -87,7 +127,7 @@ watch(selectedDate, async () => {
 onMounted(() => {
   loadSample()
   clock = setInterval(() => { now.value = Date.now() }, 30_000)
-  refresh = setInterval(refreshSample, 60_000)
+  refresh = setInterval(syncGitHub, SYNC_INTERVAL_MS)
 })
 onUnmounted(() => { clearInterval(clock); clearInterval(refresh) })
 </script>
@@ -107,6 +147,7 @@ onUnmounted(() => { clearInterval(clock); clearInterval(refresh) })
     <div v-if="loading" class="empty-state" role="status">正在整理牌桌与赛程…</div>
     <template v-if="data && !loading">
       <section id="schedule" class="schedule" aria-label="比赛日程">
+        <div class="sync-status" :class="{ warning: syncState === 'offline' || stale }" role="status" aria-live="polite"><div><strong>{{ syncMessage }}</strong><span v-if="lastCheckedAt">最近检查 {{ formatTime(lastCheckedAt) }}（北京时间）</span><span>数据采集于 {{ formatTime(data.captured_at) }}（北京时间）</span><p v-if="stale">这份数据的直播状态已过期，直播入口已暂停显示；回放仍可使用，等待下一次采集更新。</p></div><button class="text-button" type="button" :disabled="syncing" @click="source === '已导入数据' ? loadSample() : syncGitHub()">{{ syncing ? '同步中…' : source === '已导入数据' ? '恢复自动同步' : '立即同步' }}</button></div>
         <div class="section-heading"><div><p class="eyebrow">THE SEASON, ONE DAY AT A TIME</p><h2>观赛日历<span>{{ data.matches.length }} 场赛程 · {{ replayCount }} 个回放分段</span></h2></div><button class="text-button reference-button" type="button" @click="selectedDate = data.reference_date; tableFilter = 'all'">回到参考日 <span aria-hidden="true">↗</span></button></div>
         <div class="calendar-panel"><div class="month-toolbar"><div class="month-navigation"><button type="button" aria-label="上个月" :disabled="months.indexOf(selectedDate.slice(0, 7)) <= 0" @click="moveMonth(-1)">←</button><label><span class="sr-only">选择月份</span><select :value="selectedDate.slice(0, 7)" aria-label="选择月份" @change="selectMonth(($event.target as HTMLSelectElement).value)"><option v-for="month in months" :key="month" :value="month">{{ month.slice(0, 4) }} 年 {{ Number(month.slice(5)) }} 月</option></select></label><button type="button" aria-label="下个月" :disabled="months.indexOf(selectedDate.slice(0, 7)) >= months.length - 1" @click="moveMonth(1)">→</button></div><span class="calendar-legend"><span class="date-dot has-replay" />有回放 <span class="date-dot" />赛程日期按日本时间</span></div>
           <nav class="date-strip" aria-label="选择比赛日"><button v-for="date in monthDates" :key="date" type="button" class="date-button" :class="{ active: date === selectedDate }" :aria-pressed="date === selectedDate" :aria-label="date" @click="selectedDate = date"><span>{{ formatDate(date, { weekday: 'short' }) }}</span><strong>{{ date.slice(8) }}</strong><span class="date-dot" :class="{ 'has-replay': replayDates.has(date) }" /></button></nav>
@@ -123,7 +164,7 @@ onUnmounted(() => { clearInterval(clock); clearInterval(refresh) })
         </article></div>
       </section>
       <aside class="data-note"><span aria-hidden="true">※</span><p>只展示阵容，不展示赛果。回放可能为分段；未找到的入口保留灰色。直播状态以最近 15 分钟内的采集为准。</p></aside>
-      <footer class="page-footer"><div><strong>M.LEAGUE 观赛手帖</strong><p>球迷制作的观赛助手 · <a :href="`${baseUrl}players/sources.json`" target="_blank" rel="noopener noreferrer">选手照片来源</a></p></div><div class="update-info"><span>{{ source }} · 更新于 {{ formatTime(data.captured_at) }}（北京时间）</span><details class="data-tools"><summary>数据更新</summary><div><label class="button import-button" for="json-file">导入观赛数据</label><input id="json-file" class="file-input" type="file" accept=".json,application/json" @change="importFile" /><button class="text-button" type="button" @click="loadSample">重新加载赛季数据</button><span v-if="data.collection.warning_count">{{ data.collection.warning_count }} 条来源告警</span></div></details></div></footer>
+      <footer class="page-footer"><div><strong>M.LEAGUE 观赛手帖</strong><p>球迷制作的观赛助手 · <a :href="`${baseUrl}players/sources.json`" target="_blank" rel="noopener noreferrer">选手照片来源</a></p></div><div class="update-info"><span>{{ source }} · 采集于 {{ formatTime(data.captured_at) }}（北京时间）</span><span v-if="lastSuccessfulSync" class="sync-last-success">上次成功检查 GitHub：{{ formatTime(lastSuccessfulSync) }}</span><details class="data-tools"><summary>数据更新</summary><div><label class="button import-button" for="json-file">导入观赛数据</label><input id="json-file" class="file-input" type="file" accept=".json,application/json" @change="importFile" /><button class="text-button" type="button" @click="loadSample">恢复自动同步</button><span v-if="data.collection.warning_count">{{ data.collection.warning_count }} 条来源告警</span></div></details></div></footer>
     </template>
   </main>
 </template>

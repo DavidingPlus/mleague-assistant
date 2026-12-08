@@ -3,6 +3,22 @@
   "reference_date": "2026-12-08",
   "captured_at": "2026-12-08T02:50:33.317039+00:00",
   "source_fetched_at": "2026-12-08T02:34:45.357Z",
+  "collection": {
+    "status": "success",
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "validation": {
+    "status": "partial",
+    "current_live_tables": [],
+    "past_replay_tables": [
+      "A",
+      "B"
+    ],
+    "single_match_replay_resources": 0,
+    "playback_verified": false,
+    "authorization_verified": false
+  },
   "matches": [
     {
       "id": "L001_S025_0046_01A",

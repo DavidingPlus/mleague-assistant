@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from probe_douyu import Capture, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, run
+from probe_douyu import Capture, DouyuApplicationError, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, run
 
 
 def official_fixture():
@@ -129,6 +129,7 @@ class DouyuProbeTest(unittest.TestCase):
                 report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
                 self.assertEqual(report['discovery'], {'status': 'blocked', 'skipped_searches': 8})
                 self.assertEqual(report['validation']['status'], 'blocked')
+                self.assertEqual(report['collection']['status'], 'failed')
                 self.assertEqual(len(report['issues']), 1)
                 if code != 429:
                     self.assertEqual(report['issues'][0]['api_error_code'], code)
@@ -139,6 +140,69 @@ class DouyuProbeTest(unittest.TestCase):
                 sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
                 self.assertEqual(len(sample['matches']), 8)
                 self.assertEqual(sample['resources'], [])
+
+    def test_collection_success_is_independent_of_coverage_and_supplementary_warnings(self):
+        title = '2026-12-7 B桌 Team10 Team11 Team12 Team13'
+        cases = [
+            ('offline rooms', None, 0, 0),
+            ('supplementary search', 'searchUser?', 0, 1),
+            ('live search', 'searchShow?', 1, 1),
+            ('video search', 'searchVideo?', 1, 1),
+            ('room metadata', '/betard/', 1, 1),
+            ('author replays', '/authorShowVideoList?', 1, 1),
+            ('watch page', '/show/', 1, 1),
+            ('supplementary risk block', 'searchUser?', 1, 9),
+        ]
+        for name, failed_path, exit_code, error_code in cases:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                def get(capture, url, as_json=True):
+                    if url == OFFICIAL:
+                        return official_fixture()
+                    if failed_path and failed_path in url and ('/search/api/' not in url or 'kw=M' in url):
+                        raise DouyuApplicationError(error_code, 'kw cannot be empty' if error_code == 1 else 'Search blocked')
+                    if '/searchVideo?' in url:
+                        return {'data': {'relateVideo': [{'hashId': 'abc123', 'roomId': 12, 'upId': 'author',
+                            'owner': 'Commentator', 'title': title}]}}
+                    if '/betard/' in url:
+                        return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'show_status': 0, 'videoLoop': 0}}
+                    if '/show/' in url:
+                        return '<title>' + title + '</title>'
+                    if '/authorShowVideoList?' in url:
+                        return {'data': {'list': []}}
+                    return {'data': {}}
+                def init(capture, directory, offline=False):
+                    capture.directory, capture.offline = directory, offline
+                    capture.requests = [{'requested_at': '2026-12-08T02:00:00Z'}]
+                args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
+                with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
+                    self.assertEqual(run(args), exit_code)
+                report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
+                sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+                self.assertEqual(sample['collection'], report['collection'])
+                self.assertEqual(sample['validation'], report['validation'])
+                self.assertEqual(report['validation']['current_live_tables'], [])
+                self.assertEqual(report['collection']['status'], 'failed' if exit_code else 'success')
+                if failed_path:
+                    self.assertEqual(len(report['issues']), 1)
+                    self.assertEqual(report['issues'][0]['severity'], 'error' if exit_code else 'warning')
+                if name == 'supplementary search':
+                    self.assertEqual(report['collection'], {'status': 'success', 'error_count': 0, 'warning_count': 1})
+                    self.assertEqual(report['discovery']['status'], 'incomplete')
+                    self.assertEqual(report['validation']['status'], 'partial')
+                    self.assertEqual(len(sample['resources']), 1)
+                if name == 'watch page':
+                    self.assertEqual(sample['resources'], [])
+
+    def test_invalid_official_data_still_stops_collection(self):
+        for mode, stale in [('fallback', False), ('api', True)]:
+            with self.subTest(mode=mode, stale=stale), tempfile.TemporaryDirectory() as directory:
+                source = official_fixture()
+                source.update(mode=mode, stale=stale)
+                args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
+                with patch.object(Capture, 'get', return_value=source), redirect_stdout(StringIO()):
+                    with self.assertRaisesRegex(ValueError, 'Official JSON is stale or in fallback mode'):
+                        run(args)
+                self.assertFalse((Path(directory) / 'viewing.json').exists())
 
     def test_real_pipeline_keeps_partial_coverage_and_unsafe_titles_out_of_output(self):
         title = '【2026-12-7 23点场】B桌 Team10 Team11 Team12 Team13 SECRET_SCORE'
@@ -165,7 +229,7 @@ class DouyuProbeTest(unittest.TestCase):
                 capture.requests = [{'requested_at': '2026-12-08T02:00:00Z'}]
             with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
                 status = run(args)
-            self.assertEqual(status, 1)
+            self.assertEqual(status, 0)
             sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
             report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
             self.assertEqual(report['validation']['status'], 'partial')
@@ -186,7 +250,7 @@ class DouyuProbeTest(unittest.TestCase):
                     return {'room': {'room_name': '2026-12-7 M联赛 A桌', 'show_status': 1, 'videoLoop': 0}}
                 return get(capture, url, as_json)
             with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', stale_live), redirect_stdout(StringIO()):
-                self.assertEqual(run(args), 1)
+                self.assertEqual(run(args), 0)
             sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
             report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
             self.assertFalse(any(r['kind'] == 'live' for r in sample['resources']))
@@ -198,7 +262,7 @@ class DouyuProbeTest(unittest.TestCase):
                     result['data']['relateVideo'][0]['isShort'] = 1
                 return result
             with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', highlight), redirect_stdout(StringIO()):
-                self.assertEqual(run(args), 1)
+                self.assertEqual(run(args), 0)
             sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
             self.assertFalse(any(r['kind'] == 'replay' for r in sample['resources']))
 

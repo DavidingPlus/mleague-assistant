@@ -50,7 +50,7 @@ jobs:
       - name: Test matching and spoiler-safe output
         run: python -m unittest discover -s poc -p 'test_*.py' -v
 
-      - name: Validate official matches against Douyu links
+      - name: Collect and validate viewing data
         id: collect
         env:
           MATCH_DATE: ${{ steps.date.outputs.date }}
@@ -60,6 +60,7 @@ jobs:
         if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
         shell: python
         run: |
+          import json
           import os
           from pathlib import Path
 
@@ -68,6 +69,11 @@ jobs:
           print(summary)
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
               output.write(summary)
+          report_path = Path('poc/output/ci/report.json')
+          if report_path.exists():
+              report = json.loads(report_path.read_text(encoding='utf-8'))
+              if report['collection']['warning_count']:
+                  print('::warning::Supplementary source requests failed; see report.json for details.')
 
       # Exact filenames exclude raw titles, source scores and watch-page HTML.
       - name: Upload diagnostic reports
@@ -82,7 +88,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Upload metadata-matched links
+      # Successful collection can have partial coverage; the JSON preserves that distinction.
+      - name: Upload viewing JSON
         if: ${{ success() && steps.collect.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:

@@ -19,6 +19,15 @@
     },
     "official_snapshot_age_seconds": 947.96
   },
+  "collection": {
+    "status": "success",
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "discovery": {
+    "status": "completed",
+    "skipped_searches": 0
+  },
   "validation": {
     "status": "partial",
     "current_live_tables": [],
@@ -1391,6 +1400,7 @@
   ],
   "limits": {
     "search_pages_per_keyword": 1,
+    "search_delay_seconds": 3,
     "max_authors": 8,
     "max_rooms": 16,
     "max_page_checks": 24

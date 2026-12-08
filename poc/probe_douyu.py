@@ -172,7 +172,7 @@ def run(args):
     issues = []
     discovery = {'status': 'completed', 'skipped_searches': 0}
 
-    def optional(url):
+    def optional(url, supplementary=False):
         search_request = url.startswith(SEARCH)
         if search_request and discovery['status'] == 'blocked':
             discovery['skipped_searches'] += 1
@@ -180,11 +180,13 @@ def run(args):
         try:
             return capture.get(url)
         except Exception as error:
-            issue = {'url': url, 'error_type': type(error).__name__, 'message': str(error)[:160]}
+            blocked = search_request and getattr(error, 'code', None) in (8, 9, 429)
+            issue = {'url': url, 'error_type': type(error).__name__, 'message': str(error)[:160],
+                     'severity': 'warning' if supplementary and not blocked else 'error'}
             if isinstance(error, DouyuApplicationError):
                 issue['api_error_code'] = error.code
             if search_request:
-                discovery['status'] = 'blocked' if getattr(error, 'code', None) in (8, 9, 429) else 'incomplete'
+                discovery['status'] = 'blocked' if blocked else 'incomplete'
             issues.append(issue)
             return {}
 
@@ -198,7 +200,8 @@ def run(args):
     # Search broadly, then enforce identity locally; Douyu search may ignore date/table terms.
     for endpoint in ('searchShow', 'searchUser', 'searchVideo'):
         for keyword in ('M联赛', 'A桌', 'B桌'):
-            data = optional(SEARCH + endpoint + '?' + urlencode({'kw': keyword, 'page': 1, 'pageSize': 30})).get('data', {})
+            url = SEARCH + endpoint + '?' + urlencode({'kw': keyword, 'page': 1, 'pageSize': 30})
+            data = optional(url, supplementary=endpoint == 'searchUser').get('data', {})
             for row in data.get('relateShow', []):
                 if row.get('rid'):
                     rooms[str(row['rid'])] = int(identity(row.get('roomName', ''), season_year, teams)['event_named'])
@@ -275,19 +278,23 @@ def run(args):
             resource['page_status'] = 'metadata_consistent' if page_status == resource['status'] and set(page_ids) == set(resource['match_ids']) else 'identity_unconfirmed'
         except Exception as error:
             resource['page_status'] = 'request_failed'
-            issues.append({'url': resource['url'], 'error_type': type(error).__name__})
+            issues.append({'url': resource['url'], 'error_type': type(error).__name__, 'severity': 'error'})
     usable = [r for r in confirmed if r['page_status'] in ('metadata_consistent', 'room_metadata_received')]
     live_tables = {m['table'] for m in matches if m['date'] == args.date.isoformat()
                    and any(r['kind'] == 'live' and m['id'] in r['match_ids'] for r in usable)}
     replay_tables = {m['table'] for m in matches if m['date'] < args.date.isoformat()
                      and any(r['kind'] == 'replay' and m['id'] in r['match_ids'] for r in usable)}
+    error_count = sum(i['severity'] == 'error' for i in issues)
+    collection = {'status': 'failed' if error_count else 'success',
+                  'error_count': error_count, 'warning_count': len(issues) - error_count}
     validation = {'status': 'blocked' if discovery['status'] == 'blocked' else
-                           'passed' if live_tables == {'A', 'B'} and replay_tables == {'A', 'B'} and not issues else 'partial',
+                           'passed' if live_tables == {'A', 'B'} and replay_tables == {'A', 'B'} and not error_count else 'partial',
         'current_live_tables': sorted(live_tables), 'past_replay_tables': sorted(replay_tables),
         'single_match_replay_resources': sum(r['kind'] == 'replay' and r['granularity'] == 'match' for r in usable),
         'playback_verified': False, 'authorization_verified': False}
     sample = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
               'captured_at': capture.requests[0]['requested_at'], 'source_fetched_at': official['fetchedAt'],
+              'collection': collection, 'validation': validation,
               'matches': matches, 'resources': usable}
     metrics = {'official_total': len(official['games']), 'window_matches': len(matches),
         'discovered_videos': len(videos), 'discovered_rooms': len(rooms),
@@ -297,20 +304,25 @@ def run(args):
         'official_snapshot_age_seconds': round((datetime.fromisoformat(sample['captured_at'])
             - datetime.fromisoformat(official['fetchedAt'].replace('Z', '+00:00'))).total_seconds(), 3)}
     report = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
-              'metrics': metrics, 'discovery': discovery, 'validation': validation, 'issues': issues, 'resources': resources,
+              'metrics': metrics, 'collection': collection, 'discovery': discovery,
+              'validation': validation, 'issues': issues, 'resources': resources,
               'limits': {'search_pages_per_keyword': 1, 'search_delay_seconds': SEARCH_DELAY_SECONDS,
                          'max_authors': 8, 'max_rooms': 16, 'max_page_checks': 24}}
     dump(directory / 'viewing.json', sample)
     dump(directory / 'report.json', report)
     summary = '# Official JSON → Douyu link probe\n\n```json\n' + json.dumps(
-        {'metrics': metrics, 'discovery': discovery, 'validation': validation, 'issues': issues}, ensure_ascii=False, indent=2) + '\n```\n'
+        {'metrics': metrics, 'collection': collection, 'discovery': discovery,
+         'validation': validation, 'issues': issues}, ensure_ascii=False, indent=2) + '\n```\n'
+    summary += ('\nCollection status controls CI success and viewing JSON upload. '
+                'Coverage status separately records live/replay evidence; '
+                'offline rooms and missing coverage do not fail an otherwise successful collection.\n')
     if discovery['status'] == 'blocked':
         summary += ('\nDouyu search was blocked; zero discoveries do not mean no resources exist. '
                     'Remaining searches were skipped without retries. '
                     'The runner access path remains unverified.\n')
     (directory / 'summary.md').write_text(summary, encoding='utf-8')
     print(summary)
-    return 0 if validation['status'] == 'passed' else 1
+    return 0 if collection['status'] == 'success' else 1
 
 
 if __name__ == '__main__':

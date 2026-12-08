@@ -7,7 +7,7 @@
 
 后续由 GitHub Actions 在赛前、两场之间和赛后更新数据，校验并去剧透后发布 JSON 供前端读取。页面展示更新时间，名单暂未取得时显示待定；精确更新延迟测量不作为继续开发的前置条件。观看权限由所选平台按用户自己的网络和账户判断。
 
-手动 [Official JSON to Douyu 工作流](.github/workflows/probe.yml) 运行新匹配测试及端到端 PoC。部分验证时保留诊断并明确失败，只有覆盖条件通过后才上传观赛 JSON。操作方式见 [PoC 运行说明](poc/README.md#github-actions)；尚未配置定时更新或站点数据发布。
+手动 [Official JSON to Douyu 工作流](.github/workflows/probe.yml) 运行匹配测试及端到端 PoC。采集成功即可上传安全观赛 JSON，未开播及回放覆盖不足保留为待验证；补充主播搜索错误记为告警，主要来源错误和搜索限流仍阻断上传。操作方式见 [PoC 运行说明](poc/README.md#github-actions)；尚未配置定时更新或站点数据发布。
 
 - [项目路线图](docs/roadmap.md)
 - [官网 JSON → 斗鱼实测结果](docs/douyu-results.md)

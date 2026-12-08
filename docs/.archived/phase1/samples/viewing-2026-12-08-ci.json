@@ -1,0 +1,1630 @@
+{
+  "schema": "phase1-experiment-1",
+  "reference_date": "2026-12-08",
+  "window": {
+    "from": "2026-12-01",
+    "to": "2026-12-15"
+  },
+  "captured_at": "2026-12-08T02:10:06.742258+00:00",
+  "source_fetched_at": "2026-12-08T01:34:18.363Z",
+  "teams": [
+    {
+      "id": "T001",
+      "name": "赤坂ドリブンズ",
+      "slug": "drivens"
+    },
+    {
+      "id": "T002",
+      "name": "EX風林火山",
+      "slug": "furinkazan"
+    },
+    {
+      "id": "T003",
+      "name": "KONAMI 麻雀格闘倶楽部",
+      "slug": "fightclub"
+    },
+    {
+      "id": "T004",
+      "name": "渋谷ABEMAS",
+      "slug": "abemas"
+    },
+    {
+      "id": "T005",
+      "name": "セガサミーフェニックス",
+      "slug": "phoenix"
+    },
+    {
+      "id": "T006",
+      "name": "TEAM RAIDEN / 雷電",
+      "slug": "raiden"
+    },
+    {
+      "id": "T007",
+      "name": "U-NEXT Pirates",
+      "slug": "pirates"
+    },
+    {
+      "id": "T008",
+      "name": "KADOKAWAサクラナイツ",
+      "slug": "sakuraknights"
+    },
+    {
+      "id": "T010",
+      "name": "BEAST X",
+      "slug": "beast"
+    },
+    {
+      "id": "T011",
+      "name": "EARTH JETS",
+      "slug": "jets"
+    }
+  ],
+  "matches": [
+    {
+      "id": "L001_S025_0046_01A",
+      "date": "2026-12-01",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-01T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T003",
+          "id": "P0000033",
+          "name": "伊達朱里紗"
+        },
+        {
+          "team_id": "T004",
+          "id": "P0000011",
+          "name": "白鳥翔"
+        },
+        {
+          "team_id": "T006",
+          "id": "P0000017",
+          "name": "瀬戸熊直樹"
+        },
+        {
+          "team_id": "T007",
+          "id": "P0000026",
+          "name": "瑞原明奈"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p173",
+        "url": "https://abema.tv/video/episode/444-1_s90_p173"
+      },
+      "broadcast": {
+        "id": "91ZoKMx3F2YXhH",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/91ZoKMx3F2YXhH",
+        "start_at": "2026-12-01T19:00:00+09:00"
+      },
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0046_02A",
+      "date": "2026-12-01",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T003",
+          "id": "P0000008",
+          "name": "高宮まり"
+        },
+        {
+          "team_id": "T004",
+          "id": "P0000027",
+          "name": "日向藍子"
+        },
+        {
+          "team_id": "T006",
+          "id": "P0000032",
+          "name": "本田朋広"
+        },
+        {
+          "team_id": "T007",
+          "id": "P0000020",
+          "name": "朝倉康心"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p174",
+        "url": "https://abema.tv/video/episode/444-1_s90_p174"
+      },
+      "broadcast": {
+        "id": "91ZoKMx3F2YXhH",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/91ZoKMx3F2YXhH",
+        "start_at": "2026-12-01T19:00:00+09:00"
+      },
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0046_01B",
+      "date": "2026-12-01",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": "P0000001",
+          "name": "園田賢"
+        },
+        {
+          "team_id": "T002",
+          "id": "P0000004",
+          "name": "二階堂亜樹"
+        },
+        {
+          "team_id": "T005",
+          "id": "P0000050",
+          "name": "醍醐大"
+        },
+        {
+          "team_id": "T011",
+          "id": "P0000039",
+          "name": "HIRO柴田"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p175",
+        "url": "https://abema.tv/video/episode/444-1_s90_p175"
+      },
+      "broadcast": null,
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0046_02B",
+      "date": "2026-12-01",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": "P0000063",
+          "name": "浅見真紀"
+        },
+        {
+          "team_id": "T002",
+          "id": "P0000004",
+          "name": "二階堂亜樹"
+        },
+        {
+          "team_id": "T005",
+          "id": "P0000015",
+          "name": "茅森早香"
+        },
+        {
+          "team_id": "T011",
+          "id": "P0000074",
+          "name": "逢川恵夢"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p176",
+        "url": "https://abema.tv/video/episode/444-1_s90_p176"
+      },
+      "broadcast": null,
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0047_01A",
+      "date": "2026-12-03",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-03T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": "P0000003",
+          "name": "鈴木たろう"
+        },
+        {
+          "team_id": "T002",
+          "id": "P0000006",
+          "name": "勝又健志"
+        },
+        {
+          "team_id": "T003",
+          "id": "P0000008",
+          "name": "高宮まり"
+        },
+        {
+          "team_id": "T010",
+          "id": "P0000031",
+          "name": "東城りお"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p177",
+        "url": "https://abema.tv/video/episode/444-1_s90_p177"
+      },
+      "broadcast": {
+        "id": "8jGpd1Z3ucnS2B",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/8jGpd1Z3ucnS2B",
+        "start_at": "2026-12-03T19:00:00+09:00"
+      },
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0047_02A",
+      "date": "2026-12-03",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": "P0000064",
+          "name": "渡辺太"
+        },
+        {
+          "team_id": "T002",
+          "id": "P0000091",
+          "name": "永井孝典"
+        },
+        {
+          "team_id": "T003",
+          "id": "P0000005",
+          "name": "滝沢和典"
+        },
+        {
+          "team_id": "T010",
+          "id": "P0000061",
+          "name": "中田花奈"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p178",
+        "url": "https://abema.tv/video/episode/444-1_s90_p178"
+      },
+      "broadcast": {
+        "id": "8jGpd1Z3ucnS2B",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/8jGpd1Z3ucnS2B",
+        "start_at": "2026-12-03T19:00:00+09:00"
+      },
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0047_01B",
+      "date": "2026-12-03",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T005",
+          "id": "P0000047",
+          "name": "竹内元太"
+        },
+        {
+          "team_id": "T006",
+          "id": "P0000018",
+          "name": "黒沢咲"
+        },
+        {
+          "team_id": "T007",
+          "id": "P0000026",
+          "name": "瑞原明奈"
+        },
+        {
+          "team_id": "T008",
+          "id": "P0000113",
+          "name": "尻無濱航"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p179",
+        "url": "https://abema.tv/video/episode/444-1_s90_p179"
+      },
+      "broadcast": null,
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0047_02B",
+      "date": "2026-12-03",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T005",
+          "id": "P0000114",
+          "name": "佐野ひなこ"
+        },
+        {
+          "team_id": "T006",
+          "id": "P0000032",
+          "name": "本田朋広"
+        },
+        {
+          "team_id": "T007",
+          "id": "P0000036",
+          "name": "鈴木優"
+        },
+        {
+          "team_id": "T008",
+          "id": "P0000023",
+          "name": "岡田紗佳"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p180",
+        "url": "https://abema.tv/video/episode/444-1_s90_p180"
+      },
+      "broadcast": null,
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0048_01A",
+      "date": "2026-12-04",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-04T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T006",
+          "id": "P0000016",
+          "name": "萩原聖人"
+        },
+        {
+          "team_id": "T007",
+          "id": "P0000038",
+          "name": "仲林圭"
+        },
+        {
+          "team_id": "T010",
+          "id": "P0000075",
+          "name": "下石戟"
+        },
+        {
+          "team_id": "T011",
+          "id": "P0000065",
+          "name": "三浦智博"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p181",
+        "url": "https://abema.tv/video/episode/444-1_s90_p181"
+      },
+      "broadcast": {
+        "id": "8jGpaamAVPBzFZ",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/8jGpaamAVPBzFZ",
+        "start_at": "2026-12-04T19:00:00+09:00"
+      },
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0048_02A",
+      "date": "2026-12-04",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T006",
+          "id": "P0000017",
+          "name": "瀬戸熊直樹"
+        },
+        {
+          "team_id": "T007",
+          "id": "P0000036",
+          "name": "鈴木優"
+        },
+        {
+          "team_id": "T010",
+          "id": "P0000061",
+          "name": "中田花奈"
+        },
+        {
+          "team_id": "T011",
+          "id": "P0000086",
+          "name": "石井一馬"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p182",
+        "url": "https://abema.tv/video/episode/444-1_s90_p182"
+      },
+      "broadcast": {
+        "id": "8jGpaamAVPBzFZ",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/8jGpaamAVPBzFZ",
+        "start_at": "2026-12-04T19:00:00+09:00"
+      },
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0048_01B",
+      "date": "2026-12-04",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": "P0000022",
+          "name": "内川幸太郎"
+        },
+        {
+          "team_id": "T003",
+          "id": "P0000033",
+          "name": "伊達朱里紗"
+        },
+        {
+          "team_id": "T004",
+          "id": "P0000010",
+          "name": "多井隆晴"
+        },
+        {
+          "team_id": "T008",
+          "id": "P0000023",
+          "name": "岡田紗佳"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p183",
+        "url": "https://abema.tv/video/episode/444-1_s90_p183"
+      },
+      "broadcast": null,
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0048_02B",
+      "date": "2026-12-04",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": "P0000006",
+          "name": "勝又健志"
+        },
+        {
+          "team_id": "T003",
+          "id": "P0000007",
+          "name": "佐々木寿人"
+        },
+        {
+          "team_id": "T004",
+          "id": "P0000012",
+          "name": "松本吉弘"
+        },
+        {
+          "team_id": "T008",
+          "id": "P0000030",
+          "name": "堀慎吾"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": {
+        "id": "444-1_s90_p184",
+        "url": "https://abema.tv/video/episode/444-1_s90_p184"
+      },
+      "broadcast": null,
+      "replay_status": "metadata_confirmed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0049_01A",
+      "date": "2026-12-07",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-07T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T003",
+          "id": "P0000005",
+          "name": "滝沢和典"
+        },
+        {
+          "team_id": "T004",
+          "id": "P0000010",
+          "name": "多井隆晴"
+        },
+        {
+          "team_id": "T005",
+          "id": "P0000050",
+          "name": "醍醐大"
+        },
+        {
+          "team_id": "T011",
+          "id": "P0000039",
+          "name": "HIRO柴田"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "9rEvRMV3iMgwc3",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/9rEvRMV3iMgwc3",
+        "start_at": "2026-12-07T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0049_02A",
+      "date": "2026-12-07",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T003",
+          "id": "P0000008",
+          "name": "高宮まり"
+        },
+        {
+          "team_id": "T004",
+          "id": "P0000010",
+          "name": "多井隆晴"
+        },
+        {
+          "team_id": "T005",
+          "id": "P0000015",
+          "name": "茅森早香"
+        },
+        {
+          "team_id": "T011",
+          "id": "P0000074",
+          "name": "逢川恵夢"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "9rEvRMV3iMgwc3",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/9rEvRMV3iMgwc3",
+        "start_at": "2026-12-07T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0049_01B",
+      "date": "2026-12-07",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": "P0000001",
+          "name": "園田賢"
+        },
+        {
+          "team_id": "T006",
+          "id": "P0000032",
+          "name": "本田朋広"
+        },
+        {
+          "team_id": "T008",
+          "id": "P0000113",
+          "name": "尻無濱航"
+        },
+        {
+          "team_id": "T010",
+          "id": "P0000060",
+          "name": "鈴木大介"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0049_02B",
+      "date": "2026-12-07",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": "P0000003",
+          "name": "鈴木たろう"
+        },
+        {
+          "team_id": "T006",
+          "id": "P0000017",
+          "name": "瀬戸熊直樹"
+        },
+        {
+          "team_id": "T008",
+          "id": "P0000030",
+          "name": "堀慎吾"
+        },
+        {
+          "team_id": "T010",
+          "id": "P0000031",
+          "name": "東城りお"
+        }
+      ],
+      "lineup_status": "announced",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0050_01A",
+      "date": "2026-12-08",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-08T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "ARNd7NkScLiy9R",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/ARNd7NkScLiy9R",
+        "start_at": "2026-12-08T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0050_02A",
+      "date": "2026-12-08",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "ARNd7NkScLiy9R",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/ARNd7NkScLiy9R",
+        "start_at": "2026-12-08T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0050_01B",
+      "date": "2026-12-08",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0050_02B",
+      "date": "2026-12-08",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0051_01A",
+      "date": "2026-12-10",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-10T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "ARNd755BKuD8Ph",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/ARNd755BKuD8Ph",
+        "start_at": "2026-12-10T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0051_02A",
+      "date": "2026-12-10",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "ARNd755BKuD8Ph",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/ARNd755BKuD8Ph",
+        "start_at": "2026-12-10T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0051_01B",
+      "date": "2026-12-10",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0051_02B",
+      "date": "2026-12-10",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0052_01A",
+      "date": "2026-12-11",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-11T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "9rEvTAoiEZ6eaj",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/9rEvTAoiEZ6eaj",
+        "start_at": "2026-12-11T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0052_02A",
+      "date": "2026-12-11",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T003",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "9rEvTAoiEZ6eaj",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/9rEvTAoiEZ6eaj",
+        "start_at": "2026-12-11T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0052_01B",
+      "date": "2026-12-11",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0052_02B",
+      "date": "2026-12-11",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0053_01A",
+      "date": "2026-12-14",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-14T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T003",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "DjHRzWuWa522MD",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/DjHRzWuWa522MD",
+        "start_at": "2026-12-14T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0053_02A",
+      "date": "2026-12-14",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T003",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "DjHRzWuWa522MD",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/DjHRzWuWa522MD",
+        "start_at": "2026-12-14T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0053_01B",
+      "date": "2026-12-14",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0053_02B",
+      "date": "2026-12-14",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T007",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0054_01A",
+      "date": "2026-12-15",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 1,
+      "start_at": "2026-12-15T19:00:00+09:00",
+      "time_status": "broadcast_start",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "Ah7rdxWXg4iG55",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/Ah7rdxWXg4iG55",
+        "start_at": "2026-12-15T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0054_02A",
+      "date": "2026-12-15",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "A",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T002",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T005",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T010",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T011",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": {
+        "id": "Ah7rdxWXg4iG55",
+        "channel_id": "mahjong",
+        "url": "https://abema.tv/channels/mahjong/slots/Ah7rdxWXg4iG55",
+        "start_at": "2026-12-15T19:00:00+09:00"
+      },
+      "replay_status": "not_observed",
+      "broadcast_status": "metadata_confirmed"
+    },
+    {
+      "id": "L001_S025_0054_01B",
+      "date": "2026-12-15",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 1,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    },
+    {
+      "id": "L001_S025_0054_02B",
+      "date": "2026-12-15",
+      "season_id": "L001_S025",
+      "phase": "regular",
+      "table": "B",
+      "round": 2,
+      "start_at": null,
+      "time_status": "unconfirmed",
+      "players": [
+        {
+          "team_id": "T001",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T004",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T006",
+          "id": null,
+          "name": null
+        },
+        {
+          "team_id": "T008",
+          "id": null,
+          "name": null
+        }
+      ],
+      "lineup_status": "pending",
+      "lineup_sources": [
+        "https://m-league.jp/api/mleague/data?kind=games"
+      ],
+      "replay": null,
+      "broadcast": null,
+      "replay_status": "not_observed",
+      "broadcast_status": "not_observed"
+    }
+  ]
+}

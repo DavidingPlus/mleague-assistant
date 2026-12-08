@@ -1,0 +1,291 @@
+{
+  "metrics": {
+    "official_total": 300,
+    "roster_players": 40,
+    "teams": 10,
+    "portrait_names": 40,
+    "player_id_drift_matches": 0,
+    "repeat_page_equal": true,
+    "abema_season": "444-1_s90",
+    "page_sizes": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      21
+    ],
+    "total_programs": 921,
+    "episode_groups": {
+      "444-1_eg0": 184,
+      "444-1_eg14": 168,
+      "444-1_eg12": 60,
+      "444-1_eg16": 1,
+      "444-1_eg30": 458,
+      "444-1_eg25": 1,
+      "444-1_eg10": 49
+    },
+    "program_delta": null,
+    "epg_available_dates": [
+      "20261201",
+      "20261202",
+      "20261203",
+      "20261204",
+      "20261205",
+      "20261206",
+      "20261207",
+      "20261208",
+      "20261209",
+      "20261210",
+      "20261211",
+      "20261212",
+      "20261213",
+      "20261214",
+      "20261215"
+    ],
+    "mynavi_rows": 8,
+    "cross_checks": [
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-08",
+        "round": 1,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-08",
+        "round": 2,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-08",
+        "round": 1,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-08",
+        "round": 2,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-07",
+        "round": 1,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-07",
+        "round": 2,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-07",
+        "round": 1,
+        "equal": true
+      },
+      {
+        "source": "https://news.mynavi.jp/top/entertainment/entertainment/m_league/",
+        "date": "2026-12-07",
+        "round": 2,
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-01-a1",
+        "match_id": "L001_S025_0046_01A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-01-b1",
+        "match_id": "L001_S025_0046_01B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-01-a2",
+        "match_id": "L001_S025_0046_02A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-01-b2",
+        "match_id": "L001_S025_0046_02B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-03-a1",
+        "match_id": "L001_S025_0047_01A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-03-b1",
+        "match_id": "L001_S025_0047_01B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-03-a2",
+        "match_id": "L001_S025_0047_02A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-03-b2",
+        "match_id": "L001_S025_0047_02B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-04-a1",
+        "match_id": "L001_S025_0048_01A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-04-b1",
+        "match_id": "L001_S025_0048_01B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-04-a2",
+        "match_id": "L001_S025_0048_02A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-04-b2",
+        "match_id": "L001_S025_0048_02B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-07-a1",
+        "match_id": "L001_S025_0049_01A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-07-b1",
+        "match_id": "L001_S025_0049_01B",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-07-a2",
+        "match_id": "L001_S025_0049_02A",
+        "equal": true
+      },
+      {
+        "source": "https://mj-news.net/mleague/games/2026-12-07-b2",
+        "match_id": "L001_S025_0049_02B",
+        "equal": true
+      }
+    ],
+    "page_checks": [
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/8jGpaamAVPBzFZ",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/8jGpd1Z3ucnS2B",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/91ZoKMx3F2YXhH",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/9rEvRMV3iMgwc3",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/9rEvTAoiEZ6eaj",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/ARNd755BKuD8Ph",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/ARNd7NkScLiy9R",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/Ah7rdxWXg4iG55",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/channels/mahjong/slots/DjHRzWuWa522MD",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p173",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p174",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p175",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p176",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p177",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p178",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p179",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p180",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p181",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p182",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p183",
+        "status": "region_restricted"
+      },
+      {
+        "url": "https://abema.tv/video/episode/444-1_s90_p184",
+        "status": "region_restricted"
+      }
+    ],
+    "window_matches": 36,
+    "replay_matches": 12,
+    "broadcast_matches": 18,
+    "pending_lineups": 20,
+    "dates": {
+      "2026-12-01": 4,
+      "2026-12-03": 4,
+      "2026-12-04": 4,
+      "2026-12-07": 4,
+      "2026-12-08": 4,
+      "2026-12-10": 4,
+      "2026-12-11": 4,
+      "2026-12-14": 4,
+      "2026-12-15": 4
+    },
+    "official_snapshot_age_seconds": 2148.379
+  },
+  "issues": [
+    {
+      "kind": "x_probe_failed",
+      "severity": "warning",
+      "error_type": "HTTPError"
+    }
+  ]
+}

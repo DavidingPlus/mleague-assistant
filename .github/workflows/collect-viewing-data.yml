@@ -58,7 +58,7 @@ jobs:
         id: collect
         env:
           MATCH_DATE: ${{ steps.date.outputs.date }}
-        run: python scripts/probe_douyu.py --date "$MATCH_DATE" --output scripts/output/ci
+        run: python scripts/probe_douyu.py --date "$MATCH_DATE" --season --previous public/viewing.json --output scripts/output/ci
 
       - name: Show validation summary
         if: ${{ !cancelled() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}

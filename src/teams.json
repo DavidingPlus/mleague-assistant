@@ -1,0 +1,52 @@
+{
+  "jets": {
+    "name": "EARTH JETS",
+    "image": "league/jets.png",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-JETS.png"
+  },
+  "drivens": {
+    "name": "赤坂ドリブンズ",
+    "image": "league/drivens.png",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-DRIVENS-nonepadding.png?v=2"
+  },
+  "furinkazan": {
+    "name": "EX風林火山",
+    "image": "league/furinkazan.png",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-EX-nonepadding.png"
+  },
+  "sakuraknights": {
+    "name": "KADOKAWAサクラナイツ",
+    "image": "league/sakuraknights.png",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-sakuraknights-nonepadding.png"
+  },
+  "fightclub": {
+    "name": "KONAMI麻雀格闘倶楽部",
+    "image": "league/fightclub.png",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-KONAMI-nonepadding.png"
+  },
+  "abemas": {
+    "name": "CyberAgent ABEMAS",
+    "image": "league/abemas.svg",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-ABEMAS-nonepadding.svg"
+  },
+  "phoenix": {
+    "name": "セガサミーフェニックス",
+    "image": "league/phoenix.svg",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-phoenix-nonepadding.svg"
+  },
+  "raiden": {
+    "name": "TEAM RAIDEN / 雷電",
+    "image": "league/raiden.svg",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-RAIDEN-nonepadding.svg"
+  },
+  "beast": {
+    "name": "BEAST X",
+    "image": "league/beast.png",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-BEAST-nonepadding.png"
+  },
+  "pirates": {
+    "name": "U-NEXT Pirates",
+    "image": "league/pirates.svg",
+    "source": "https://m-league.jp/assets/media/img/common/t-logo-U-NEXT-PIRATES-nonepadding.svg"
+  }
+}

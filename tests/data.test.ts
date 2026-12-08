@@ -8,14 +8,18 @@ const snapshot = () => JSON.parse(readFileSync(new URL('../public/viewing.json',
 
 test('real snapshot supports pending lineups and table-level recording parts without inventing matches', () => {
   const data = parseViewing(snapshot())
-  assert.equal(data.matches.length, 36)
+  assert.equal(data.matches.length, 300)
+  assert.equal(data.season?.year, 2026)
+  assert.equal(data.matches[0]!.date, '2026-09-14')
+  assert.ok(resourcesForTable(data, '2026-09-14', 'A').length > 0)
   assert.ok(data.resources.length > 0)
   assert.ok(data.matches.some(m => m.players.every(p => p.id && p.name)))
   assert.equal(data.matches.filter(m => m.date === data.reference_date).length, 4)
   assert.ok(resourcesForTable(data, '2026-12-01', 'A').length > 0)
   assert.equal(resourcesForTable(data, '2026-12-02', 'A').length, 0)
   assert.equal(data.resources.filter(r => r.granularity === 'match').length, 0)
-  assert.ok(data.resources.every(r => ['立直猫头鹰', '优衣先辈', 'Alisa丶sama'].includes(r.author!)))
+  assert.ok(data.resources.every(r => ['立直解说卡卡', '优衣先辈', 'Alisa丶sama'].includes(r.author!)))
+  assert.ok(data.resources.some(r => r.author === '立直解说卡卡'))
   assert.equal(formatTime('2026-12-08T02:35:08.110Z'), '12/08 10:35')
 })
 
@@ -49,8 +53,8 @@ test('each named commentator has live, replay or disabled entries; stale live UR
   assert.ok(resourcesForTable(data, data.reference_date, 'A', now + 24 * 60 * 60_000).every(r => r.kind === 'replay'))
   assert.ok(commentatorEntries(data, '2026-12-15', 'A', now).every(e => !e.resources.length))
   const old = snapshot()
-  old.resources[0].author = '立直解说卡卡'
-  assert.ok(parseViewing(old).resources.every(r => r.author !== '立直解说卡卡'))
+  old.resources[0].author = '立直猫头鹰'
+  assert.ok(parseViewing(old).resources.every(r => r.author !== '立直猫头鹰'))
 })
 
 test('only selected public fields survive import and players are ordered by team ID', () => {
@@ -71,6 +75,7 @@ test('only selected public fields survive import and players are ordered by team
 test('invalid imports, unsafe links, unverified candidates and wrong match associations are rejected', () => {
   const cases: ((data: ReturnType<typeof snapshot>) => void)[] = [
     d => { d.schema = 'unknown' },
+    d => { d.season = { year: '2026', name: 'invalid' } },
     d => { d.collection.status = 'failed' },
     d => { d.matches[0].date = '2026-02-30' },
     d => { d.matches[0].players.pop() },

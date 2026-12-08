@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from probe_douyu import Capture, DouyuApplicationError, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, run
+from probe_douyu import Capture, DouyuApplicationError, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, merge_replays, run
 
 
 def official_fixture():
@@ -44,6 +44,74 @@ class DouyuProbeTest(unittest.TestCase):
         self.assertEqual([p['team_id'] for p in rows[0]['players']], ['T00', 'T01', 'T02', 'T03'])
         self.assertNotIn('rank', json.dumps(rows))
         self.assertNotIn('point', json.dumps(rows))
+
+    def test_full_season_retains_early_games_outside_the_reference_window(self):
+        source = official_fixture()
+        source['games'][0]['date'] = '2026-09-13T15:00:00Z'
+        self.assertEqual(len(match_rows(source, date(2026, 12, 8))), 7)
+        full = match_rows(source, date(2026, 12, 8), full_season=True)
+        self.assertEqual(len(full), 8)
+        self.assertEqual(full[0]['date'], '2026-09-14')
+
+    def test_previous_replays_survive_incremental_updates_without_stale_live_or_other_authors(self):
+        replay = {'id': 'part1', 'kind': 'replay', 'url': 'https://v.douyu.com/show/part1',
+                  'author': 'Commentator', 'status': 'table_metadata', 'granularity': 'recording_part',
+                  'match_ids': ['7-0-1', '7-0-2'], 'page_status': 'metadata_consistent', 'title': 'SECRET_RESULT'}
+        old = {'schema': 'douyu-link-probe-1', 'collection': {'status': 'success'}, 'resources': [replay,
+               {**replay, 'id': 'other', 'author': '立直猫头鹰'}, {**replay, 'id': 'live', 'kind': 'live'},
+               {**replay, 'id': 'bad', 'url': 'javascript:alert(1)'}]}
+        merged = merge_replays(old, [], [], self.matches)
+        self.assertEqual([r['id'] for r in merged], ['part1'])
+        self.assertNotIn('SECRET_RESULT', json.dumps(merged))
+        self.assertEqual(merge_replays(old, [], [{**replay, 'page_status': 'identity_unconfirmed'}], self.matches), [])
+        old['collection']['status'] = 'failed'
+        with self.assertRaises(ValueError):
+            merge_replays(old, [], [], self.matches)
+
+    def test_archive_pagination_reaches_season_start_and_stops_on_repeated_pages(self):
+        source = official_fixture()
+        source['games'] += [{**g, 'id': 'early-' + g['id'], 'date': '2026-09-13T15:00:00Z'} for g in source['games'][:2]]
+        pages, checked = [], []
+        titles = {'late': '2026-12-7 M联赛 A桌', 'early': '2026-09-14 M联赛 A桌'}
+        def get(capture, url, as_json=True):
+            if url == OFFICIAL:
+                return source
+            if '/betard/' in url:
+                return {'room': {'nickname': 'Commentator', 'up_id': 'author', 'show_status': 0}}
+            if '/searchVideo?' in url:
+                return {'data': {}}
+            if '/authorShowVideoList?' in url:
+                page = int(url.split('page=')[1].split('&')[0])
+                pages.append(page)
+                key = 'late' if page == 1 else 'early'
+                return {'data': {'list': [{'time': titles[key].split(' M')[0], 'video_list': [
+                    {'hash_id': key, 'author': 'Commentator', 'title': titles[key]}]}]}}
+            if '/show/' in url:
+                checked.append(url.rsplit('/', 1)[1])
+                return '<title>' + titles[url.rsplit('/', 1)[1]] + '</title>'
+            raise AssertionError(url)
+        def init(capture, directory, offline=False):
+            capture.directory, capture.offline = directory, offline
+            capture.requests = [{'requested_at': '2026-12-08T02:00:00Z'}]
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False,
+                                      season=True, history_pages=12, max_page_checks=600, previous=None)
+            with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 0)
+            sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+            self.assertEqual(pages, [1, 2, 3])
+            self.assertEqual(len(sample['matches']), 10)
+            self.assertEqual({r['id'] for r in sample['resources']}, {'early', 'late'})
+            prior = {**sample, 'resources': [r for r in sample['resources'] if r['id'] == 'late']}
+            Path(directory, 'prior.json').write_text(json.dumps(prior), encoding='utf-8')
+            args.previous = str(Path(directory, 'prior.json'))
+            args.max_page_checks = 1
+            checked.clear()
+            with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 0)
+            updated = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+            self.assertEqual(checked, ['early'])
+            self.assertEqual({r['id'] for r in updated['resources']}, {'early', 'late'})
 
     def test_recording_hour_and_anchor_nickname_are_not_match_numbers(self):
         result = identity('【2026-12-4 21点场】A2哥：M联赛 A桌', 2026, self.teams)

@@ -13,6 +13,7 @@ export type Resource = {
 }
 export type ViewingData = {
   schema: string
+  season: { year: number; name: string } | null
   reference_date: string
   captured_at: string
   source_fetched_at: string
@@ -117,6 +118,11 @@ export function parseViewing(value: unknown): ViewingData {
   if (new Set(resources.map(r => `${r.kind}/${r.id}`)).size !== resources.length) throw new Error('观赛入口 ID 重复。')
   return {
     schema: text(input.schema), reference_date: day(input.reference_date),
+    season: input.season == null ? null : (() => {
+      const season = object(input.season)
+      if (!Number.isInteger(season.year) || Number(season.year) < 2018) throw new Error('赛季信息无效。')
+      return { year: Number(season.year), name: text(season.name) }
+    })(),
     captured_at: timestamp(input.captured_at), source_fetched_at: timestamp(input.source_fetched_at),
     collection: { status: text(collection.status), warning_count: Number(collection.warning_count) },
     validation: { status: text(validation.status), playback_verified: validation.playback_verified === true },

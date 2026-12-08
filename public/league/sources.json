@@ -1,0 +1,15 @@
+{
+  "league_logo": "https://m-league.jp/assets/media/img/common/logo-row.svg",
+  "teams": {
+    "jets": "https://m-league.jp/assets/media/img/common/t-logo-JETS.png",
+    "drivens": "https://m-league.jp/assets/media/img/common/t-logo-DRIVENS-nonepadding.png?v=2",
+    "furinkazan": "https://m-league.jp/assets/media/img/common/t-logo-EX-nonepadding.png",
+    "sakuraknights": "https://m-league.jp/assets/media/img/common/t-logo-sakuraknights-nonepadding.png",
+    "fightclub": "https://m-league.jp/assets/media/img/common/t-logo-KONAMI-nonepadding.png",
+    "abemas": "https://m-league.jp/assets/media/img/common/t-logo-ABEMAS-nonepadding.svg",
+    "phoenix": "https://m-league.jp/assets/media/img/common/t-logo-phoenix-nonepadding.svg",
+    "raiden": "https://m-league.jp/assets/media/img/common/t-logo-RAIDEN-nonepadding.svg",
+    "beast": "https://m-league.jp/assets/media/img/common/t-logo-BEAST-nonepadding.png",
+    "pirates": "https://m-league.jp/assets/media/img/common/t-logo-U-NEXT-PIRATES-nonepadding.svg"
+  }
+}

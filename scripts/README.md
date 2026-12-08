@@ -9,10 +9,18 @@
 ```powershell
 conda activate mleague-assistant
 python -m unittest discover -s scripts -p 'test_*.py' -v
-python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-2026-12-08
+python scripts/probe_douyu.py --date 2026-12-08 --season --previous public/viewing.json --output scripts/output/douyu-2026-12-08
 ```
 
-`--date` 默认为日本当天，官网比赛窗口为前后各七天及当天。输出目录位于 Git 忽略的 `scripts/output/`。
+`--date` 默认为日本当天，`--season` 保留官网返回的整个赛季；不传该选项时仍为前后各七天窗口。输出目录位于 Git 忽略的 `scripts/output/`。
+
+首次回溯整季历史可以运行：
+
+```powershell
+python scripts/probe_douyu.py --season --history-pages 12 --max-page-checks 600 --previous public/viewing.json --output scripts/output/full-season
+```
+
+按主播逐页读取回放，遇到空页、重复页或早于本季开始的页面时停止，不下载视频。`--previous` 合并之前已核实且仍属于本季的回放，丢弃旧直播和非指定主播；新发现的近期回放优先检查，避免重复核对旧分段占满检查额度。网页底部可导入采集成功的 `viewing.json`。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -38,7 +46,7 @@ python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-20
 - `match_metadata` 还需明确场次证据；同一房间按天切换 A/B 桌是允许的。
 - 白桌／白卓对应 A，黑桌／黒卓对应 B。有赛事日期但无桌号的官方直播及双屏入口记录为 `event_metadata` / `event_session`，页面标明“未分桌 / 双屏”，不宣称具体桌级覆盖。
 - 正在直播需要房间状态为开播且不是视频轮播；缺少标题日期时记录实际直播观察日，标题仍写过去日期时不绑定。未开播房间保持 `offline_candidate`，不证明当日直播关联。
-- 当前只采集立直猫头鹰（11880449）、优衣先辈（12659282）、Alisa丶sama（2967459）。每个账号读取第一页回放列表，并搜索第一页视频，最多核对 60 个观看页；报告记录上限。回放列表不依赖视频搜索是否命中。
+- 当前只采集立直解说卡卡（202437）、优衣先辈（12659282）、Alisa丶sama（2967459）。默认每个账号读取第一页回放列表，并搜索第一页视频，最多核对 60 个观看页；历史回溯可显式增加分页和检查额度，报告记录上限。回放列表不依赖视频搜索是否命中。
 
 采集结果与覆盖验证分别记录，观赛 JSON 也携带这两项状态：
 

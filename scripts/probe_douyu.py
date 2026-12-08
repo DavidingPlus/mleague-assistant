@@ -40,12 +40,12 @@ def dump(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def match_rows(official, reference_date):
+def match_rows(official, reference_date, full_season=False):
     start, end = reference_date - timedelta(days=7), reference_date + timedelta(days=7)
     rows = []
     for game in official['games']:
         day = datetime.fromisoformat(game['date'].replace('Z', '+00:00')).astimezone(JST).date()
-        if not start <= day <= end:
+        if not full_season and not start <= day <= end:
             continue
         if game['desk'] not in (0, 1) or game['no'] not in (1, 2) or len(game['players']) != 4:
             raise ValueError('Unsupported table, round or team count')
@@ -122,6 +122,35 @@ class DouyuApplicationError(ValueError):
     def __init__(self, code, message):
         self.code = code
         super().__init__(f'Douyu application error {code}: {str(message)[:160]}')
+
+
+def merge_replays(previous, current, observed, matches):
+    if previous.get('schema') != 'douyu-link-probe-1' or previous.get('collection', {}).get('status') != 'success':
+        raise ValueError('Previous snapshot must be a successful viewing snapshot')
+    by_id = {m['id']: m for m in matches}
+    authors = {c['name'] for c in COMMENTATORS}
+    rejected = {r['id'] for r in observed if r['kind'] == 'replay' and
+                r['page_status'] in ('identity_unconfirmed', 'request_failed')}
+    retained = {}
+    for resource in previous.get('resources', []):
+        rid = resource.get('id', '')
+        linked = [by_id.get(mid) for mid in resource.get('match_ids', [])]
+        event_scope = resource.get('granularity') == 'event_session' and resource.get('status') == 'event_metadata'
+        if (resource.get('kind') != 'replay' or resource.get('author') not in authors or rid in rejected
+                or not re.fullmatch(r'[A-Za-z0-9]+', rid)
+                or resource.get('url') != 'https://v.douyu.com/show/' + rid
+                or resource.get('page_status') != 'metadata_consistent'
+                or resource.get('status') not in ('event_metadata', 'table_metadata', 'match_metadata')
+                or resource.get('granularity') not in ('match', 'recording_part', 'table_session', 'event_session')
+                or ((resource.get('granularity') == 'event_session') != (resource.get('status') == 'event_metadata'))
+                or (resource.get('granularity') == 'match' and (len(linked) != 1 or resource.get('status') != 'match_metadata'))
+                or not linked or any(m is None for m in linked)):
+            continue
+        if len({m['date'] if event_scope else (m['date'], m['table']) for m in linked}) == 1:
+            retained[('replay', rid)] = {key: resource[key] for key in (
+                'id', 'kind', 'url', 'author', 'status', 'granularity', 'match_ids', 'page_status')}
+    retained.update({(r['kind'], r['id']): r for r in current})
+    return list(retained.values())
 
 
 class Capture:
@@ -201,7 +230,10 @@ def run(args):
     official = capture.get(OFFICIAL)
     if official.get('mode') != 'api' or official.get('stale') is not False:
         raise ValueError('Official JSON is stale or in fallback mode')
-    matches = match_rows(official, args.date)
+    full_season = getattr(args, 'season', False)
+    history_pages = getattr(args, 'history_pages', 1)
+    max_page_checks = getattr(args, 'max_page_checks', 60)
+    matches = match_rows(official, args.date, full_season)
     teams = list({p['team_id']: p for m in matches for p in m['players']}.values())
     season_year = official['season']['year']
     rooms, videos, room_data = {}, {}, {}
@@ -225,14 +257,25 @@ def run(args):
     # Read each verified author's recordings directly, even if video search returned nothing.
     up_ids = {room['up_id'] for room in room_data.values() if room.get('up_id')}
     for up_id in sorted(up_ids):
-        url = 'https://v.douyu.com/wgapi/vod/center/authorShowVideoList?' + urlencode({'up_id': up_id, 'page': 1, 'limit': 30})
-        for row in optional(url).get('data', {}).get('list', []):
-            for video in row.get('video_list', []):
-                video_id = video.get('hash_id')
-                if video_id and normalized(video.get('author')) in authors:
-                    videos.setdefault(video_id, {'id': video_id, 'room_id': None, 'up_id': up_id,
-                        'author': authors[normalized(video.get('author'))]['name'], 'title': video.get('title', ''),
-                        'is_short': False, 'origin': 'author_replays'})
+        seen = set()
+        for page in range(1, history_pages + 1):
+            url = 'https://v.douyu.com/wgapi/vod/center/authorShowVideoList?' + urlencode({'up_id': up_id, 'page': page, 'limit': 30})
+            rows = optional(url).get('data', {}).get('list', [])
+            fresh = 0
+            page_dates = []
+            for row in rows:
+                page_dates.extend(identity(row.get('time', ''), season_year, teams)['dates'])
+                for video in row.get('video_list', []):
+                    video_id = video.get('hash_id')
+                    if video_id and video_id not in seen and normalized(video.get('author')) in authors:
+                        seen.add(video_id)
+                        fresh += 1
+                        videos.setdefault(video_id, {'id': video_id, 'room_id': None, 'up_id': up_id,
+                            'author': authors[normalized(video.get('author'))]['name'], 'title': video.get('title', ''),
+                            'is_short': False, 'origin': 'author_replays'})
+            # Stop on exhausted/repeated pages or once the descending archive predates the season.
+            if not fresh or (page_dates and min(page_dates) < matches[0]['date']):
+                break
     resources = []
     observed_day = datetime.fromisoformat(capture.requests[0]['requested_at']).astimezone(JST).date().isoformat()
     for room_id in sorted(rooms):
@@ -270,7 +313,12 @@ def run(args):
             'status': status, 'granularity': 'match' if status == 'match_metadata' else 'event_session' if status == 'event_metadata' else 'recording_part',
             'match_ids': ids, 'evidence': evidence, 'page_status': 'not_checked'})
     confirmed = [r for r in resources if r['status'] in ('table_metadata', 'match_metadata', 'event_metadata')]
-    for resource in [r for r in confirmed if r['kind'] == 'replay'][:60]:
+    previous_path = getattr(args, 'previous', None)
+    previous = json.loads(Path(previous_path).read_text(encoding='utf-8')) if previous_path else None
+    known = {r['id'] for r in previous.get('resources', []) if r.get('kind') == 'replay'} if previous else set()
+    replay_checks = sorted((r for r in confirmed if r['kind'] == 'replay'), key=lambda r: (
+        r['id'] in known, -date.fromisoformat(r['evidence']['dates'][0]).toordinal(), r['id']))
+    for resource in replay_checks[:max_page_checks]:
         try:
             html = capture.get(resource['url'], as_json=False)
             title_match = re.search(r'<title[^>]*>(.*?)</title>', html, re.S | re.I)
@@ -281,6 +329,8 @@ def run(args):
             resource['page_status'] = 'request_failed'
             issues.append({'url': resource['url'], 'error_type': type(error).__name__, 'severity': 'error'})
     usable = [r for r in confirmed if r['page_status'] in ('metadata_consistent', 'room_metadata_received')]
+    if previous is not None:
+        usable = merge_replays(previous, usable, resources, matches)
     live_tables = {m['table'] for m in matches if m['date'] == args.date.isoformat()
                    and any(r['kind'] == 'live' and m['id'] in r['match_ids'] for r in usable)}
     replay_tables = {m['table'] for m in matches if m['date'] < args.date.isoformat()
@@ -294,6 +344,7 @@ def run(args):
         'single_match_replay_resources': sum(r['kind'] == 'replay' and r['granularity'] == 'match' for r in usable),
         'playback_verified': False, 'authorization_verified': False}
     sample = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
+              'season': {'year': season_year, 'name': official['season'].get('name', str(season_year))},
               'captured_at': capture.requests[0]['requested_at'], 'source_fetched_at': official['fetchedAt'],
               'collection': collection, 'validation': validation,
               'matches': matches, 'resources': usable}
@@ -308,7 +359,8 @@ def run(args):
               'metrics': metrics, 'collection': collection, 'discovery': discovery,
               'validation': validation, 'issues': issues, 'resources': resources,
               'limits': {'search_pages_per_keyword': 1, 'search_delay_seconds': SEARCH_DELAY_SECONDS,
-                         'max_authors': 3, 'max_rooms': 3, 'max_page_checks': 60}}
+                         'max_authors': 3, 'max_rooms': 3, 'max_author_pages': history_pages,
+                         'full_season': full_season, 'max_page_checks': max_page_checks}}
     dump(directory / 'viewing.json', sample)
     dump(directory / 'report.json', report)
     summary = '# Official JSON → Douyu link probe\n\n```json\n' + json.dumps(
@@ -331,4 +383,8 @@ if __name__ == '__main__':
     parser.add_argument('--date', type=date.fromisoformat, default=datetime.now(JST).date())
     parser.add_argument('--output', default='scripts/output/douyu')
     parser.add_argument('--offline', action='store_true', help='Reuse the exact captured metadata without network')
+    parser.add_argument('--season', action='store_true', help='Include every match returned for the current season')
+    parser.add_argument('--history-pages', type=int, choices=range(1, 21), default=1, metavar='1..20')
+    parser.add_argument('--max-page-checks', type=int, choices=range(1, 601), default=60, metavar='1..600')
+    parser.add_argument('--previous', help='Retain verified season replays from an earlier successful snapshot')
     raise SystemExit(run(parser.parse_args()))

@@ -3,5 +3,7 @@ __pycache__/
 poc/output/
 .venv/
 .cache/
-web/node_modules/
-web/dist/
+node_modules/
+dist/
+.pnpm-store/
+pnpm-lock.yaml

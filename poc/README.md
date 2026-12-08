@@ -61,6 +61,6 @@ python poc/probe_douyu.py --date 2026-12-08 --output poc/output/douyu-2026-12-08
 
 诊断报告和摘要在部分验证、被阻断或失败时仍尽量上传；观赛 JSON 在采集成功且离线测试通过时上传，允许覆盖仍为 `partial`，告警会在 Actions 日志显示。同一仓库的采集工作流串行运行，避免彼此叠加搜索请求；这不能控制其他仓库或其他用户的出口流量。原始响应不上传。工作流尚未包含定时采集、前端构建或站点发布。
 
-下载成功产物中的 `viewing.json` 后，可在 [本地网页原型](../web/README.md) 中点击“导入 JSON”，检查赛程、阵容和桌级观赛入口。网页也可读取手工替换的 `web/public/viewing.json`，目前不自动下载 Actions 产物。
+下载成功产物中的 `viewing.json` 后，可在 [本地网页原型](../README.md) 中点击“导入 JSON”，检查赛程、阵容和桌级观赛入口。网页也可读取手工替换的 `public/viewing.json`，目前不自动下载 Actions 产物。
 
 验证计划见 [独立计划](../docs/douyu-poc-plan.md)，实测结果见 [当前实测记录](../docs/douyu-results.md)。

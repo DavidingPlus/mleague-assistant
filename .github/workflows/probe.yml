@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Serialize this repository's probe runs; this cannot control other users of an egress IP.
+concurrency:
+  group: douyu-metadata-probe
+  cancel-in-progress: false
+
 jobs:
   probe:
     runs-on: ubuntu-latest

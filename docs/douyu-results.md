@@ -52,3 +52,9 @@
 - 搜索完整性：当前限制为每关键词 1 页、最多 8 个主播、16 个房间和 24 个回放页面检查。
 
 参考 GitHub 的 [Simple Live 斗鱼实现](https://github.com/xiaoyaocz/dart_simple_live/blob/master/simple_live_core/lib/src/douyu_site.dart)核对搜索与房间端点，参考 [biliLive-tools](https://github.com/renmu123/biliLive-tools)及同作者的 [douyu-api 回放字段](https://github.com/renmu123/douyu-video-cli/blob/main/packages/douyu-api/src/api/video.ts)。没有引入这些项目的客户端、录制或下载功能。
+
+## 后续 CI 结果：搜索被阻断
+
+用户随后提供的 GitHub runner 摘要显示：官网取得 300 条，窗口 36 场，但首条搜索及其后 8 条搜索均返回业务错误 `9`（“搜索过于频繁，请稍后再试”），视频和房间发现数均为 0。这是搜索请求被拒绝，不能解释为没有直播或回放，也不能据此确定是出口 IP、地区或请求头导致。
+
+对照上述 Simple Live 源码，原脚本漏了匿名设备 Cookie，User-Agent 也仅为 `Mozilla/5.0`。现补齐每轮固定的匿名设备请求头，将搜索前等待调整为 3 秒，首次遇到错误 8／9 或 HTTP 429 就停止后续搜索并记录 `blocked`，CI 也增加同仓库运行互斥。3 秒不是平台保证的安全频率；这些修正仅经离线测试，尚未证明 runner 已能访问。本地网络与 runner 的采集可用性仍须分别验证。

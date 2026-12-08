@@ -9,8 +9,9 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
-from probe_douyu import Capture, OFFICIAL, associate, identity, match_rows, run
+from probe_douyu import Capture, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, run
 
 
 def official_fixture():
@@ -87,6 +88,57 @@ class DouyuProbeTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'application error 1: kw cannot be empty'):
                     capture.get('https://www.douyu.com/japi/search/api/searchVideo?kw=A')
             self.assertEqual(capture.requests[0]['http_status'], 200)
+            self.assertEqual(capture.requests[0]['api_error_code'], 1)
+            saved = json.loads((Path(directory) / 'requests.json').read_text(encoding='utf-8'))
+            self.assertEqual(saved[0]['api_error_code'], 1)
+
+    def test_search_spacing_and_anonymous_device_headers_are_scoped_and_stable(self):
+        responses = [BytesIO(b'{"error":0,"data":{}}') for _ in range(3)]
+        for response in responses:
+            response.status = 200
+        with tempfile.TemporaryDirectory() as directory:
+            capture = Capture(Path(directory))
+            with patch('probe_douyu.urlopen', side_effect=responses) as fetch, patch('probe_douyu.time.sleep') as sleep:
+                capture.get(SEARCH + 'searchShow?kw=A')
+                capture.get(SEARCH + 'searchVideo?kw=A')
+                capture.get(OFFICIAL)
+            first, second, official = [call.args[0] for call in fetch.call_args_list]
+            cookie = first.get_header('Cookie')
+            self.assertEqual(cookie, f'dy_did={capture.device_id};acf_did={capture.device_id}')
+            self.assertEqual(second.get_header('Cookie'), cookie)
+            self.assertIsNone(official.get_header('Cookie'))
+            self.assertIn('Chrome/', first.get_header('User-agent'))
+            self.assertEqual([call.args[0] for call in sleep.call_args_list],
+                             [SEARCH_DELAY_SECONDS, SEARCH_DELAY_SECONDS, .3])
+            self.assertNotIn(cookie, (Path(directory) / 'requests.json').read_text(encoding='utf-8'))
+
+    def test_search_block_stops_remaining_searches_and_keeps_diagnostic_artifacts(self):
+        for code in (8, 9, 429):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as directory:
+                official = BytesIO(json.dumps(official_fixture()).encode())
+                official.status = 200
+                blocked = BytesIO(json.dumps({'error': code, 'msg': 'Search blocked', 'data': {}}).encode())
+                blocked.status = 200
+                if code == 429:
+                    blocked = HTTPError(SEARCH + 'searchShow', 429, 'Too Many Requests', {}, None)
+                args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
+                with patch('probe_douyu.urlopen', side_effect=[official, blocked]) as fetch, \
+                        patch('probe_douyu.time.sleep'), redirect_stdout(StringIO()):
+                    self.assertEqual(run(args), 1)
+                self.assertEqual(fetch.call_count, 2)
+                report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
+                self.assertEqual(report['discovery'], {'status': 'blocked', 'skipped_searches': 8})
+                self.assertEqual(report['validation']['status'], 'blocked')
+                self.assertEqual(len(report['issues']), 1)
+                if code != 429:
+                    self.assertEqual(report['issues'][0]['api_error_code'], code)
+                self.assertEqual(report['metrics']['discovered_videos'], 0)
+                self.assertEqual(len(report['resources']), 0)
+                self.assertIn('zero discoveries do not mean no resources exist',
+                              (Path(directory) / 'summary.md').read_text(encoding='utf-8'))
+                sample = json.loads((Path(directory) / 'viewing.json').read_text(encoding='utf-8'))
+                self.assertEqual(len(sample['matches']), 8)
+                self.assertEqual(sample['resources'], [])
 
     def test_real_pipeline_keeps_partial_coverage_and_unsafe_titles_out_of_output(self):
         title = '【2026-12-7 23点场】B桌 Team10 Team11 Team12 Team13 SECRET_SCORE'

@@ -8,6 +8,7 @@ from html import unescape
 import json
 from pathlib import Path
 import re
+import secrets
 import time
 import unicodedata
 from urllib.parse import urlencode, urlsplit
@@ -16,6 +17,9 @@ from urllib.request import Request, urlopen
 JST = timezone(timedelta(hours=9))
 OFFICIAL = 'https://m-league.jp/api/mleague/data?kind=games'
 SEARCH = 'https://www.douyu.com/japi/search/api/'
+USER_AGENT = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+              '(KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edg/114.0.1823.51')
+SEARCH_DELAY_SECONDS = 3
 # Short names observed in Chinese commentary titles; unknown names are never guessed.
 ALIASES = {
     'drivens': ['赤坂', '掘机', '掘进'], 'furinkazan': ['风林火山', '風林火山', '火山'],
@@ -106,9 +110,17 @@ def associate(evidence, matches):
     return 'ambiguous', [m['id'] for m in found]
 
 
+class DouyuApplicationError(ValueError):
+    def __init__(self, code, message):
+        self.code = code
+        super().__init__(f'Douyu application error {code}: {str(message)[:160]}')
+
+
 class Capture:
     def __init__(self, directory, offline=False):
         self.directory, self.offline = directory, offline
+        # One anonymous device per run; never rotate identities in response to a block.
+        self.device_id = secrets.token_hex(16)
         self.requests = json.loads((directory / 'requests.json').read_text(encoding='utf-8')) if offline else []
 
     def get(self, url, as_json=True):
@@ -126,11 +138,13 @@ class Capture:
         if self.offline:
             body = path.read_text(encoding='utf-8')
         else:
+            time.sleep(SEARCH_DELAY_SECONDS if url.startswith(SEARCH) else .3)
             row = {'url': url, 'requested_at': datetime.now(timezone.utc).isoformat(), 'http_status': None}
             try:
-                time.sleep(.3)
-                with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0',
-                             'Referer': 'https://www.douyu.com/search/'}), timeout=20) as response:
+                headers = {'User-Agent': USER_AGENT, 'Referer': 'https://www.douyu.com/search/'}
+                if parsed.hostname == 'www.douyu.com':
+                    headers['Cookie'] = f'dy_did={self.device_id};acf_did={self.device_id}'
+                with urlopen(Request(url, headers=headers), timeout=20) as response:
                     row['http_status'] = response.status
                     body = response.read().decode('utf-8')
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -144,7 +158,11 @@ class Capture:
                 dump(self.directory / 'requests.json', self.requests)
         result = json.loads(body) if as_json else body
         if as_json and 'error' in result and result['error'] != 0:
-            raise ValueError(f'Douyu application error {result["error"]}: {str(result.get("msg", ""))[:160]}')
+            error = DouyuApplicationError(result['error'], result.get('msg', ''))
+            if not self.offline:
+                row.update(api_error_code=error.code, error_type=type(error).__name__)
+                dump(self.directory / 'requests.json', self.requests)
+            raise error
         return result
 
 
@@ -152,12 +170,22 @@ def run(args):
     directory = Path(args.output)
     capture = Capture(directory, args.offline)
     issues = []
+    discovery = {'status': 'completed', 'skipped_searches': 0}
 
     def optional(url):
+        search_request = url.startswith(SEARCH)
+        if search_request and discovery['status'] == 'blocked':
+            discovery['skipped_searches'] += 1
+            return {}
         try:
             return capture.get(url)
         except Exception as error:
-            issues.append({'url': url, 'error_type': type(error).__name__, 'message': str(error)[:160]})
+            issue = {'url': url, 'error_type': type(error).__name__, 'message': str(error)[:160]}
+            if isinstance(error, DouyuApplicationError):
+                issue['api_error_code'] = error.code
+            if search_request:
+                discovery['status'] = 'blocked' if getattr(error, 'code', None) in (8, 9, 429) else 'incomplete'
+            issues.append(issue)
             return {}
 
     official = capture.get(OFFICIAL)
@@ -253,7 +281,8 @@ def run(args):
                    and any(r['kind'] == 'live' and m['id'] in r['match_ids'] for r in usable)}
     replay_tables = {m['table'] for m in matches if m['date'] < args.date.isoformat()
                      and any(r['kind'] == 'replay' and m['id'] in r['match_ids'] for r in usable)}
-    validation = {'status': 'passed' if live_tables == {'A', 'B'} and replay_tables == {'A', 'B'} and not issues else 'partial',
+    validation = {'status': 'blocked' if discovery['status'] == 'blocked' else
+                           'passed' if live_tables == {'A', 'B'} and replay_tables == {'A', 'B'} and not issues else 'partial',
         'current_live_tables': sorted(live_tables), 'past_replay_tables': sorted(replay_tables),
         'single_match_replay_resources': sum(r['kind'] == 'replay' and r['granularity'] == 'match' for r in usable),
         'playback_verified': False, 'authorization_verified': False}
@@ -268,12 +297,17 @@ def run(args):
         'official_snapshot_age_seconds': round((datetime.fromisoformat(sample['captured_at'])
             - datetime.fromisoformat(official['fetchedAt'].replace('Z', '+00:00'))).total_seconds(), 3)}
     report = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
-              'metrics': metrics, 'validation': validation, 'issues': issues, 'resources': resources,
-              'limits': {'search_pages_per_keyword': 1, 'max_authors': 8, 'max_rooms': 16, 'max_page_checks': 24}}
+              'metrics': metrics, 'discovery': discovery, 'validation': validation, 'issues': issues, 'resources': resources,
+              'limits': {'search_pages_per_keyword': 1, 'search_delay_seconds': SEARCH_DELAY_SECONDS,
+                         'max_authors': 8, 'max_rooms': 16, 'max_page_checks': 24}}
     dump(directory / 'viewing.json', sample)
     dump(directory / 'report.json', report)
     summary = '# Official JSON → Douyu link probe\n\n```json\n' + json.dumps(
-        {'metrics': metrics, 'validation': validation, 'issues': issues}, ensure_ascii=False, indent=2) + '\n```\n'
+        {'metrics': metrics, 'discovery': discovery, 'validation': validation, 'issues': issues}, ensure_ascii=False, indent=2) + '\n```\n'
+    if discovery['status'] == 'blocked':
+        summary += ('\nDouyu search was blocked; zero discoveries do not mean no resources exist. '
+                    'Remaining searches were skipped without retries. '
+                    'The runner access path remains unverified.\n')
     (directory / 'summary.md').write_text(summary, encoding='utf-8')
     print(summary)
     return 0 if validation['status'] == 'passed' else 1

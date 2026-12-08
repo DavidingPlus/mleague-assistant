@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 poc/output/
 .venv/
+.cache/
+web/node_modules/
+web/dist/

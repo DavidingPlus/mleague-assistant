@@ -61,6 +61,10 @@ async function loadSiteData() {
   } catch { error.value = '无法读取观赛数据，请检查网络后重试。' }
   finally { loading.value = false }
 }
+function goToToday() {
+  selectedDate.value = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  tableFilter.value = 'all'
+}
 function selectMonth(month: string) {
   const date = dates.value.find(d => d.startsWith(month))
   if (date) selectedDate.value = date
@@ -117,7 +121,7 @@ onUnmounted(() => { clearInterval(clock) })
     <div v-if="loading" class="empty-state" role="status">正在整理牌桌与赛程…</div>
     <template v-if="data && !loading">
       <section id="schedule" class="schedule" aria-label="比赛日程">
-        <div class="section-heading"><div><p class="eyebrow">THE SEASON, ONE DAY AT A TIME</p><h2>观赛日历<span>{{ data.matches.length }} 场赛程 · {{ replayCount }} 个回放分段</span></h2></div><button class="text-button reference-button" type="button" @click="selectedDate = data.reference_date; tableFilter = 'all'">回到参考日 <span aria-hidden="true">↗</span></button></div>
+        <div class="section-heading"><div><p class="eyebrow">THE SEASON, ONE DAY AT A TIME</p><h2>观赛日历<span>{{ data.matches.length }} 场赛程 · {{ replayCount }} 个回放分段</span></h2></div><button class="text-button reference-button" type="button" @click="goToToday">回到今天 <span aria-hidden="true">↗</span></button></div>
         <div class="calendar-panel"><div class="month-toolbar"><div class="month-navigation"><button type="button" aria-label="上个月" :disabled="months.indexOf(selectedDate.slice(0, 7)) <= 0" @click="moveMonth(-1)">←</button><label><span class="sr-only">选择月份</span><select :value="selectedDate.slice(0, 7)" aria-label="选择月份" @change="selectMonth(($event.target as HTMLSelectElement).value)"><option v-for="month in months" :key="month" :value="month">{{ month.slice(0, 4) }} 年 {{ Number(month.slice(5)) }} 月</option></select></label><button type="button" aria-label="下个月" :disabled="months.indexOf(selectedDate.slice(0, 7)) >= months.length - 1" @click="moveMonth(1)">→</button></div><span class="calendar-legend"><span class="date-dot has-replay" />有回放 <span class="date-dot" />赛程日期按日本时间</span></div>
           <nav class="date-strip" aria-label="选择比赛日"><button v-for="date in monthDates" :key="date" type="button" class="date-button" :class="{ active: date === selectedDate }" :aria-pressed="date === selectedDate" :aria-label="date" @click="selectedDate = date"><span>{{ formatDate(date, { weekday: 'short' }) }}</span><strong>{{ date.slice(8) }}</strong><span class="date-dot" :class="{ 'has-replay': replayDates.has(date) }" /></button></nav>
         </div>

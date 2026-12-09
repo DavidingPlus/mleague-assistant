@@ -30,6 +30,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
         with:
+          # Use a PAT so snapshot pushes trigger the build and test workflows.
+          token: ${{ secrets.ACTIONS_PUSH_TOKEN }}
           persist-credentials: true
 
       - name: Set up Python

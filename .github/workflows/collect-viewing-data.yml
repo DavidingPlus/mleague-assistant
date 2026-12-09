@@ -8,8 +8,8 @@ on:
       - 'scripts/probe_douyu.py'
       - 'src/commentators.json'
   schedule:
-    # Every 10 minutes, 16:00–00:50 China time on usual match days, plus a daily replay refresh.
-    - cron: '*/10 8-16 * * 1,2,4,5'
+    # Every 10 minutes, 14:00–00:50 China time on usual match days, plus a daily replay refresh.
+    - cron: '*/10 6-16 * * 1,2,4,5'
     - cron: '10 2 * * *'
   workflow_dispatch:
     inputs:

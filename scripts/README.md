@@ -66,7 +66,7 @@ python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-20
 
 ## GitHub Actions
 
-现有 [工作流](../.github/workflows/collect-viewing-data.yml) 名为 **Collect Viewing Data**，支持手动触发和定时采集。合入默认分支后，可通过 **Actions → Collect Viewing Data → Run workflow** 选择日本日期。通常比赛日北京时间 16:00 至次日 00:50 每 10 分钟采集，另于每天 10:10 更新回放。
+现有 [工作流](../.github/workflows/collect-viewing-data.yml) 名为 **Collect Viewing Data**，支持手动触发和定时采集。合入默认分支后，可通过 **Actions → Collect Viewing Data → Run workflow** 选择日本日期。通常比赛日（周一、周二、周四、周五）北京时间 14:00 至次日 00:50 每 10 分钟采集，另于每天 10:10 更新回放。
 
 诊断报告和摘要在部分验证、被阻断或失败时仍尽量上传；观赛 JSON 在采集成功且离线测试通过时上传，允许覆盖仍为 `partial`，告警会在 Actions 日志显示。同一仓库的采集工作流串行运行，避免彼此叠加搜索请求；这不能控制其他仓库或其他用户的出口流量。原始响应不上传，不包含前端构建或站点部署。
 

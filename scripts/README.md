@@ -20,7 +20,7 @@ python scripts/probe_douyu.py --date 2026-12-08 --season --previous public/viewi
 python scripts/probe_douyu.py --season --history-pages 12 --max-page-checks 600 --previous public/viewing.json --output scripts/output/full-season
 ```
 
-按主播逐页读取回放，遇到空页、重复页或早于本季开始的页面时停止，不下载视频。`--previous` 合并之前已核实且仍属于本季的回放，丢弃旧直播和非指定主播；新发现的近期回放优先检查，避免重复核对旧分段占满检查额度。网页底部可导入采集成功的 `viewing.json`。
+按主播逐页读取回放，遇到空页、重复页或早于本季开始的页面时停止，不下载视频。`--previous` 合并之前已核实且仍属于本季的回放，丢弃旧直播和非指定主播；新发现的近期回放优先检查，避免重复核对旧分段占满检查额度。本地开发时可将采集成功的文件替换为 `public/viewing.json`，然后刷新网页。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -70,6 +70,6 @@ python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-20
 
 诊断报告和摘要在部分验证、被阻断或失败时仍尽量上传；观赛 JSON 在采集成功且离线测试通过时上传，允许覆盖仍为 `partial`，告警会在 Actions 日志显示。同一仓库的采集工作流串行运行，避免彼此叠加搜索请求；这不能控制其他仓库或其他用户的出口流量。原始响应不上传，不包含前端构建或站点部署。
 
-默认分支的定时任务、采集相关代码推送或未指定历史日期的手动任务采集成功后，会提交新的 `public/viewing.json`；失败保留原快照。需要默认分支允许 Actions 写入。网页打开时及每 5 分钟直接同步 GitHub 最新数据，并保存浏览器离线缓存；不需要拉取本地源码或重新构建。同步失败时保留已有数据，界面区分检查时间与实际采集时间。本工作流不部署网站，也可下载成功产物后手动导入。
+默认分支的定时任务、采集相关代码推送或未指定历史日期的手动任务采集成功后，会提交新的 `public/viewing.json`；失败保留原快照。需要默认分支允许 Actions 写入。网页打开时及每 5 分钟直接同步 GitHub 最新数据，并保存浏览器离线缓存；不需要拉取本地源码或重新构建。同步失败时保留已有数据，界面区分检查时间与实际采集时间。本工作流不部署网站。
 
 验证计划见 [独立计划](../docs/douyu-poc-plan.md)，实测结果见 [当前实测记录](../docs/douyu-results.md)。

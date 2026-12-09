@@ -64,6 +64,15 @@ test('each named commentator has live, replay or disabled entries; stale live UR
   assert.ok(resourcesForTable(data, data.reference_date, 'A', now + 16 * 60_000).every(r => r.kind === 'replay'))
   assert.ok(resourcesForTable(data, data.reference_date, 'A', now + 24 * 60 * 60_000).every(r => r.kind === 'replay'))
   assert.ok(commentatorEntries(data, '2026-12-15', 'A', now).every(e => !e.resources.length))
+  const replay = data.resources.find(resource => resource.kind === 'replay')!
+  const match = data.matches.find(match => replay.match_ids.includes(match.id))!
+  const replayNow = Date.parse(`${match.date}T12:00:00+09:00`)
+  const withLive = { ...data, captured_at: new Date(replayNow).toISOString(), resources: [replay,
+    { ...replay, id: '202437', kind: 'live' as const, url: 'https://www.douyu.com/202437' }] }
+  assert.equal(commentatorEntries(withLive, match.date, match.table, replayNow)
+    .find(entry => entry.name === replay.author)!.resources[0]!.kind, 'live')
+  assert.deepEqual(commentatorEntries(withLive, match.date, match.table, replayNow, 'replay')
+    .find(entry => entry.name === replay.author)!.resources, [replay])
   const old = snapshot()
   old.resources[0].author = '立直猫头鹰'
   assert.ok(parseViewing(old).resources.every(r => r.author !== '立直猫头鹰'))

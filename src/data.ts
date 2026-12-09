@@ -140,8 +140,8 @@ export function resourcesForTable(data: ViewingData, date: string, table: Table,
     (resource.kind === 'replay' || (date === today && age >= 0 && age < 15 * 60 * 1000)))
 }
 
-export function commentatorEntries(data: ViewingData, date: string, table: Table, now = Date.now()) {
-  const resources = resourcesForTable(data, date, table, now)
+export function commentatorEntries(data: ViewingData, date: string, table: Table, now = Date.now(), kind?: Resource['kind']) {
+  const resources = resourcesForTable(data, date, table, now).filter(resource => !kind || resource.kind === kind)
   return commentators.map(commentator => {
     const found = resources.filter(r => r.author === commentator.name)
     const live = found.filter(r => r.kind === 'live')

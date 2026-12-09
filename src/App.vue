@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { commentatorEntries, defaultMatchDate, formatDate, formatTime } from './data'
 import { portraitForPlayer } from './portraits'
-import { GITHUB_DATA_URL, SYNC_INTERVAL_MS, cacheSnapshot, fetchSnapshot, isNewerOrEqual, readCachedSnapshot } from './sync'
+import { fetchSnapshot } from './snapshot'
 import teams from './teams.json'
 import commentators from './commentators.json'
 import { fetchRoomStatus, liveStateLabels } from './live'
@@ -16,12 +16,6 @@ const selectedDate = ref('')
 const tableFilter = ref<'all' | Table>('all')
 const loading = ref(true)
 const error = ref('')
-const source = ref('内置数据')
-const syncing = ref(false)
-const syncState = ref<'checking' | 'online' | 'offline' | 'imported'>('checking')
-const syncMessage = ref('正在检查 GitHub 最新数据…')
-const lastCheckedAt = ref<string | null>(null)
-const lastSuccessfulSync = ref<string | null>(null)
 const now = ref(Date.now())
 const failedPortraits = ref(new Set<string>())
 const liveRooms = ref<((typeof commentators)[number] & RoomStatus)[]>(commentators.map(room => ({
@@ -29,7 +23,6 @@ const liveRooms = ref<((typeof commentators)[number] & RoomStatus)[]>(commentato
 })))
 const checkingLive = computed(() => liveRooms.value.some(room => room.state === 'checking'))
 let clock: ReturnType<typeof setInterval>
-let refresh: ReturnType<typeof setInterval>
 const dates = computed(() => [...new Set(data.value?.matches.map(m => m.date) ?? [])].sort())
 const months = computed(() => [...new Set(dates.value.map(d => d.slice(0, 7)))])
 const monthDates = computed(() => dates.value.filter(d => d.startsWith(selectedDate.value.slice(0, 7))))
@@ -37,7 +30,6 @@ const matches = computed(() => data.value?.matches.filter(m => m.date === select
 const tables = computed(() => (['A', 'B'] as Table[]).filter(t => (tableFilter.value === 'all' || tableFilter.value === t) && matches.value.some(m => m.table === t)))
 const replayCount = computed(() => data.value?.resources.filter(r => r.kind === 'replay').length ?? 0)
 const seasonYear = computed(() => data.value?.season?.year ?? Number(dates.value[0]?.slice(0, 4) || 2026))
-const stale = computed(() => data.value && now.value - Date.parse(data.value.captured_at) >= 15 * 60 * 1000)
 const replayDates = computed(() => {
   const byId = new Map(data.value?.matches.map(m => [m.id, m.date]))
   return new Set(data.value?.resources.filter(r => r.kind === 'replay').flatMap(r => r.match_ids.map(id => byId.get(id))))
@@ -54,55 +46,20 @@ async function refreshLiveRooms() {
   }))
 }
 
-function applyUpdate(parsed: ViewingData, label: string) {
+function applyUpdate(parsed: ViewingData) {
   data.value = parsed
   if (!parsed.matches.some(m => m.date === selectedDate.value)) {
     selectedDate.value = defaultMatchDate(parsed)
   }
-  source.value = label
   error.value = ''
 }
-async function loadSample() {
+async function loadSiteData() {
   loading.value = true
   error.value = ''
-  source.value = '内置数据'
   try {
-    const cached = readCachedSnapshot(window.localStorage)
-    if (cached && isNewerOrEqual(cached.data, data.value)) applyUpdate(cached.data, '本地缓存')
-  } catch { /* Storage may be unavailable in private or restricted browsing. */ }
-  try {
-    const local = await fetchSnapshot(`${baseUrl}viewing.json`)
-    if (isNewerOrEqual(local.data, data.value)) applyUpdate(local.data, '内置数据')
-  } catch { /* The GitHub request can still recover if the bundled file is unavailable. */ }
-  loading.value = false
-  await syncGitHub()
-  if (!data.value) error.value = '无法读取观赛数据，请检查网络后重试，或导入已有数据。'
-}
-async function syncGitHub() {
-  if (source.value === '已导入数据' || syncing.value) return
-  syncing.value = true
-  syncState.value = 'checking'
-  syncMessage.value = '正在检查 GitHub 最新数据…'
-  try {
-    const snapshot = await fetchSnapshot(`${GITHUB_DATA_URL}?sync=${Date.now()}`)
-    if (source.value === '已导入数据') return
-    lastSuccessfulSync.value = new Date().toISOString()
-    syncState.value = 'online'
-    if (isNewerOrEqual(snapshot.data, data.value)) {
-      applyUpdate(snapshot.data, 'GitHub 数据')
-      let cached = false
-      try { cached = cacheSnapshot(snapshot, window.localStorage) } catch { /* Keep the valid data in memory. */ }
-      syncMessage.value = cached ? '已与 GitHub 同步' : '已与 GitHub 同步；浏览器未能保存离线缓存'
-    } else syncMessage.value = '已检查 GitHub，保留本地较新的数据'
-  } catch {
-    if (source.value !== '已导入数据') {
-      syncState.value = 'offline'
-      syncMessage.value = data.value ? '暂时无法同步 GitHub，继续使用已有数据' : '暂时无法连接 GitHub'
-    }
-  } finally {
-    lastCheckedAt.value = new Date().toISOString()
-    syncing.value = false
-  }
+    applyUpdate(await fetchSnapshot(baseUrl))
+  } catch { error.value = '无法读取观赛数据，请检查网络后重试。' }
+  finally { loading.value = false }
 }
 function selectMonth(month: string) {
   const date = dates.value.find(d => d.startsWith(month))
@@ -122,12 +79,11 @@ watch(selectedDate, async () => {
   document.querySelector('.date-button.active')?.scrollIntoView({ block: 'nearest', inline: 'center' })
 })
 onMounted(() => {
-  loadSample()
+  loadSiteData()
   refreshLiveRooms()
   clock = setInterval(() => { now.value = Date.now() }, 30_000)
-  refresh = setInterval(syncGitHub, SYNC_INTERVAL_MS)
 })
-onUnmounted(() => { clearInterval(clock); clearInterval(refresh) })
+onUnmounted(() => { clearInterval(clock) })
 </script>
 
 <template>
@@ -157,7 +113,7 @@ onUnmounted(() => { clearInterval(clock); clearInterval(refresh) })
         </article>
       </div>
     </section>
-    <div v-if="error" class="error-message" role="alert"><span>{{ error }}{{ data ? ' 保留原有数据。' : '' }}</span><button type="button" @click="loadSample">重试</button></div>
+    <div v-if="error" class="error-message" role="alert"><span>{{ error }}{{ data ? ' 保留原有数据。' : '' }}</span><button type="button" @click="loadSiteData">重试</button></div>
     <div v-if="loading" class="empty-state" role="status">正在整理牌桌与赛程…</div>
     <template v-if="data && !loading">
       <section id="schedule" class="schedule" aria-label="比赛日程">

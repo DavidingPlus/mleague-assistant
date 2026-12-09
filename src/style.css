@@ -17,6 +17,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand > span { font-size: 16px; font-weight: 700; letter-spacing: 3px; border-left: 1px solid var(--line); padding-left: 24px; }
 .header-caption { display: flex; align-items: center; gap: 20px; color: #69766e; font-size: 12px; letter-spacing: 3px; }
 .header-caption i { width: 3px; height: 3px; background: #abb4ad; }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.github-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; }
+.github-link:hover { color: var(--green); background: #f1f3f0; }
 .spoiler-badge { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; white-space: nowrap; }
 .status-dot, .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 .season-hero { overflow: hidden; position: relative; background: #101c18; color: #fff; }
@@ -176,6 +179,7 @@ h2 > span { font-size: 12px; font-weight: 400; margin-left: 22px; color: #68766d
   .header-inner { min-height: 76px; gap: 12px; }
   .brand { gap: 12px; }.brand img { width: 124px; }.brand > span { font-size: 12px; letter-spacing: 1px; padding-left: 12px; }
   .spoiler-badge { font-size: 10px; gap: 6px; }
+  .header-actions { gap: 8px; }
   .hero-inner { min-height: 340px; gap: 0; }.hero-copy { position: relative; z-index: 2; padding: 33px 0; }
   .season-hero .eyebrow { font-size: 8px; letter-spacing: 1.5px; }.season-title { font-size: 13px; }.intro-copy { max-width: 260px; font-size: 11px; }
   h1 { font-size: 37px; }.hero-link { font-size: 11px; }
@@ -189,4 +193,5 @@ h2 > span { font-size: 12px; font-weight: 400; margin-left: 22px; color: #68766d
   .watch-section { padding: 20px 18px; }.watch-links { grid-template-columns: 1fr; gap: 0; }.commentator-entry { padding: 12px 0; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; align-items: center; }.commentator-entry + .commentator-entry { border-top: 1px solid #e1e7dc; }.commentator-name { margin-bottom: 0; }.watch-heading { margin-bottom: 0; }
   .copyright-divider { display: none; }
 }
+@media (max-width: 400px) { .brand > span { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

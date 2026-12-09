@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
-import { commentatorEntries, defaultMatchDate, formatDate, formatTime } from './data'
+import { commentatorEntries, defaultMatchDate, formatDate } from './data'
 import { portraitForPlayer } from './portraits'
 import { fetchSnapshot } from './snapshot'
 import teams from './teams.json'
@@ -94,7 +94,12 @@ onUnmounted(() => { clearInterval(clock) })
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="./" aria-label="M.League 观赛手帖首页"><img :src="`${baseUrl}league/logo.svg`" alt="M.LEAGUE" width="180" height="46" /><span>观赛手帖</span></a>
     <div class="header-caption">赛程 <i /> 阵容 <i /> 回放</div>
-    <span class="spoiler-badge"><span class="status-dot" />无剧透模式</span>
+    <div class="header-actions">
+      <span class="spoiler-badge"><span class="status-dot" />无剧透模式</span>
+      <a class="github-link" href="https://github.com/DavidingPlus/mleague-assistant" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看项目源码，新窗口打开" title="GitHub 项目仓库">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.334-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+      </a>
+    </div>
   </div></header>
   <section class="season-hero" aria-label="赛季介绍"><div class="hero-inner">
     <div class="hero-copy"><p class="eyebrow">麻雀プロリーグ戦 / 立直麻将职业联赛</p><p class="season-title">{{ seasonYear }}<span>—</span>{{ String(seasonYear + 1).slice(-2) }} SEASON</p><h1>M.LEAGUE<br />全赛季观赛手帖</h1><p class="intro-copy">白桌与黑桌，十支战队。按比赛日查看出场阵容，选择熟悉的中文解说。</p><a class="hero-link" href="#schedule">进入观赛日历 <span aria-hidden="true">↘</span></a></div>
@@ -110,8 +115,7 @@ onUnmounted(() => { clearInterval(clock) })
       <div class="live-room-grid">
         <article v-for="room in liveRooms" :key="room.room_id" class="live-room" :class="room.state">
           <div><strong>{{ room.name }}</strong><span class="room-status" role="status" aria-live="polite">{{
-            liveStateLabels[room.state] }}</span><small v-if="room.checkedAt">查询于 {{ formatTime(room.checkedAt)
-              }}（北京时间）</small><small v-else-if="room.state === 'unknown'">暂时无法确认，可进入直播间查看</small></div>
+            liveStateLabels[room.state] }}</span><small v-if="!room.checkedAt && room.state === 'unknown'">暂时无法确认，可进入直播间查看</small></div>
           <a :href="`https://www.douyu.com/${room.room_id}`" target="_blank" rel="noopener noreferrer"
             :aria-label="`${room.name}直播间，新窗口打开斗鱼`">{{ room.state === 'live' ? '观看直播' : '进入直播间' }} ↗</a>
         </article>
@@ -142,7 +146,7 @@ onUnmounted(() => { clearInterval(clock) })
       <p>球迷制作的观赛助手</p>
       <div class="copyright">
         <span>Copyright © 2026~{{ copyrightYear }}</span>
-        <span class="copyright-author"><a href="https://davidingplus.cn" target="_blank" rel="noopener noreferrer">DavidingPlus</a> <span class="copyright-heart" aria-hidden="true">♥</span> <a href="https://github.com/TzNzM" target="_blank" rel="noopener noreferrer">TzNzM</a></span>
+        <span class="copyright-author"><a href="https://davidingplus.cn" target="_blank" rel="noopener noreferrer">DavidingPlus</a> <span class="copyright-heart" aria-hidden="true">&</span> <a href="https://github.com/TzNzM" target="_blank" rel="noopener noreferrer">TzNzM</a></span>
         <span class="copyright-divider" aria-hidden="true">|</span>
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2024088070号</a>
       </div>

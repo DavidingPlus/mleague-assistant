@@ -1,12 +1,6 @@
 name: Collect Viewing Data
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - '.github/workflows/collect-viewing-data.yml'
-      - 'scripts/probe_douyu.py'
-      - 'src/commentators.json'
   schedule:
     # Every 10 minutes, 14:00–00:50 China time on usual match days, plus a daily replay refresh.
     - cron: '*/10 6-16 * * 1,2,4,5'

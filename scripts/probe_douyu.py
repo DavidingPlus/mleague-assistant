@@ -331,6 +331,7 @@ def run(args):
     usable = [r for r in confirmed if r['page_status'] in ('metadata_consistent', 'room_metadata_received')]
     if previous is not None:
         usable = merge_replays(previous, usable, resources, matches)
+    usable.sort(key=lambda r: (r['kind'], r['id']))
     live_tables = {m['table'] for m in matches if m['date'] == args.date.isoformat()
                    and any(r['kind'] == 'live' and m['id'] in r['match_ids'] for r in usable)}
     replay_tables = {m['table'] for m in matches if m['date'] < args.date.isoformat()
@@ -345,7 +346,6 @@ def run(args):
         'playback_verified': False, 'authorization_verified': False}
     sample = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
               'season': {'year': season_year, 'name': official['season'].get('name', str(season_year))},
-              'captured_at': capture.requests[0]['requested_at'], 'source_fetched_at': official['fetchedAt'],
               'collection': collection, 'validation': validation,
               'matches': matches, 'resources': usable}
     metrics = {'official_total': len(official['games']), 'window_matches': len(matches),
@@ -353,9 +353,10 @@ def run(args):
         'excluded_clips': excluded_clips,
         'resource_statuses': dict(Counter(r['status'] for r in resources)),
         'page_statuses': dict(Counter(r['page_status'] for r in resources)),
-        'official_snapshot_age_seconds': round((datetime.fromisoformat(sample['captured_at'])
+        'official_snapshot_age_seconds': round((datetime.fromisoformat(capture.requests[0]['requested_at'])
             - datetime.fromisoformat(official['fetchedAt'].replace('Z', '+00:00'))).total_seconds(), 3)}
     report = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
+              'captured_at': capture.requests[0]['requested_at'], 'source_fetched_at': official['fetchedAt'],
               'metrics': metrics, 'collection': collection, 'discovery': discovery,
               'validation': validation, 'issues': issues, 'resources': resources,
               'limits': {'search_pages_per_keyword': 1, 'search_delay_seconds': SEARCH_DELAY_SECONDS,

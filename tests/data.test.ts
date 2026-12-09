@@ -52,9 +52,22 @@ test('all 40 player portraits are high resolution and every published player ID 
   assert.equal(portraitForPlayer('../evil'), null)
 })
 
+test('snapshots without collection timestamps keep replays and use independent live status', () => {
+  const input = snapshot()
+  delete input.captured_at
+  delete input.source_fetched_at
+  const data = parseViewing(input)
+  assert.ok(!('captured_at' in data))
+  assert.ok(!('source_fetched_at' in data))
+  assert.ok(data.resources.some(r => r.kind === 'live'))
+  const resources = resourcesForTable(data, data.reference_date, 'A', Date.parse('2026-12-08T12:42:00Z'))
+  assert.ok(resourcesForTable(data, '2026-12-01', 'A').some(r => r.kind === 'replay'))
+  assert.ok(resources.every(r => r.kind === 'replay'))
+})
+
 test('each named commentator has live, replay or disabled entries; stale live URLs never persist', () => {
   const data = parseViewing(snapshot())
-  const now = Date.parse(data.captured_at) + 60_000
+  const now = Date.parse(data.captured_at!) + 60_000
   const entries = commentatorEntries(data, data.reference_date, 'A', now)
   assert.equal(entries.length, 3)
   assert.ok(entries.some(e => e.resources.some(r => r.kind === 'live')))

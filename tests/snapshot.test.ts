@@ -25,14 +25,14 @@ test('viewing data is loaded from the site base path with timeout, size and sche
 test('reloading uses the served snapshot even when the deployed version is rolled back', async () => {
   const current = raw()
   const older = raw()
-  older.captured_at = new Date(Date.parse(current.captured_at) - 60_000).toISOString()
+  older.season.name = 'Previous deployed snapshot'
   const snapshots = [current, older]
   const transport: typeof fetch = async url => {
     assert.equal(url, './viewing.json')
     return new Response(JSON.stringify(snapshots.shift()))
   }
-  assert.equal((await fetchSnapshot('./', transport)).captured_at, current.captured_at)
-  assert.equal((await fetchSnapshot('./', transport)).captured_at, older.captured_at)
+  assert.equal((await fetchSnapshot('./', transport)).season?.name, current.season.name)
+  assert.equal((await fetchSnapshot('./', transport)).season?.name, older.season.name)
   assert.equal(snapshots.length, 0)
 })
 

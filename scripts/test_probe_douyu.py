@@ -68,6 +68,51 @@ class DouyuProbeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             merge_replays(old, [], [], self.matches)
 
+    def test_snapshot_ignores_collection_times_but_preserves_data_changes(self):
+        source = official_fixture()
+        captured_at = '2026-12-08T02:00:00Z'
+
+        def init(capture, directory, offline=False):
+            capture.directory, capture.offline = directory, offline
+            capture.requests = [{'requested_at': captured_at}]
+
+        def get(capture, url, as_json=True):
+            title = '2026-12-7 M联赛 A桌'
+            if url == OFFICIAL:
+                return source
+            if '/betard/' in url:
+                return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'nickname': 'Commentator',
+                                 'show_status': 1, 'videoLoop': 0}}
+            if '/searchVideo?' in url:
+                return {'data': {'relateVideo': [{'hashId': 'part1', 'roomId': 12,
+                                                'owner': 'Commentator', 'title': title}]}}
+            if '/show/' in url:
+                return '<title>' + title + '</title>'
+            return {'data': {}}
+
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
+            snapshot_path = Path(directory) / 'viewing.json'
+            with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 0)
+                original = snapshot_path.read_bytes()
+                self.assertNotIn('captured_at', json.loads(original))
+                self.assertNotIn('source_fetched_at', json.loads(original))
+                args.previous = str(snapshot_path)
+                captured_at = '2026-12-08T02:10:00Z'
+                source['fetchedAt'] = '2026-12-08T02:05:00Z'
+                self.assertEqual(run(args), 0)
+                self.assertEqual(snapshot_path.read_bytes(), original)
+                report = json.loads(Path(directory, 'report.json').read_text(encoding='utf-8'))
+                self.assertEqual(report['captured_at'], captured_at)
+                self.assertEqual(report['source_fetched_at'], source['fetchedAt'])
+                self.assertEqual(report['metrics']['official_snapshot_age_seconds'], 300)
+                source['games'][0]['players'][0]['name'] = 'Updated lineup'
+                self.assertEqual(run(args), 0)
+                updated = json.loads(snapshot_path.read_bytes())
+                self.assertNotEqual(snapshot_path.read_bytes(), original)
+                self.assertTrue(any(p['name'] == 'Updated lineup' for m in updated['matches'] for p in m['players']))
+
     def test_archive_pagination_reaches_season_start_and_stops_on_repeated_pages(self):
         source = official_fixture()
         source['games'] += [{**g, 'id': 'early-' + g['id'], 'date': '2026-09-13T15:00:00Z'} for g in source['games'][:2]]

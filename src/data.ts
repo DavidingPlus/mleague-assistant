@@ -15,8 +15,7 @@ export type ViewingData = {
   schema: string
   season: { year: number; name: string } | null
   reference_date: string
-  captured_at: string
-  source_fetched_at: string
+  captured_at?: string
   collection: { status: string; warning_count: number }
   validation: { status: string; playback_verified: boolean }
   matches: Match[]
@@ -123,7 +122,7 @@ export function parseViewing(value: unknown): ViewingData {
       if (!Number.isInteger(season.year) || Number(season.year) < 2018) throw new Error('赛季信息无效。')
       return { year: Number(season.year), name: text(season.name) }
     })(),
-    captured_at: timestamp(input.captured_at), source_fetched_at: timestamp(input.source_fetched_at),
+    ...(input.captured_at == null ? {} : { captured_at: timestamp(input.captured_at) }),
     collection: { status: text(collection.status), warning_count: Number(collection.warning_count) },
     validation: { status: text(validation.status), playback_verified: validation.playback_verified === true },
     matches, resources: resources.filter(r => commentators.some(c => c.name === r.author &&
@@ -135,7 +134,8 @@ export function parseViewing(value: unknown): ViewingData {
 export function resourcesForTable(data: ViewingData, date: string, table: Table, now = Date.now()): Resource[] {
   const ids = new Set(data.matches.filter(m => m.date === date && m.table === table).map(m => m.id))
   const today = new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
-  const age = now - Date.parse(data.captured_at)
+  // Only legacy snapshots carry timestamps; current live status is queried independently.
+  const age = data.captured_at == null ? NaN : now - Date.parse(data.captured_at)
   return data.resources.filter(resource => resource.match_ids.some(id => ids.has(id)) &&
     (resource.kind === 'replay' || (date === today && age >= 0 && age < 15 * 60 * 1000)))
 }

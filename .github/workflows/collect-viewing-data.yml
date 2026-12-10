@@ -3,8 +3,8 @@ name: Collect Viewing Data
 on:
   schedule:
     # Every 10 minutes, 14:00–00:50 China time on usual match days, plus a daily replay refresh.
-    - cron: '*/10 6-16 * * 1,2,4,5'
-    - cron: '10 2 * * *'
+    - cron: '3-59/10 6-16 * * 1,2,4,5'
+    - cron: '13 2 * * *'
   workflow_dispatch:
     inputs:
       date:

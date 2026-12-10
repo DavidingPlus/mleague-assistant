@@ -7019,29 +7019,29 @@
           "team_id": "T001",
           "team": "赤坂ドリブンズ",
           "slug": "drivens",
-          "id": "suzuki_taro",
-          "name": "鈴木たろう"
+          "id": "P0000003",
+          "name": "鈴木 たろう"
         },
         {
           "team_id": "T003",
           "team": "KONAMI 麻雀格闘倶楽部",
           "slug": "fightclub",
-          "id": "date_arisa",
-          "name": "伊達朱里紗"
+          "id": "P0000033",
+          "name": "伊達 朱里紗"
         },
         {
           "team_id": "T005",
           "team": "セガサミーフェニックス",
           "slug": "phoenix",
-          "id": "daigo_hiroshi",
-          "name": "醍醐大"
+          "id": "P0000050",
+          "name": "醍醐 大"
         },
         {
           "team_id": "T007",
           "team": "U-NEXT Pirates",
           "slug": "pirates",
-          "id": "suzuki_yu",
-          "name": "鈴木優"
+          "id": "P0000036",
+          "name": "鈴木 優"
         }
       ]
     },

@@ -1,5 +1,7 @@
 # EdgeOne Pages 部署与直播状态验收
 
+站点现已上线：[mleague.davidingplus.cn](https://mleague.davidingplus.cn/)。当前生产分支为 `master`，Git 推送后由 EdgeOne Pages 自动构建部署。下方 2026-12-09 的验收边界保留为历史记录，日常使用及最新数据更新流程见 [项目 README](../README.md)。
+
 ## 已接入的链路
 
 ```text
@@ -34,7 +36,7 @@
 
 选择包含中国大陆的加速区域时，绑定的自定义域名需要备案；不含中国大陆的区域无需备案。系统提供的临时域名有访问与有效期限制，应从控制台取得当前有效的预览链接；长期访问使用自定义域名。规则以 [官方域名说明](https://edgeone.cloud.tencent.com/pages/document/175191784523485184) 为准。
 
-**开始部署前，需先将本地前端直播状态改动、本次边缘函数及配置提交并推送至 GitHub 的 `master`。** 控制台只能读取已推送代码。Git 部署会处理仓库根目录的 `edge-functions/`；只上传普通 `npm run build` 生成的 `dist/` 不会包含函数。
+控制台读取已推送至 GitHub 的 `master` 代码。Git 部署会处理仓库根目录的 `edge-functions/`；只上传普通 `npm run build` 生成的 `dist/` 不会包含函数。
 
 赛程、阵容和回放数据来自本次构建中的 `dist/viewing.json`（由 `public/viewing.json` 复制），浏览器不会从 GitHub 获取或轮询最新快照。采集工作流提交新 JSON 后，需重新构建并部署才会更新线上数据。
 

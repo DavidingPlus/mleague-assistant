@@ -7,12 +7,15 @@ import teams from './teams.json'
 import commentators from './commentators.json'
 import { fetchRoomStatus, liveStateLabels } from './live'
 import type { RoomStatus } from './live'
-import type { Table, ViewingData } from './data'
+import type { Player, Table, ViewingData } from './data'
+import TeamBrowser from './TeamBrowser.vue'
+import PlayerMatches from './PlayerMatches.vue'
 
 const baseUrl = import.meta.env.BASE_URL
 const copyrightYear = new Date().getFullYear()
 const data = shallowRef<ViewingData | null>(null)
 const selectedDate = ref('')
+const selectedPlayer = shallowRef<Player | null>(null)
 const tableFilter = ref<'all' | Table>('all')
 const loading = ref(true)
 const error = ref('')
@@ -65,6 +68,17 @@ function goToToday() {
   selectedDate.value = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
   tableFilter.value = 'all'
 }
+async function selectPlayer(player: Player) {
+  selectedPlayer.value = player
+  await nextTick()
+  document.getElementById('player-results')?.scrollIntoView({ block: 'start' })
+}
+async function returnToCalendar() {
+  selectedPlayer.value = null
+  await nextTick()
+  document.getElementById('schedule')?.scrollIntoView({ block: 'start' })
+  document.getElementById('calendar-title')?.focus({ preventScroll: true })
+}
 function selectMonth(month: string) {
   const date = dates.value.find(d => d.startsWith(month))
   if (date) selectedDate.value = date
@@ -102,9 +116,9 @@ onUnmounted(() => { clearInterval(clock) })
     </div>
   </div></header>
   <section class="season-hero" aria-label="赛季介绍"><div class="hero-inner">
-    <div class="hero-copy"><p class="eyebrow">麻雀プロリーグ戦 / 立直麻将职业联赛</p><p class="season-title">{{ seasonYear }}<span>—</span>{{ String(seasonYear + 1).slice(-2) }} SEASON</p><h1>M.LEAGUE<br />全赛季观赛手帖</h1><p class="intro-copy">白桌与黑桌，十支战队。按比赛日查看出场阵容，选择熟悉的中文解说。</p><a class="hero-link" href="#schedule">进入观赛日历 <span aria-hidden="true">↘</span></a></div>
+    <div class="hero-copy"><p class="eyebrow">麻雀プロリーグ戦 / 立直麻将职业联赛</p><p class="season-title">{{ seasonYear }}<span>—</span>{{ String(seasonYear + 1).slice(-2) }} SEASON</p><h1>M.LEAGUE<br />全赛季观赛手帖</h1><p class="intro-copy">白桌与黑桌，十支战队。按比赛日查看出场阵容，选择熟悉的中文解说。</p><a class="hero-link" href="#schedule" @click.prevent="returnToCalendar">进入观赛日历 <span aria-hidden="true">↘</span></a></div>
     <div class="table-art" aria-hidden="true"><div class="art-orbit" /><span class="wind wind-east">東</span><span class="wind wind-south">南</span><span class="wind wind-west">西</span><span class="wind wind-north">北</span><div class="art-center"><span>M.</span><small>THE NEXT HAND</small></div><span class="art-caption">一打に、すべてを。</span></div>
-  </div><div class="team-rail" aria-label="本赛季参赛战队"><div v-for="(team, slug) in teams" :key="slug" :title="team.name"><img :src="`${baseUrl}${team.image}`" :alt="team.name" width="80" height="52" /></div></div></section>
+  </div><TeamBrowser :data="data" :selected="selectedPlayer" @select="selectPlayer" /></section>
   <main>
     <section class="live-rooms" aria-labelledby="live-rooms-title">
       <div class="live-rooms-heading">
@@ -124,8 +138,9 @@ onUnmounted(() => { clearInterval(clock) })
     <div v-if="error" class="error-message" role="alert"><span>{{ error }}{{ data ? ' 保留原有数据。' : '' }}</span><button type="button" @click="loadSiteData">重试</button></div>
     <div v-if="loading" class="empty-state" role="status">正在整理牌桌与赛程…</div>
     <template v-if="data && !loading">
-      <section id="schedule" class="schedule" aria-label="比赛日程">
-        <div class="section-heading"><div><p class="eyebrow">THE SEASON, ONE DAY AT A TIME</p><h2>观赛日历<span>{{ data.matches.length }} 场赛程 · {{ replayCount }} 个回放分段</span></h2></div><button class="text-button reference-button" type="button" @click="goToToday">回到今天 <span aria-hidden="true">↗</span></button></div>
+      <PlayerMatches v-if="selectedPlayer" :data="data" :player="selectedPlayer" @back="returnToCalendar" />
+      <section v-show="!selectedPlayer" id="schedule" class="schedule" aria-label="比赛日程">
+        <div class="section-heading"><div><p class="eyebrow">THE SEASON, ONE DAY AT A TIME</p><h2 id="calendar-title" tabindex="-1">观赛日历<span>{{ data.matches.length }} 场赛程 · {{ replayCount }} 个回放分段</span></h2></div><button class="text-button reference-button" type="button" @click="goToToday">回到今天 <span aria-hidden="true">↗</span></button></div>
         <div class="calendar-panel"><div class="month-toolbar"><div class="month-navigation"><button type="button" aria-label="上个月" :disabled="months.indexOf(selectedDate.slice(0, 7)) <= 0" @click="moveMonth(-1)">←</button><label><span class="sr-only">选择月份</span><select :value="selectedDate.slice(0, 7)" aria-label="选择月份" @change="selectMonth(($event.target as HTMLSelectElement).value)"><option v-for="month in months" :key="month" :value="month">{{ month.slice(0, 4) }} 年 {{ Number(month.slice(5)) }} 月</option></select></label><button type="button" aria-label="下个月" :disabled="months.indexOf(selectedDate.slice(0, 7)) >= months.length - 1" @click="moveMonth(1)">→</button></div><span class="calendar-legend"><span class="date-dot has-replay" />有回放 <span class="date-dot" />赛程日期按日本时间</span></div>
           <nav class="date-strip" aria-label="选择比赛日"><button v-for="date in monthDates" :key="date" type="button" class="date-button" :class="{ active: date === selectedDate }" :aria-pressed="date === selectedDate" :aria-label="date" @click="selectedDate = date"><span>{{ formatDate(date, { weekday: 'short' }) }}</span><strong>{{ date.slice(8) }}</strong><span class="date-dot" :class="{ 'has-replay': replayDates.has(date) }" /></button></nav>
         </div>

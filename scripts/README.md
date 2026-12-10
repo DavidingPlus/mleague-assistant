@@ -70,6 +70,6 @@ python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-20
 
 诊断报告和摘要在部分验证、被阻断或失败时仍尽量上传；观赛 JSON 在采集成功且离线测试通过时上传，允许覆盖仍为 `partial`，告警会在 Actions 日志显示。同一仓库的采集工作流串行运行，避免彼此叠加搜索请求；这不能控制其他仓库或其他用户的出口流量。原始响应不上传，不包含前端构建或站点部署。
 
-默认分支的定时任务、采集相关代码推送或未指定历史日期的手动任务采集成功后，会提交新的 `public/viewing.json`；失败保留原快照。需要默认分支允许 Actions 写入。网页只读取当前站点随构建发布的 `viewing.json`，不会直接同步 GitHub 或使用浏览器离线缓存。本地开发先取得更新后的 `public/viewing.json` 再刷新页面；线上数据更新需重新构建并部署站点。本工作流不部署网站，也可下载成功产物后替换本地 `public/viewing.json`。
+默认分支的定时任务或未指定历史日期的手动任务采集成功后，会在内容变化时提交新的 `public/viewing.json`；失败保留原快照。当前不由代码推送触发采集。仓库需配置具有内容写入权限的 Actions Secret `ACTIONS_PUSH_TOKEN`，使快照推送能触发后续构建与单元测试；EdgeOne Pages 监听 `master` 自动重新部署。网页只读取当前站点随构建发布的 `viewing.json`，不会直接同步 GitHub 或使用浏览器离线缓存。本地开发先拉取更新后的文件再刷新页面；线上需等待自动部署完成后刷新。本采集工作流自身不执行站点部署，也可下载成功产物后替换本地 `public/viewing.json`。
 
 验证计划见 [独立计划](../docs/douyu-poc-plan.md)，实测结果见 [当前实测记录](../docs/douyu-results.md)。

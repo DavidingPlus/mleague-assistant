@@ -2,6 +2,8 @@
 
 站点现已上线：[mleague.davidingplus.cn](https://mleague.davidingplus.cn/)。当前生产分支为 `master`，Git 推送后由 EdgeOne Pages 自动构建部署。下方 2026-12-09 的验收边界保留为历史记录，日常使用及最新数据更新流程见 [项目 README](../README.md)。
 
+服务器采集与数据分离方案见 [服务器部署说明](server-deployment.md)。数据接口接入与部署状态需以实际上线结果为准。
+
 ## 已接入的链路
 
 ```text
@@ -38,14 +40,14 @@
 
 控制台读取已推送至 GitHub 的 `master` 代码。Git 部署会处理仓库根目录的 `edge-functions/`；只上传普通 `npm run build` 生成的 `dist/` 不会包含函数。
 
-赛程、阵容和回放数据来自本次构建中的 `dist/viewing.json`（由 `public/viewing.json` 复制），浏览器不会从 GitHub 获取或轮询最新快照。采集工作流提交新 JSON 后，需重新构建并部署才会更新线上数据。
+赛程、阵容和回放数据需要接入服务器数据接口；仓库和构建产物不包含初始化快照。数据接入及部署方式见 [服务器部署说明](server-deployment.md)。
 
 本项目按站点根路径部署。无需手动添加全站重写规则；不要把 `/api/live-status/*` 改写成 `index.html`。
 
 ## 部署后验收
 
 1. 查看构建日志，确认 Node.js 版本、前端构建和边缘函数部署均成功。
-2. 用有效预览链接或正式域名打开首页，确认赛程、阵容和图片正常展示；Network 中的 `viewing.json` 应来自当前站点，并与本次构建文件一致，不应请求 GitHub 数据。
+2. 用有效预览链接或正式域名打开首页，确认赛程、阵容和图片正常展示；Network 中的数据请求应来自配置的数据接口，不应请求 GitHub 数据。
 3. 在首页开发者工具 Network 面板检查三个 `/api/live-status/` 请求，正常情况返回 200 和 JSON；不应返回首页 HTML。
 4. 点击「刷新直播状态」，确认重新查询。状态只表示主播房间是否开播，不表示正在转播 M-League。
 5. 分别检查以下路径（使用正式域名，或保留平台要求的预览鉴权参数）：

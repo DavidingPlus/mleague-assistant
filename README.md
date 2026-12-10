@@ -16,7 +16,7 @@
 
 ## 本地启动
 
-需要 **Node.js 22.12+**。Windows 下直接双击根目录的 **[run.bat](run.bat)**：自动寻找 Node.js、首次安装缺少的依赖、启动服务并打开网页，**不需要 pnpm**。已有本站服务会复用，默认端口被其他程序占用时会依次尝试 5174–5193。保留启动窗口，按 Ctrl+C 停止。
+需要 **Node.js 22.12+ 和 Python 3.10+**。Windows 下直接双击根目录的 **[run.bat](run.bat)**：自动寻找 Node.js、首次安装缺少的依赖、启动服务并打开网页，**不需要 pnpm**。已有本站服务会复用，默认端口被其他程序占用时会依次尝试 5174–5193。保留启动窗口，按 Ctrl+C 停止。
 
 也可以在项目根目录手动执行：
 
@@ -37,49 +37,13 @@ git pull --ff-only origin master
 
 ## 数据怎样更新
 
-赛程、战队和出场阵容来自 [M.League 官网 JSON](https://m-league.jp/api/mleague/data?kind=games)。Python 采集脚本发现并核对三位主播的斗鱼回放，生成去除成绩和原始标题等字段的 `public/viewing.json`。
+赛程、战队和出场阵容来自 [M.League 官网 JSON](https://m-league.jp/api/mleague/data?kind=games)，Python 脚本发现并核对斗鱼回放，输出去除成绩与原始标题的观赛 JSON。
 
-### 赛程和回放：GitHub 定时采集，再自动部署
+服务器启动后立即后台采集一次，后续由 1Panel 定时任务运行。数据保存在服务器 `data/viewing.json`，前端通过同源 `/api/viewing` 动态读取，不需要提交 Git 或重新构建网站。首次没有数据时页面提示等待并自动重试；采集失败保留已有快照。增量采集保留先前核实的历史回放，首次采集的历史覆盖受本轮采集范围限制。部署与定时配置见 [服务器部署说明](docs/server-deployment.md)。
 
-```text
-GitHub Actions 定时采集 / 手动采集
-  → 校验并合并已核对的历史回放
-  → 有内容变化时提交 public/viewing.json 到 master
-  → GitHub 构建与单元测试 + EdgeOne Pages 自动部署
-  → 用户打开或刷新网站，读取该次部署的 viewing.json
-```
+直播状态由同源 `/api/live-status/{roomId}` 独立查询，只接受配置中的三个房间；上游失败显示状态未知，不等同于未开播。房间状态不证明正在转播 M-League 或指定牌桌。EdgeOne 单独部署前端时需要将数据接口接入服务器，具体见 [EdgeOne 部署说明](docs/edgeone-deployment.md)。
 
-[Collect Viewing Data](.github/workflows/collect-viewing-data.yml) 的当前配置：
-
-| 触发方式 | 行为 |
-| --- | --- |
-| 通常比赛日定时任务 | 周一、周二、周四、周五北京时间 14:00 至次日 00:50，每 10 分钟采集 |
-| 每日补齐回放 | 北京时间每天 10:10 |
-| Actions 手动运行，日期留空 | 按日本当天采集；在默认分支成功后可更新网站快照 |
-| Actions 手动指定历史日期 | 生成可下载产物，不覆盖网站快照 |
-
-采集工作流**不由代码推送触发**。采集失败保留原快照；成功但内容未变时不提交。增量采集保留先前已核对的本赛季历史回放，明确核对失败的入口会移除。诊断产物保留 14 天，不上传原始响应。
-
-仓库需在 **Settings → Secrets and variables → Actions** 配置 `ACTIONS_PUSH_TOKEN`，使用具有该仓库内容写入权限的 token。工作流使用它推送快照，使数据提交也能触发后续构建与测试。token 只放在 GitHub Secret 中，不写入源码。GitHub 定时任务可能排队或延迟，发布还需要等待 EdgeOne 构建完成。
-
-浏览器只在加载页面时读取**当前站点**的 `viewing.json`，不轮询 GitHub，不使用浏览器持久缓存覆盖站点数据。已打开的页面需要刷新才能读到新部署。线上自动部署和本地 `git pull` 是两个独立步骤。
-
-### 当前直播状态：打开页面和手动刷新时查询
-
-```text
-浏览器 → 同域 GET /api/live-status/{roomId}
-       → 本地 Vite 中间件 / EdgeOne 边缘函数 → 斗鱼房间信息
-```
-
-直播状态不等待 GitHub 采集，也不在后台定时轮询。接口只接受配置中的三个房间，仅返回房间号、状态和查询时间；上游失败或超过 10 秒超时，页面显示“状态未知”，不会误判成未开播。房间状态不表示正在转播 M.League 或所选的 A/B 桌，固定房间入口可自行进入核查。
-
-本地 `dev`、`preview` 和启动器均提供同域接口。云端入口为 `edge-functions/api/live-status/[roomId].ts`，与本地共用 `scripts/live-status-handler.ts`。不代理视频，无需数据库、常驻后端或接口密钥。
-
-## 为什么仍然使用 JSON
-
-当前规模适合一次加载、在浏览器内存中按选手及比赛 ID 筛选。以 2026-12-10 本地快照为例：300 场比赛、40 位选手、125 条观看资源，JSON 约 322 KiB，gzip 后约 10.6 KiB。本机对各选手轮换检索 10,000 次，平均约 0.10 ms / 次（仅数据筛选，不含网络和渲染）。每次点击无需重新下载文件。
-
-因此保留静态 JSON，避免为当前数据量增加数据库与查询服务。将来需要跨多年搜索、大规模数据或复杂组合查询时，再评估 SQLite 或其他后端存储。
+JSON 仍适合当前数据规模，浏览器内存中按选手和比赛 ID 筛选；无需为此引入额外数据库。
 
 ## 构建、测试与部署
 
@@ -91,14 +55,14 @@ npm.cmd run preview
 
 `test` 使用 Node 内置测试运行器，覆盖快照校验、选手 ID 合并、个人出场与准确回放关联、图片映射、直播状态接口、站点数据加载及启动器。`build` 先运行 Vue / TypeScript 检查，再生成 `dist/`；`preview` 默认使用 <http://127.0.0.1:4173/>。
 
-采集脚本仅依赖 Python 3.11+ 标准库：
+采集脚本主要使用 Python 标准库；Windows 系统证书库解析失败时可安装 `certifi` 作为可信 CA 证书链，HTTPS 校验保持启用：
 
 ```powershell
-python -m unittest discover -s scripts -p 'test_*.py' -v
-python scripts/probe_douyu.py --season --previous public/viewing.json --output scripts/output/manual
+python -m unittest discover -s tests -p 'test_*.py' -v
+python scripts/probe_douyu.py --season --output scripts/output/manual
 ```
 
-成功产物位于指定输出目录；本地采集不会自动替换 `public/viewing.json`。历史回溯、匹配规则和诊断方法见 [采集说明](scripts/README.md)。
+成功产物位于指定输出目录；服务使用 `data/viewing.json`。历史回溯、匹配规则和诊断方法见 [采集说明](scripts/README.md)。
 
 GitHub 的 [Build](.github/workflows/build.yml) 和 [Unit Test](.github/workflows/unit-test.yml) 在 push、pull request 和手动运行时执行，分别检查类型与生产构建，以及前端 / Python 单元测试。
 
@@ -127,12 +91,12 @@ src/
   portraits.json          # 官网选手 ID 与照片映射
   teams.json              # 战队标志配置
   commentators.json       # 三位主播及固定房间配置
-public/                   # viewing.json、选手照片及联赛 / 战队图片
+public/                   # 选手照片及联赛 / 战队图片
 edge-functions/           # EdgeOne Pages 同域直播状态接口
-scripts/                  # 采集、测试、直播转发与本地启动器
-tests/                    # 前端与共享接口逻辑测试
+scripts/                  # 采集、服务、直播转发与本地启动器
+tests/                    # 前端、采集与服务测试
 docs/                     # 部署、数据来源与历史验证记录
-.github/workflows/        # 定时采集、构建及单元测试
+.github/workflows/        # 构建及单元测试
 run.bat                   # Windows 一键启动
 ```
 

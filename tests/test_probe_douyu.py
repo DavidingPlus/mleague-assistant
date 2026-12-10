@@ -5,13 +5,16 @@ from contextlib import redirect_stdout
 from datetime import date
 from io import BytesIO, StringIO
 import json
+import ssl
+import sys
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from probe_douyu import Capture, DouyuApplicationError, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, merge_replays, run
+from scripts.probe_douyu import Capture, CollectionTimeout, DouyuApplicationError, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, merge_replays, run, tls_context
 
 
 def official_fixture():
@@ -29,8 +32,26 @@ def official_fixture():
 
 
 class DouyuProbeTest(unittest.TestCase):
+    def test_windows_invalid_certificate_store_uses_verified_ca_bundle(self):
+        tls_context.cache_clear()
+        self.addCleanup(tls_context.cache_clear)
+        verified_context = object()
+        with patch('scripts.probe_douyu.sys.platform', 'win32'), \
+             patch.dict(sys.modules, {'certifi': SimpleNamespace(where=lambda: 'trusted-ca.pem')}), \
+             patch('scripts.probe_douyu.ssl.create_default_context', side_effect=[ssl.SSLError('bad store'), verified_context]) as create:
+            self.assertIs(tls_context(), verified_context)
+            self.assertEqual(create.call_args_list[1].kwargs, {'cafile': 'trusted-ca.pem'})
+
+    def test_budget_exhaustion_prevents_an_upstream_request(self):
+        with tempfile.TemporaryDirectory() as directory:
+            capture = Capture(Path(directory), deadline=0)
+            with patch('scripts.probe_douyu.urlopen') as request:
+                with self.assertRaises(CollectionTimeout):
+                    capture.get(OFFICIAL)
+                request.assert_not_called()
+
     def setUp(self):
-        config = patch('probe_douyu.COMMENTATORS', [{'name': 'Commentator', 'room_id': '12'}])
+        config = patch('scripts.probe_douyu.COMMENTATORS', [{'name': 'Commentator', 'room_id': '12'}])
         config.start()
         self.addCleanup(config.stop)
         self.matches = match_rows(official_fixture(), date(2026, 12, 8))
@@ -212,7 +233,7 @@ class DouyuProbeTest(unittest.TestCase):
         response.status = 200
         with tempfile.TemporaryDirectory() as directory:
             capture = Capture(Path(directory))
-            with patch('probe_douyu.urlopen', return_value=response), patch('probe_douyu.time.sleep'):
+            with patch('scripts.probe_douyu.urlopen', return_value=response), patch('scripts.probe_douyu.time.sleep'):
                 with self.assertRaisesRegex(ValueError, 'application error 1: kw cannot be empty'):
                     capture.get('https://www.douyu.com/japi/search/api/searchVideo?kw=A')
             self.assertEqual(capture.requests[0]['http_status'], 200)
@@ -226,7 +247,7 @@ class DouyuProbeTest(unittest.TestCase):
             response.status = 200
         with tempfile.TemporaryDirectory() as directory:
             capture = Capture(Path(directory))
-            with patch('probe_douyu.urlopen', side_effect=responses) as fetch, patch('probe_douyu.time.sleep') as sleep:
+            with patch('scripts.probe_douyu.urlopen', side_effect=responses) as fetch, patch('scripts.probe_douyu.time.sleep') as sleep:
                 capture.get(SEARCH + 'searchShow?kw=A')
                 capture.get(SEARCH + 'searchVideo?kw=A')
                 capture.get(OFFICIAL)
@@ -252,8 +273,8 @@ class DouyuProbeTest(unittest.TestCase):
                 if code == 429:
                     blocked = HTTPError(SEARCH + 'searchShow', 429, 'Too Many Requests', {}, None)
                 args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
-                with patch('probe_douyu.urlopen', side_effect=[official, room, blocked]) as fetch, \
-                        patch('probe_douyu.time.sleep'), redirect_stdout(StringIO()):
+                with patch('scripts.probe_douyu.urlopen', side_effect=[official, room, blocked]) as fetch, \
+                        patch('scripts.probe_douyu.time.sleep'), redirect_stdout(StringIO()):
                     self.assertEqual(run(args), 1)
                 self.assertEqual(fetch.call_count, 3)
                 report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))

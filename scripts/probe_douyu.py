@@ -9,8 +9,11 @@ import json
 from pathlib import Path
 import re
 import secrets
+import ssl
+import sys
 import time
 import unicodedata
+from functools import lru_cache
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
@@ -153,9 +156,29 @@ def merge_replays(previous, current, observed, matches):
     return list(retained.values())
 
 
+class CollectionTimeout(Exception):
+    pass
+
+
+@lru_cache(maxsize=1)
+def tls_context():
+    try:
+        return ssl.create_default_context()
+    except ssl.SSLError:
+        if sys.platform != 'win32':
+            raise
+        # Some Windows certificate stores contain malformed entries; certifi retains certificate verification.
+        try:
+            import certifi
+        except ImportError as error:
+            raise RuntimeError('Windows CA store failed; install certifi with python -m pip install certifi') from error
+        return ssl.create_default_context(cafile=certifi.where())
+
+
 class Capture:
-    def __init__(self, directory, offline=False):
+    def __init__(self, directory, offline=False, deadline=None):
         self.directory, self.offline = directory, offline
+        self.deadline = deadline
         # One anonymous device per run; never rotate identities in response to a block.
         self.device_id = secrets.token_hex(16)
         self.requests = json.loads((directory / 'requests.json').read_text(encoding='utf-8')) if offline else []
@@ -175,13 +198,17 @@ class Capture:
         if self.offline:
             body = path.read_text(encoding='utf-8')
         else:
-            time.sleep(SEARCH_DELAY_SECONDS if url.startswith(SEARCH) else .3)
+            delay = SEARCH_DELAY_SECONDS if url.startswith(SEARCH) else .3
+            if self.deadline is not None and time.monotonic() + delay + 1 >= self.deadline:
+                raise CollectionTimeout('Collection time budget exhausted')
+            time.sleep(delay)
             row = {'url': url, 'requested_at': datetime.now(timezone.utc).isoformat(), 'http_status': None}
             try:
                 headers = {'User-Agent': USER_AGENT, 'Referer': 'https://www.douyu.com/search/'}
                 if parsed.hostname == 'www.douyu.com':
                     headers['Cookie'] = f'dy_did={self.device_id};acf_did={self.device_id}'
-                with urlopen(Request(url, headers=headers), timeout=20) as response:
+                timeout = min(20, max(1, self.deadline - time.monotonic())) if self.deadline else 20
+                with urlopen(Request(url, headers=headers), timeout=timeout, context=tls_context()) as response:
                     row['http_status'] = response.status
                     body = response.read().decode('utf-8')
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -206,6 +233,7 @@ class Capture:
 def run(args):
     directory = Path(args.output)
     capture = Capture(directory, args.offline)
+    capture.deadline = getattr(args, 'deadline', None)
     issues = []
     discovery = {'status': 'completed', 'skipped_searches': 0}
 
@@ -216,6 +244,8 @@ def run(args):
             return {}
         try:
             return capture.get(url)
+        except CollectionTimeout:
+            raise
         except Exception as error:
             blocked = search_request and getattr(error, 'code', None) in (8, 9, 429)
             issue = {'url': url, 'error_type': type(error).__name__, 'message': str(error)[:160],
@@ -325,6 +355,8 @@ def run(args):
             page_evidence = identity(unescape(title_match[1]) if title_match else '', season_year, teams)
             page_status, page_ids = associate(page_evidence, matches)
             resource['page_status'] = 'metadata_consistent' if page_status == resource['status'] and set(page_ids) == set(resource['match_ids']) else 'identity_unconfirmed'
+        except CollectionTimeout:
+            raise
         except Exception as error:
             resource['page_status'] = 'request_failed'
             issues.append({'url': resource['url'], 'error_type': type(error).__name__, 'severity': 'error'})

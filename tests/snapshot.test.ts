@@ -3,14 +3,14 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { fetchSnapshot } from '../src/snapshot.ts'
 
-const raw = () => JSON.parse(readFileSync(new URL('../public/viewing.json', import.meta.url), 'utf8'))
+const raw = () => JSON.parse(readFileSync(new URL('../scripts/samples/viewing-2026-12-08-season.json', import.meta.url), 'utf8'))
 
 test('viewing data is loaded from the site base path with timeout, size and schema checks', async () => {
   for (const base of ['./', '/', '/assistant/']) {
     let requests = 0
     const transport: typeof fetch = async (url, options) => {
       requests++
-      assert.equal(url, `${base}viewing.json`)
+      assert.equal(url, `${base}api/viewing`)
       assert.equal(options?.cache, 'no-store')
       assert.ok(options?.signal instanceof AbortSignal)
       return new Response(JSON.stringify(raw()))
@@ -22,13 +22,22 @@ test('viewing data is loaded from the site base path with timeout, size and sche
   }
 })
 
+test('configured data endpoint is independent of the static deployment', async () => {
+  const endpoint = '/api/viewing'
+  const result = await fetchSnapshot('/', async url => {
+    assert.equal(url, endpoint)
+    return new Response(JSON.stringify(raw()))
+  }, endpoint)
+  assert.equal(result.matches.length, 300)
+})
+
 test('reloading uses the served snapshot even when the deployed version is rolled back', async () => {
   const current = raw()
   const older = raw()
   older.season.name = 'Previous deployed snapshot'
   const snapshots = [current, older]
   const transport: typeof fetch = async url => {
-    assert.equal(url, './viewing.json')
+    assert.equal(url, './api/viewing')
     return new Response(JSON.stringify(snapshots.shift()))
   }
   assert.equal((await fetchSnapshot('./', transport)).season?.name, current.season.name)

@@ -7,7 +7,7 @@ import { portraitForPlayer } from '../src/portraits.ts'
 const snapshot = () => JSON.parse(readFileSync(new URL('../scripts/samples/viewing-2026-12-08-season.json', import.meta.url), 'utf8'))
 
 test('the automatically published website snapshot remains valid on match days and days off', () => {
-  const current = parseViewing(JSON.parse(readFileSync(new URL('../public/viewing.json', import.meta.url), 'utf8')))
+  const current = parseViewing(snapshot())
   assert.ok(current.matches.length > 0)
   assert.ok(defaultMatchDate(current))
 })

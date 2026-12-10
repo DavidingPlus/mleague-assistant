@@ -12,6 +12,7 @@ import TeamBrowser from './TeamBrowser.vue'
 import PlayerMatches from './PlayerMatches.vue'
 
 const baseUrl = import.meta.env.BASE_URL
+const snapshotUrl = import.meta.env.VITE_VIEWING_URL?.trim()
 const copyrightYear = new Date().getFullYear()
 const data = shallowRef<ViewingData | null>(null)
 const selectedDate = ref('')
@@ -26,12 +27,16 @@ const liveRooms = ref<((typeof commentators)[number] & RoomStatus)[]>(commentato
 })))
 const checkingLive = computed(() => liveRooms.value.some(room => room.state === 'checking'))
 let clock: ReturnType<typeof setInterval>
+let refreshClock: ReturnType<typeof setInterval>
+let snapshotPending = false
+let lastRefresh = 0
 const dates = computed(() => [...new Set(data.value?.matches.map(m => m.date) ?? [])].sort())
 const months = computed(() => [...new Set(dates.value.map(d => d.slice(0, 7)))])
 const monthDates = computed(() => dates.value.filter(d => d.startsWith(selectedDate.value.slice(0, 7))))
 const matches = computed(() => data.value?.matches.filter(m => m.date === selectedDate.value) ?? [])
 const tables = computed(() => (['A', 'B'] as Table[]).filter(t => (tableFilter.value === 'all' || tableFilter.value === t) && matches.value.some(m => m.table === t)))
 const replayCount = computed(() => data.value?.resources.filter(r => r.kind === 'replay').length ?? 0)
+const staleSnapshot = computed(() => data.value?.captured_at && now.value - Date.parse(data.value.captured_at) > 24 * 60 * 60_000)
 const seasonYear = computed(() => data.value?.season?.year ?? Number(dates.value[0]?.slice(0, 4) || 2026))
 const replayDates = computed(() => {
   const byId = new Map(data.value?.matches.map(m => [m.id, m.date]))
@@ -57,12 +62,14 @@ function applyUpdate(parsed: ViewingData) {
   error.value = ''
 }
 async function loadSiteData() {
-  loading.value = true
+  if (snapshotPending) return
+  snapshotPending = true
+  loading.value = !data.value
   error.value = ''
   try {
-    applyUpdate(await fetchSnapshot(baseUrl))
-  } catch { error.value = '无法读取观赛数据，请检查网络后重试。' }
-  finally { loading.value = false }
+    applyUpdate(await fetchSnapshot(baseUrl, fetch, snapshotUrl))
+  } catch (cause) { error.value = cause instanceof Error && cause.message.startsWith('暂无观赛数据') ? cause.message : '无法读取观赛数据，请检查网络后重试。' }
+  finally { loading.value = false; snapshotPending = false; lastRefresh = Date.now() }
 }
 function goToToday() {
   selectedDate.value = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
@@ -100,8 +107,9 @@ onMounted(() => {
   loadSiteData()
   refreshLiveRooms()
   clock = setInterval(() => { now.value = Date.now() }, 30_000)
+  refreshClock = setInterval(() => { if (!document.hidden && (!data.value || Date.now() - lastRefresh >= 10 * 60_000)) loadSiteData() }, 10_000)
 })
-onUnmounted(() => { clearInterval(clock) })
+onUnmounted(() => { clearInterval(clock); clearInterval(refreshClock) })
 </script>
 
 <template>
@@ -137,6 +145,7 @@ onUnmounted(() => { clearInterval(clock) })
       </div>
     </section>
     <div v-if="error" class="error-message" role="alert"><span>{{ error }}{{ data ? ' 保留原有数据。' : '' }}</span><button type="button" @click="loadSiteData">重试</button></div>
+    <div v-if="staleSnapshot" class="error-message" role="status">观赛数据超过 24 小时未更新，赛程和回放可能已过期。</div>
     <div v-if="loading" class="empty-state" role="status">正在整理牌桌与赛程…</div>
     <template v-if="data && !loading">
       <PlayerMatches v-if="selectedPlayer" :data="data" :player="selectedPlayer" @back="returnToCalendar" />

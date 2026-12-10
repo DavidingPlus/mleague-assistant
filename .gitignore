@@ -7,3 +7,4 @@ node_modules/
 dist/
 .pnpm-store/
 pnpm-lock.yaml
+data/

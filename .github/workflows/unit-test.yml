@@ -32,6 +32,9 @@ jobs:
   scripts:
     name: Collection script tests
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.11']
     timeout-minutes: 10
     steps:
       - name: Check out repository
@@ -40,7 +43,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
+
+      - name: Set up Node.js for snapshot validation
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.21.1'
+          package-manager-cache: false
 
       - name: Run collection script tests
-        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+        run: python -m unittest discover -s tests -p 'test_*.py' -v

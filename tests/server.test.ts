@@ -4,6 +4,30 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { createApp, startServer } from '../scripts/server.mjs'
+import { isCollectionTime, startCollectionSchedule } from '../scripts/data-service.ts'
+
+test('collection schedule follows Beijing time including midnight and daily run', () => {
+  const cases: [string, boolean][] = [
+    ['2026-12-07T05:50:00Z', false], ['2026-12-07T06:00:00Z', true],
+    ['2026-12-07T15:50:00Z', true], ['2026-12-07T16:50:00Z', true],
+    ['2026-12-07T17:00:00Z', false], ['2026-12-08T06:03:00Z', false],
+    ['2026-12-09T06:00:00Z', false], ['2026-12-09T02:00:00Z', true],
+    ['2026-12-09T02:13:00Z', false], ['2026-12-10T06:00:00Z', true],
+    ['2026-12-11T16:50:00Z', true], ['2026-12-12T16:00:00Z', false],
+  ]
+  for (const [date, expected] of cases) assert.equal(isCollectionTime(new Date(date)), expected, date)
+})
+
+test('scheduler runs at the scheduled minute and stops when closed', t => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: new Date('2026-12-07T05:59:30Z') })
+  const calls: (string | undefined)[] = []
+  const stop = startCollectionSchedule('data', path => { calls.push(path); return undefined })
+  t.mock.timers.tick(30_000)
+  assert.deepEqual(calls, ['data'])
+  stop()
+  t.mock.timers.tick(10 * 60_000)
+  assert.deepEqual(calls, ['data'])
+})
 
 test('startup starts collection and reports no data until a snapshot exists', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'mleague-start-'))

@@ -4,7 +4,7 @@ import { createReadStream } from 'node:fs'
 import { resolve, sep, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createLiveStatusMiddleware } from './live-status.ts'
-import { createDataMiddleware, startCollection } from './data-service.ts'
+import { createDataMiddleware, startCollection, startCollectionSchedule } from './data-service.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const mime = {
@@ -48,6 +48,8 @@ export async function startServer({ dataDir = process.env.DATA_DIR || resolve(ro
   })
   console.log('Server listening; starting initial collection')
   collect(dataDir)
+  const stopSchedule = startCollectionSchedule(dataDir, collect)
+  server.once('close', stopSchedule)
   return server
 }
 

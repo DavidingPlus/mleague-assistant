@@ -39,7 +39,7 @@ git pull --ff-only origin master
 
 赛程、战队和出场阵容来自 [M.League 官网 JSON](https://m-league.jp/api/mleague/data?kind=games)，Python 脚本发现并核对斗鱼回放，输出去除成绩与原始标题的观赛 JSON。
 
-服务器启动后立即后台采集一次，后续由 1Panel 定时任务运行。数据保存在服务器 `data/viewing.json`，前端通过同源 `/api/viewing` 动态读取，不需要提交 Git 或重新构建网站。首次没有数据时页面提示等待并自动重试；采集失败保留已有快照。增量采集保留先前核实的历史回放，首次采集的历史覆盖受本轮采集范围限制。部署与定时配置见 [服务器部署说明](docs/server-deployment.md)。
+服务器启动后立即后台采集一次，后续由项目服务自动定时采集，无需配置 1Panel 计划任务。数据保存在服务器 `data/viewing.json`，前端通过同源 `/api/viewing` 动态读取，不需要提交 Git 或重新构建网站。首次没有数据时页面提示等待并自动重试；采集失败保留已有快照。增量采集保留先前核实的历史回放，首次采集的历史覆盖受本轮采集范围限制。部署与定时配置见 [服务器部署说明](docs/server-deployment.md)。
 
 直播状态由同源 `/api/live-status/{roomId}` 独立查询，只接受配置中的三个房间；上游失败显示状态未知，不等同于未开播。房间状态不证明正在转播 M-League 或指定牌桌。EdgeOne 单独部署前端时需要将数据接口接入服务器，具体见 [EdgeOne 部署说明](docs/edgeone-deployment.md)。
 

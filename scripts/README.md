@@ -5,7 +5,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | `probe_douyu.py` | 采集官网赛程与斗鱼观看入口；服务器采集入口调用 |
-| `collect-server.sh` | 服务器定时任务入口 |
+| `collect-server.sh` | 手动触发服务器采集 |
 | `collect_server.py` | 跨平台互斥采集、合并历史快照并在校验通过后原子发布 |
 | `data-service.ts` | 本地和服务器共用的数据接口与启动采集逻辑 |
 | `validate-snapshot.mjs` | 用前端的解析规则校验待发布快照 |
@@ -82,6 +82,6 @@ python scripts/probe_douyu.py --date 2026-12-08 --output scripts/output/douyu-20
 
 ## 服务器定时采集
 
-服务器启动时会在后台运行一次采集，后续由 1Panel 调度。启动和定时任务共用文件锁，采集成功并通过校验才替换服务器数据；配置与验收方式见 [服务器部署说明](../docs/server-deployment.md)。GitHub Actions 只运行构建和测试。
+服务器启动时会在后台运行一次采集，后续由项目服务调度。启动和定时任务共用文件锁，采集成功并通过校验才替换服务器数据；配置与验收方式见 [服务器部署说明](../docs/server-deployment.md)。GitHub Actions 只运行构建和测试。
 
 验证计划见 [独立计划](../docs/douyu-poc-plan.md)，实测结果见 [当前实测记录](../docs/douyu-results.md)。

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import teams from './teams.json'
 import { playerKey, teamRosters } from './players'
 import { portraitForPlayer } from './portraits'
@@ -13,30 +13,21 @@ const browser = ref<HTMLElement | null>(null)
 const rosters = computed(() => props.data ? teamRosters(props.data) : new Map<string, Player[]>())
 const members = computed(() => activeTeam.value ? rosters.value.get(activeTeam.value) ?? [] : [])
 const failedPhotos = ref(new Set<string>())
-let closeTimer: ReturnType<typeof setTimeout> | undefined
-
-function keepOpen() { clearTimeout(closeTimer) }
-function openTeam(slug: keyof typeof teams) { keepOpen(); activeTeam.value = slug }
+function openTeam(slug: keyof typeof teams) { activeTeam.value = slug }
 function closeTeam(restoreFocus = false) {
-  keepOpen()
   if (restoreFocus && activeTeam.value) browser.value?.querySelector<HTMLButtonElement>(`[data-team="${activeTeam.value}"]`)?.focus()
   activeTeam.value = null
 }
-function scheduleClose(ignoreFocus = false) {
-  keepOpen()
-  closeTimer = setTimeout(() => {
-    if (!browser.value?.matches(':hover') && (ignoreFocus || !browser.value?.contains(document.activeElement))) activeTeam.value = null
-  }, 180)
-}
 function onFocusOut(event: FocusEvent) {
-  if (!(event.relatedTarget instanceof Node) || !browser.value?.contains(event.relatedTarget)) scheduleClose()
+  if (!(event.relatedTarget instanceof Node) || !browser.value?.contains(event.relatedTarget)) {
+    if (!browser.value?.matches(':hover')) closeTeam()
+  }
 }
 function selectPlayer(player: Player) { emit('select', player); closeTeam() }
-onUnmounted(keepOpen)
 </script>
 
 <template>
-  <div ref="browser" class="team-browser" @pointerenter="keepOpen" @pointerleave="event => { if (event.pointerType === 'mouse') scheduleClose(true) }" @focusout="onFocusOut" @keydown.esc.stop.prevent="closeTeam(true)">
+  <div ref="browser" class="team-browser" @pointerleave="event => { if (event.pointerType === 'mouse') closeTeam() }" @focusout="onFocusOut" @keydown.esc.stop.prevent="closeTeam(true)">
     <nav class="team-rail" aria-label="本赛季参赛战队，选择战队查看队员">
       <button v-for="(team, slug) in teams" :key="slug" type="button" :data-team="slug" :class="{ expanded: activeTeam === slug }" :aria-label="`查看${team.name}队员`" :aria-expanded="activeTeam === slug" aria-controls="team-roster" @pointerenter="event => { if (event.pointerType === 'mouse') openTeam(slug) }" @focus="event => { if ((event.target as HTMLElement).matches(':focus-visible')) openTeam(slug) }" @click="openTeam(slug)">
         <img :src="`${baseUrl}${team.image}`" :alt="team.name" width="80" height="52" />

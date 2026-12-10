@@ -13,6 +13,6 @@ WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/src ./src
 COPY --from=build /app/scripts ./scripts
-ENV DATA_DIR=/app/data PORT=8080
-EXPOSE 8080
+ENV DATA_DIR=/app/data PORT=9178
+EXPOSE 9178
 CMD ["node", "--experimental-strip-types", "scripts/server.mjs"]

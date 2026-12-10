@@ -307,7 +307,9 @@ def run(args):
             if not fresh or (page_dates and min(page_dates) < matches[0]['date']):
                 break
     resources = []
-    observed_day = datetime.fromisoformat(capture.requests[0]['requested_at']).astimezone(JST).date().isoformat()
+    # Python 3.10 requires an explicit UTC offset instead of the ISO 8601 Z suffix.
+    requested_at = datetime.fromisoformat(capture.requests[0]['requested_at'].replace('Z', '+00:00'))
+    observed_day = requested_at.astimezone(JST).date().isoformat()
     for room_id in sorted(rooms):
         room = room_data.get(room_id, {})
         if not room:
@@ -385,7 +387,7 @@ def run(args):
         'excluded_clips': excluded_clips,
         'resource_statuses': dict(Counter(r['status'] for r in resources)),
         'page_statuses': dict(Counter(r['page_status'] for r in resources)),
-        'official_snapshot_age_seconds': round((datetime.fromisoformat(capture.requests[0]['requested_at'])
+        'official_snapshot_age_seconds': round((requested_at
             - datetime.fromisoformat(official['fetchedAt'].replace('Z', '+00:00'))).total_seconds(), 3)}
     report = {'schema': 'douyu-link-probe-1', 'reference_date': args.date.isoformat(),
               'captured_at': capture.requests[0]['requested_at'], 'source_fetched_at': official['fetchedAt'],

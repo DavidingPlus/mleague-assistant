@@ -134,6 +134,37 @@ class DouyuProbeTest(unittest.TestCase):
                 self.assertNotEqual(snapshot_path.read_bytes(), original)
                 self.assertTrue(any(p['name'] == 'Updated lineup' for m in updated['matches'] for p in m['players']))
 
+    def test_request_timestamp_formats_preserve_japanese_day_and_snapshot_age(self):
+        source = official_fixture()
+        source['fetchedAt'] = '2026-12-07T15:00:00Z'
+
+        def get(capture, url, as_json=True):
+            if url == OFFICIAL:
+                return source
+            if '/betard/' in url:
+                return {'room': {'room_name': 'M联赛 A桌', 'nickname': 'Commentator',
+                                 'show_status': 1, 'videoLoop': 0}}
+            return {'data': {}}
+
+        for timestamp in ('2026-12-07T15:05:00Z', '2026-12-07T15:05:00+00:00',
+                          '2026-12-08T00:05:00+09:00'):
+            with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as directory:
+                def init(capture, directory, offline=False):
+                    capture.directory, capture.offline = directory, offline
+                    capture.requests = [{'requested_at': timestamp}]
+
+                args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
+                with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', get), redirect_stdout(StringIO()):
+                    self.assertEqual(run(args), 0)
+                sample = json.loads(Path(directory, 'viewing.json').read_text(encoding='utf-8'))
+                report = json.loads(Path(directory, 'report.json').read_text(encoding='utf-8'))
+                live = next(r for r in sample['resources'] if r['kind'] == 'live')
+                self.assertEqual(live['evidence']['dates'], ['2026-12-08'])
+                self.assertEqual(live['evidence']['date_basis'], 'live_observation')
+                self.assertEqual(live['match_ids'], ['8-0-1', '8-0-2'])
+                self.assertEqual(report['metrics']['official_snapshot_age_seconds'], 300)
+                self.assertEqual(report['captured_at'], timestamp)
+
     def test_archive_pagination_reaches_season_start_and_stops_on_repeated_pages(self):
         source = official_fixture()
         source['games'] += [{**g, 'id': 'early-' + g['id'], 'date': '2026-09-13T15:00:00Z'} for g in source['games'][:2]]

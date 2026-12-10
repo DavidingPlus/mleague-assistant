@@ -1,5 +1,7 @@
 services:
   app:
+    image: mleague-assistant:latest
+    container_name: mleague-assistant
     build:
       context: .
       args:

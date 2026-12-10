@@ -11,8 +11,21 @@
 在服务器上安装 Docker、Compose 和 1Panel，将项目代码放在服务器并在项目根目录运行：
 
 ```bash
-docker compose up -d --build
-docker compose logs -f app
+./run.sh build
+./run.sh logs app
+```
+
+镜像名为 `mleague-assistant:latest`，容器名为 `mleague-assistant`。`run.sh` 会自动切换到项目根目录，支持以下操作；命令后的额外参数会传给对应的 Docker Compose 子命令：
+
+```bash
+./run.sh start    # 启动服务
+./run.sh build    # 构建并启动服务
+./run.sh restart  # 停止并移除容器，然后重新构建并启动
+./run.sh stop     # 停止服务
+./run.sh down     # 停止并移除容器
+./run.sh status   # 查看服务状态
+./run.sh logs     # 查看实时日志
+./run.sh help     # 显示帮助
 ```
 
 容器仅监听宿主机 `127.0.0.1:9178`，在 1Panel 网站反向代理中将 HTTPS 域名指向 `http://127.0.0.1:9178`。容器会持久化 `./data`；不要删除或重置该目录。无需向浏览器暴露任何 Token，数据 API 只允许 GET。公网反代只需提供网站访问，不要将 Docker 守护进程暴露到公网。

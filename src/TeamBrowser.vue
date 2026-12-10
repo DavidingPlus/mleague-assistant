@@ -22,10 +22,10 @@ function closeTeam(restoreFocus = false) {
   if (restoreFocus && activeTeam.value) browser.value?.querySelector<HTMLButtonElement>(`[data-team="${activeTeam.value}"]`)?.focus()
   activeTeam.value = null
 }
-function scheduleClose() {
+function scheduleClose(ignoreFocus = false) {
   keepOpen()
   closeTimer = setTimeout(() => {
-    if (!browser.value?.matches(':hover') && !browser.value?.contains(document.activeElement)) activeTeam.value = null
+    if (!browser.value?.matches(':hover') && (ignoreFocus || !browser.value?.contains(document.activeElement))) activeTeam.value = null
   }, 180)
 }
 function onFocusOut(event: FocusEvent) {
@@ -36,7 +36,7 @@ onUnmounted(keepOpen)
 </script>
 
 <template>
-  <div ref="browser" class="team-browser" @pointerenter="keepOpen" @pointerleave="scheduleClose" @focusout="onFocusOut" @keydown.esc.stop.prevent="closeTeam(true)">
+  <div ref="browser" class="team-browser" @pointerenter="keepOpen" @pointerleave="event => { if (event.pointerType === 'mouse') scheduleClose(true) }" @focusout="onFocusOut" @keydown.esc.stop.prevent="closeTeam(true)">
     <nav class="team-rail" aria-label="本赛季参赛战队，选择战队查看队员">
       <button v-for="(team, slug) in teams" :key="slug" type="button" :data-team="slug" :class="{ expanded: activeTeam === slug }" :aria-label="`查看${team.name}队员`" :aria-expanded="activeTeam === slug" aria-controls="team-roster" @pointerenter="event => { if (event.pointerType === 'mouse') openTeam(slug) }" @focus="event => { if ((event.target as HTMLElement).matches(':focus-visible')) openTeam(slug) }" @click="openTeam(slug)">
         <img :src="`${baseUrl}${team.image}`" :alt="team.name" width="80" height="52" />

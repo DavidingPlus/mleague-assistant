@@ -52,7 +52,7 @@ h1 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.25; letter-spacing: 1px
 .team-rail > button:hover, .team-rail > button.expanded { background: #edf5ee; border-bottom-color: var(--green); }
 .team-rail img { width: 78px; height: 50px; object-fit: contain; }
 .team-browser { position: relative; z-index: 2; }
-.team-roster { max-width: 1440px; margin: 0 auto; padding: 22px 48px 28px; background: #f7faf5; color: #17251f; border-top: 1px solid #d8e5d8; border-bottom: 3px solid var(--green); }
+.team-roster { position: absolute; inset: 100% 0 auto; max-width: 1440px; margin: 0 auto; padding: 22px 48px 28px; background: #f7faf5; color: #17251f; border-top: 1px solid #d8e5d8; border-bottom: 3px solid var(--green); box-shadow: 0 14px 28px #102b2426; }
 .roster-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
 .roster-heading h2 { font-size: 19px; letter-spacing: 0; }
 .roster-heading p, .roster-pending { font-size: 12px; line-height: 1.8; color: #6b7d6d; margin: 7px 0 0; }

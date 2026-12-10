@@ -118,7 +118,8 @@ onUnmounted(() => { clearInterval(clock) })
   <section class="season-hero" aria-label="赛季介绍"><div class="hero-inner">
     <div class="hero-copy"><p class="eyebrow">麻雀プロリーグ戦 / 立直麻将职业联赛</p><p class="season-title">{{ seasonYear }}<span>—</span>{{ String(seasonYear + 1).slice(-2) }} SEASON</p><h1>M.LEAGUE<br />全赛季观赛手帖</h1><p class="intro-copy">白桌与黑桌，十支战队。按比赛日查看出场阵容，选择熟悉的中文解说。</p><a class="hero-link" href="#schedule" @click.prevent="returnToCalendar">进入观赛日历 <span aria-hidden="true">↘</span></a></div>
     <div class="table-art" aria-hidden="true"><div class="art-orbit" /><span class="wind wind-east">東</span><span class="wind wind-south">南</span><span class="wind wind-west">西</span><span class="wind wind-north">北</span><div class="art-center"><span>M.</span><small>THE NEXT HAND</small></div><span class="art-caption">一打に、すべてを。</span></div>
-  </div><TeamBrowser :data="data" :selected="selectedPlayer" @select="selectPlayer" /></section>
+  </div></section>
+  <TeamBrowser :data="data" :selected="selectedPlayer" @select="selectPlayer" />
   <main>
     <section class="live-rooms" aria-labelledby="live-rooms-title">
       <div class="live-rooms-heading">

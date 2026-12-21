@@ -170,10 +170,19 @@ onUnmounted(() => { clearInterval(clock); clearInterval(refreshClock) })
       <strong>M.LEAGUE 观赛手帖</strong>
       <p>球迷制作的观赛助手</p>
       <div class="copyright">
-        <span>Copyright © 2026~{{ copyrightYear }}</span>
-        <span class="copyright-author"><a href="https://davidingplus.cn" target="_blank" rel="noopener noreferrer">DavidingPlus</a> <span class="copyright-heart" aria-hidden="true">&</span> <a href="https://github.com/TzNzM" target="_blank" rel="noopener noreferrer">TzNzM</a></span>
-        <span class="copyright-divider" aria-hidden="true">|</span>
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2024088070号</a>
+        <div class="copyright-credit">
+          <span>Copyright © 2026~{{ copyrightYear }}</span>
+          <span class="copyright-author"><a href="https://davidingplus.cn" target="_blank" rel="noopener noreferrer">DavidingPlus</a> <span class="copyright-heart" aria-hidden="true">&</span> <a href="https://github.com/TzNzM" target="_blank" rel="noopener noreferrer">TzNzM</a></span>
+        </div>
+        <span class="copyright-divider" aria-hidden="true"></span>
+        <div class="copyright-records">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2024088070号</a>
+          <span class="copyright-divider" aria-hidden="true"></span>
+          <a class="copyright-police" href="https://beian.mps.gov.cn/#/query/webSearch?code=51019002011222" target="_blank" rel="noopener noreferrer">
+            <img :src="`${baseUrl}assets/mps.png`" alt="" width="16" height="16" />
+            <span>川公网安备51019002011222号</span>
+          </a>
+        </div>
       </div>
     </footer>
   </main>

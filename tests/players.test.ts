@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { parseViewing } from '../src/data.ts'
-import { canonicalPlayerId } from '../src/portraits.ts'
+import { canonicalPlayerId, portraitForPlayer } from '../src/portraits.ts'
 import { matchesForPlayer, playerKey, teamRosters } from '../src/players.ts'
 import type { Player, ViewingData } from '../src/data.ts'
 
@@ -15,6 +15,24 @@ test('all ten season rosters contain four unique players, merging official ID al
     assert.equal(players.length, 4, slug)
     assert.equal(new Set(players.map(playerKey)).size, 4)
     assert.ok(players.every(p => canonicalPlayerId(p.id) === p.id))
+  }
+})
+
+test('December 24 lineup aliases retain the same roster entry, portrait and match history', () => {
+  const source = data()
+  for (const [id, aliasId, name] of [
+    ['P0000086', 'ishii_kazuma', '石井一馬'],
+    ['P0000006', 'katumata_kenji', '勝又健志'],
+  ] as const) {
+    const match = source.matches.find(m => m.players.some(p => p.id === id))!
+    const player = match.players.find(p => p.id === id)!
+    const alias = { ...player, id: aliasId, name }
+    const lineup = { ...match, id: 'lineup', date: '2026-12-24', players: match.players.map(p => p.id === id ? alias : p) }
+    const fixture = { ...source, matches: [match, lineup], resources: [] }
+
+    assert.deepEqual(teamRosters(fixture).get(player.slug)!.map(p => p.id), [id])
+    assert.equal(portraitForPlayer(alias.id), `players/${id}.png`)
+    assert.deepEqual(matchesForPlayer(fixture, player).map(row => row.match.id), [lineup.id, match.id])
   }
 })
 

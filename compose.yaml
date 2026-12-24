@@ -10,4 +10,22 @@ services:
       - "127.0.0.1:9178:9178"
     volumes:
       - ./data:/app/data
+    environment:
+      REPLAY_SEARCH_PAGES: "0"
+      REPLAY_REQUEST_INTERVAL_MS: "1500"
+      REPLAY_MAX_SHOW_CHECKS: "12"
+      REPLAY_MAX_PAGE_CHECKS: "32"
+      REPLAY_REQUEST_BUDGET: "60"
+      REPLAY_TIME_BUDGET: "210"
+      REPLAY_TIMEOUT: "15"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     restart: unless-stopped
+
+networks:
+  default:
+    name: mleague-assistant
+    driver: bridge

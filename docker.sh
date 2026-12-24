@@ -6,7 +6,7 @@ cd "$project_dir"
 
 help() {
   printf '%s\n' \
-    '用法: ./run.sh {start|build|restart|stop|down|status|logs|help}' \
+    '用法: ./docker.sh {start|build|restart|stop|down|status|logs|help}' \
     '  start   启动服务' \
     '  build   构建并启动服务' \
     '  restart 移除容器后重新构建并启动' \

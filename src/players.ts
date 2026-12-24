@@ -1,4 +1,5 @@
 import { canonicalPlayerId } from './portraits.ts'
+import { orderReplays } from './data.ts'
 import type { Match, Player, Resource, ViewingData } from './data.ts'
 
 export function playerKey(player: Player): string | null {
@@ -32,6 +33,10 @@ export function matchesForPlayer(data: ViewingData, player: Player): PlayerMatch
       if (!replays.has(id)) replays.set(id, [])
       replays.get(id)!.push(resource)
     }
+  }
+  for (const [id, parts] of replays) {
+    const authors = [...new Set(parts.map(r => r.author))]
+    replays.set(id, authors.flatMap(author => orderReplays(parts.filter(r => r.author === author))))
   }
   return data.matches.filter(match => match.players.some(p => playerKey(p) === key))
     .sort((a, b) => b.date.localeCompare(a.date) || a.table.localeCompare(b.table) || a.round - b.round)

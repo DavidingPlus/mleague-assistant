@@ -128,3 +128,31 @@ test('invalid imports, unsafe links, unverified candidates and wrong match assoc
     assert.throws(() => parseViewing(data))
   }
 })
+
+test('replays use verified start times and keep separate broadcasts together in both views', async () => {
+  const { matchesForPlayer } = await import('../src/players.ts')
+  const input = snapshot()
+  const match = input.matches.find((m: any) => m.players[0].name)
+  const base = input.resources.find((r: any) => r.kind === 'replay')
+  function part(id: string, show_id: string, start_time?: number) {
+    return { ...base, match_ids: [match.id], id, show_id, start_time, author: '优衣先辈',
+      status: 'table_metadata', granularity: 'recording_part', url: 'https://v.douyu.com/show/' + id }
+  }
+  input.resources = [part('a', '99', 1793000500), part('b', '10', 1793000300), part('z', '99', 1793000100)]
+  const data = parseViewing(input)
+  const expected = ['z', 'a', 'b']
+  assert.deepEqual(commentatorEntries(data, match.date, match.table)[1]!.resources.map(r => r.id), expected)
+  const row = matchesForPlayer(data, match.players[0]).find(row => row.match.id === match.id)!
+  assert.deepEqual(row.replays.map(r => r.id), expected)
+  assert.ok(!row.replays.some(r => r.uncertainOrder))
+  input.resources = [part('c', '99'), part('z', '99', 1793000100), part('a', '99', 1793000100)]
+  const uncertain = commentatorEntries(parseViewing(input), match.date, match.table)[1]!.resources
+  assert.deepEqual(uncertain.map(r => r.id), ['a', 'z', 'c'])
+  assert.ok(uncertain.every(r => r.uncertainOrder))
+  for (const invalid of [{ start_time: '1' }, { start_time: 1793000500000 }, { duration: -1 },
+    { show_id: '../' }, { upload_date: '2026-02-30' }, { match_ids: [input.matches.at(-1).id] }]) {
+    const copy = structuredClone(input)
+    Object.assign(copy.resources[0], invalid)
+    assert.throws(() => parseViewing(copy))
+  }
+})

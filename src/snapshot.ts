@@ -1,7 +1,7 @@
 import { parseViewing } from './data.ts'
 import type { ViewingData } from './data.ts'
 
-const MAX_BYTES = 5 * 1024 * 1024
+export const MAX_BYTES = 5 * 1024 * 1024
 
 export async function fetchSnapshot(baseUrl: string, fetcher: typeof fetch = fetch, dataUrl?: string): Promise<ViewingData> {
   const response = await fetcher(dataUrl || `${baseUrl}api/viewing`, { cache: 'no-store', signal: AbortSignal.timeout(10_000) })

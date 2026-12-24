@@ -10,6 +10,12 @@ export type Resource = {
   author: string | null
   granularity: 'match' | 'table_session' | 'recording_part' | 'event_session'
   match_ids: string[]
+  show_id?: string
+  session_start?: number
+  start_time?: number
+  duration?: number
+  upload_date?: string
+  uncertainOrder?: boolean
 }
 export type ViewingData = {
   schema: string
@@ -54,6 +60,47 @@ function timestamp(value: unknown): string {
   const result = text(value)
   if (!Number.isFinite(Date.parse(result))) throw new Error('JSON 的更新时间无效。')
   return result
+}
+
+function replayMetadata(resource: Record<string, unknown>): Partial<Resource> {
+  const result: Partial<Resource> = {}
+  if (resource.show_id != null) {
+    const id = text(resource.show_id)
+    if (!/^[1-9]\d{0,18}$/.test(id)) throw new Error('回放直播场次 ID 无效。')
+    result.show_id = id
+  }
+  for (const field of ['session_start', 'start_time'] as const) {
+    const seconds = resource[field]
+    if (seconds == null) continue
+    if (typeof seconds !== 'number' || !Number.isInteger(seconds) || seconds < 1e9 || seconds >= 1e10) {
+      throw new Error('回放时间应为 Unix 秒。')
+    }
+    result[field] = seconds
+  }
+  if (resource.duration != null) {
+    const seconds = resource.duration
+    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) throw new Error('回放时长无效。')
+    result.duration = seconds
+  }
+  if (resource.upload_date != null) result.upload_date = day(resource.upload_date)
+  return result
+}
+
+// Sort each commentator's recordings as whole shows, keeping caller-owned arrays unchanged.
+export function orderReplays(resources: Resource[]): Resource[] {
+  const groups = new Map<string, Resource[]>()
+  for (const r of resources) {
+    const key = JSON.stringify([r.author, r.show_id ?? r.id])
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key)!.push(r)
+  }
+  const first = (group: Resource[]) => Math.min(...group.map(r => r.session_start ?? r.start_time ?? Infinity))
+  const compare = (a: Resource, b: Resource) => ((a.start_time ?? Infinity) - (b.start_time ?? Infinity)) ||
+    (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+  const starts = resources.map(r => r.start_time)
+  const uncertain = resources.length > 1 && (starts.includes(undefined) || new Set(starts).size !== starts.length)
+  const sorted = [...groups.values()].sort((a, b) => first(a) - first(b)).flatMap(group => group.sort(compare))
+  return uncertain ? sorted.map(r => ({ ...r, uncertainOrder: true })) : sorted
 }
 
 // Project imported data onto public fields; never render raw titles or result fields.
@@ -101,7 +148,7 @@ export function parseViewing(value: unknown): ViewingData {
     const matchIds = array(resource.match_ids).map(text)
     const linked = matchIds.map(id => byId.get(id))
     const eventScope = resource.granularity === 'event_session' && resource.status === 'event_metadata'
-    if (!linked.length || linked.some(match => !match) ||
+    if (!linked.length || new Set(matchIds).size !== matchIds.length || linked.some(match => !match) ||
         new Set(linked.map(match => eventScope ? match!.date : `${match!.date}/${match!.table}`)).size !== 1) {
       throw new Error('观赛入口与比赛日期或桌号不一致。')
     }
@@ -112,9 +159,18 @@ export function parseViewing(value: unknown): ViewingData {
       throw new Error('观赛入口的场次粒度无效。')
     }
     return { id, kind: kind as Resource['kind'], url: url.href, author: optionalText(resource.author),
-      granularity: granularity as Resource['granularity'], match_ids: matchIds }
+      granularity: granularity as Resource['granularity'], match_ids: matchIds,
+      ...(kind === 'replay' ? replayMetadata(resource) : {}) }
   })
   if (new Set(resources.map(r => `${r.kind}/${r.id}`)).size !== resources.length) throw new Error('观赛入口 ID 重复。')
+  const sessions = new Map<string, string>()
+  for (const r of resources) {
+    if (!r.show_id) continue
+    const key = JSON.stringify([r.author, r.show_id])
+    const scope = JSON.stringify([r.granularity, [...r.match_ids].sort()])
+    if (sessions.has(key) && sessions.get(key) !== scope) throw new Error('同一直播场次的赛事归属冲突。')
+    sessions.set(key, scope)
+  }
   return {
     schema: text(input.schema), reference_date: day(input.reference_date),
     season: input.season == null ? null : (() => {
@@ -145,7 +201,7 @@ export function commentatorEntries(data: ViewingData, date: string, table: Table
   return commentators.map(commentator => {
     const found = resources.filter(r => r.author === commentator.name)
     const live = found.filter(r => r.kind === 'live')
-    return { name: commentator.name, resources: live.length ? live : found.filter(r => r.kind === 'replay') }
+    return { name: commentator.name, resources: live.length ? live : orderReplays(found.filter(r => r.kind === 'replay')) }
   })
 }
 

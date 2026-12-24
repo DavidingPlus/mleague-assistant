@@ -6,26 +6,36 @@
 
 服务器启动后立即在后台执行一次采集，网站不等待采集结束即可读取已有快照。启动采集与定时采集共用跨平台文件锁，防止同一数据目录的任务重叠；只在采集进程成功、完整性检查及前端数据解析校验通过后，在同一文件系统内用 `os.replace` 原子替换快照。失败时保留旧文件并记录日志。采集过程合并旧回放，数据格式与原有格式一致，增加 `captured_at` 表示本次采集时间。采集任务最多运行 14 分钟。没有旧快照时，历史回放覆盖仅限本轮采集范围。
 
+## 增量状态与故障排查
+
+官网可能先公布未来淘汰赛日期，再公布参赛队伍。明确未完赛、日期在未来且队伍列表全空的场次会在名单齐全后自动纳入。同季已发布的比赛 ID 不能消失。若诊断显示 `result=failed` 且仅请求了官网，先查容器日志中的赛程结构异常，对比桌别、轮次和队伍数量。网站在此期间继续提供上次成功快照。
+
+`data/viewing.json` 是唯一公开的观赛快照。升级前备份它和已有的 `data/replay-state.json`、`data/.replay-state.previous.json`、`data/replay-reviews.json` 及冷却标记，保留原数据挂载。首轮从旧链接分批补充时间和场次，不需要清空数据。私有状态按赛季隔离，单份上限 8 MiB。服务保留上一轮状态，在校验后先原子替换当前状态，再原子替换快照。两文件不在同一个事务内。若发布中断，下轮依次寻找与公开快照时间戳一致的当前、上一份状态，均不匹配则根据已发布链接重新建缓存。请勿将整个 `data/` 映射为静态资源。
+
+`data/diagnostics/` 每轮记录结果、耗时、各主播场次与分段计数、核验和补录进度、冲突或失败原因，不保留原始标题、请求头、URL 或原始响应。最多保留 14 天、500 份和 4 MiB，任一上限触发清理。查看最新记录的 `discovery`、`errors`、`legacy_remaining` 和 `authors`。`blocked` 会写入 `data/.douyu-blocked`，服务在随后一小时内跳过采集。请等待冷却，不要绕开锁或手动反复重试。命令行探针供独立排查使用，不读取服务端冷却文件。
+
+回滚前停止调度，保存故障现场，校验并恢复旧镜像和同一批备份。旧版本只读取公开快照。若旧版不识别冷却标记，保留采集锁至冷却结束。预算参数见[采集说明](../scripts/README.md)，迁移边界见[离线验收](replay-acceptance.md)，本次镜像、数据、矩阵与回滚命令见[生产验收](replay-production-acceptance.md)。
+
 ## 安装
 
 在服务器上安装 Docker、Compose 和 1Panel，将项目代码放在服务器并在项目根目录运行：
 
 ```bash
-./run.sh build
-./run.sh logs app
+./docker.sh build
+./docker.sh logs app
 ```
 
-镜像名为 `mleague-assistant:latest`，容器名为 `mleague-assistant`。`run.sh` 会自动切换到项目根目录，支持以下操作；命令后的额外参数会传给对应的 Docker Compose 子命令：
+镜像名为 `mleague-assistant:latest`，容器名为 `mleague-assistant`。`docker.sh` 会自动切换到项目根目录，支持以下操作；命令后的额外参数会传给对应的 Docker Compose 子命令：
 
 ```bash
-./run.sh start    # 启动服务
-./run.sh build    # 构建并启动服务
-./run.sh restart  # 停止并移除容器，然后重新构建并启动
-./run.sh stop     # 停止服务
-./run.sh down     # 停止并移除容器
-./run.sh status   # 查看服务状态
-./run.sh logs     # 查看实时日志
-./run.sh help     # 显示帮助
+./docker.sh start    # 启动服务
+./docker.sh build    # 构建并启动服务
+./docker.sh restart  # 停止并移除容器，然后重新构建并启动
+./docker.sh stop     # 停止服务
+./docker.sh down     # 停止并移除容器
+./docker.sh status   # 查看服务状态
+./docker.sh logs     # 查看实时日志
+./docker.sh help     # 显示帮助
 ```
 
 容器仅监听宿主机 `127.0.0.1:9178`，在 1Panel 网站反向代理中将 HTTPS 域名指向 `http://127.0.0.1:9178`。容器会持久化 `./data`；不要删除或重置该目录。无需向浏览器暴露任何 Token，数据 API 只允许 GET。公网反代只需提供网站访问，不要将 Docker 守护进程暴露到公网。
@@ -45,6 +55,8 @@ docker compose exec -T app sh scripts/collect-server.sh
 */10 0 * * 2,3,5,6
 0 10 * * *
 ```
+
+Compose 已限制 Python 探针每次 60 个请求、210 秒软预算、单次超时 15 秒、间隔 1.5 秒。补充搜索暂时关闭，主页、同场及观看页仍会采集。每天首次成功深翻后，同一天正常增量只读三位主播各自首页。日志驱动沿用 json-file，每份 10 MiB，最多 3 份。私有诊断中的 CPU 和峰值常驻内存统计范围为 Python 探针进程。历史缺口随同一调度逐批推进，手动补录应避让下一次定时任务，遇到锁冲突、限流或校验失败须先核实原因。
 
 调度仅在服务运行时生效，停机期间错过的任务不会补跑；服务重启后会立即采集一次。任务运行超过下个周期时，下一次会因锁被占用而退出，不会覆盖正在运行的任务。不能同时启动其他绕过该锁的采集程序。
 

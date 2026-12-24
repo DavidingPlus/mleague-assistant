@@ -74,6 +74,28 @@ class DouyuProbeTest(unittest.TestCase):
         self.assertEqual(len(full), 8)
         self.assertEqual(full[0]['date'], '2026-09-14')
 
+    def test_future_unassigned_playoffs_appear_when_the_teams_are_announced(self):
+        source = official_fixture()
+        today = date(2026, 12, 8)
+        before = match_rows(source, today, True)
+        game = dict(source['games'][0], id='playoff', date='2027-03-08T10:00:00Z',
+                    players=[], complete=False)
+        source['games'].append(game)
+        self.assertEqual(match_rows(source, today, True), before)
+        game['players'] = source['games'][0]['players']
+        self.assertEqual(match_rows(source, today, True)[-1]['id'], 'playoff')
+
+    def test_malformed_or_current_games_still_fail_closed(self):
+        source = official_fixture()
+        today = date(2026, 12, 8)
+        game = dict(source['games'][0], id='empty', date='2027-03-08T10:00:00Z',
+                    players=[], complete=False)
+        for change in ({'date': '2026-12-08T10:00:00Z'}, {'date': '2026-12-07T10:00:00Z'},
+                       {'complete': True}, {'complete': None}, {'desk': 2}, {'no': 3},
+                       {'players': source['games'][0]['players'][:3]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                match_rows({'games': source['games'] + [{**game, **change}]}, today, True)
+
     def test_previous_replays_survive_incremental_updates_without_stale_live_or_other_authors(self):
         replay = {'id': 'part1', 'kind': 'replay', 'url': 'https://v.douyu.com/show/part1',
                   'author': 'Commentator', 'status': 'table_metadata', 'granularity': 'recording_part',

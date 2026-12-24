@@ -50,7 +50,13 @@ def match_rows(official, reference_date, full_season=False):
         day = datetime.fromisoformat(game['date'].replace('Z', '+00:00')).astimezone(JST).date()
         if not full_season and not start <= day <= end:
             continue
-        if game['desk'] not in (0, 1) or game['no'] not in (1, 2) or len(game['players']) != 4:
+        if game['desk'] not in (0, 1) or game['no'] not in (1, 2):
+            raise ValueError('Unsupported table or round')
+        # Future playoff dates can be announced before any teams qualify.
+        # The publisher still rejects disappearance of a previously listed game.
+        if day > reference_date and game.get('complete') is False and game['players'] == []:
+            continue
+        if len(game['players']) != 4:
             raise ValueError('Unsupported table, round or team count')
         players = sorted([{'team_id': p['teamId'], 'team': p['team'], 'slug': p['slug'],
                            'id': p.get('playerId'), 'name': p.get('name')} for p in game['players']],

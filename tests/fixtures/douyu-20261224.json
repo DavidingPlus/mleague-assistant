@@ -1,0 +1,3143 @@
+{
+  "official": {
+    "season": {
+      "id": "L001_S025",
+      "name": "2026-27レギュラーシーズン",
+      "phase": "regular",
+      "year": 2026
+    },
+    "stale": false,
+    "mode": "api",
+    "fetchedAt": "2026-12-24T09:21:10.368Z",
+    "games": [
+      {
+        "date": "2026-12-10T15:00:00.000Z",
+        "id": "L001_S025_0052_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000001",
+            "name": "園田 賢"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000016",
+            "name": "萩原 聖人"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000039",
+            "name": "HIRO 柴田"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000007",
+            "name": "佐々木 寿人"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10T15:00:00.000Z",
+        "id": "L001_S025_0052_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000026",
+            "name": "瑞原 明奈"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000047",
+            "name": "竹内 元太"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000022",
+            "name": "内川 幸太郎"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000081",
+            "name": "阿久津 翔太"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10T15:00:00.000Z",
+        "id": "L001_S025_0052_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000032",
+            "name": "本田 朋広"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000005",
+            "name": "滝沢 和典"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000003",
+            "name": "鈴木 たろう"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000086",
+            "name": "石井 一馬"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10T15:00:00.000Z",
+        "id": "L001_S025_0052_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000114",
+            "name": "佐野 ひなこ"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000006",
+            "name": "勝又 健志"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000113",
+            "name": "尻無濱 航"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000036",
+            "name": "鈴木 優"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13T15:00:00.000Z",
+        "id": "L001_S025_0053_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000005",
+            "name": "滝沢 和典"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000113",
+            "name": "尻無濱 航"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000060",
+            "name": "鈴木 大介"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000050",
+            "name": "醍醐 大"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13T15:00:00.000Z",
+        "id": "L001_S025_0053_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000039",
+            "name": "HIRO 柴田"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000003",
+            "name": "鈴木 たろう"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000026",
+            "name": "瑞原 明奈"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000027",
+            "name": "日向 藍子"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13T15:00:00.000Z",
+        "id": "L001_S025_0053_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000030",
+            "name": "堀 慎吾"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000008",
+            "name": "高宮 まり"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000114",
+            "name": "佐野 ひなこ"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000061",
+            "name": "中田 花奈"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13T15:00:00.000Z",
+        "id": "L001_S025_0053_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000011",
+            "name": "白鳥 翔"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000020",
+            "name": "朝倉 康心"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000086",
+            "name": "石井 一馬"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000063",
+            "name": "浅見 真紀"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14T15:00:00.000Z",
+        "id": "L001_S025_0054_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000060",
+            "name": "鈴木 大介"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000022",
+            "name": "内川 幸太郎"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000050",
+            "name": "醍醐 大"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000039",
+            "name": "HIRO 柴田"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14T15:00:00.000Z",
+        "id": "L001_S025_0054_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000016",
+            "name": "萩原 聖人"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000064",
+            "name": "渡辺 太"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000010",
+            "name": "多井 隆晴"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000023",
+            "name": "岡田 紗佳"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14T15:00:00.000Z",
+        "id": "L001_S025_0054_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000006",
+            "name": "勝又 健志"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000015",
+            "name": "茅森 早香"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000075",
+            "name": "下石 戟"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000065",
+            "name": "三浦 智博"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14T15:00:00.000Z",
+        "id": "L001_S025_0054_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000113",
+            "name": "尻無濱 航"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000063",
+            "name": "浅見 真紀"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000032",
+            "name": "本田 朋広"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000011",
+            "name": "白鳥 翔"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16T15:00:00.000Z",
+        "id": "L001_S025_0055_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000031",
+            "name": "東城 りお"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000020",
+            "name": "朝倉 康心"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000030",
+            "name": "堀 慎吾"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000012",
+            "name": "松本 吉弘"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16T15:00:00.000Z",
+        "id": "L001_S025_0055_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000047",
+            "name": "竹内 元太"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000033",
+            "name": "伊達 朱里紗"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000016",
+            "name": "萩原 聖人"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000006",
+            "name": "勝又 健志"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16T15:00:00.000Z",
+        "id": "L001_S025_0055_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000038",
+            "name": "仲林 圭"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000081",
+            "name": "阿久津 翔太"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000061",
+            "name": "中田 花奈"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000027",
+            "name": "日向 藍子"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-16T15:00:00.000Z",
+        "id": "L001_S025_0055_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000017",
+            "name": "瀬戸熊 直樹"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000114",
+            "name": "佐野 ひなこ"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000005",
+            "name": "滝沢 和典"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000022",
+            "name": "内川 幸太郎"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17T15:00:00.000Z",
+        "id": "L001_S025_0056_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000007",
+            "name": "佐々木 寿人"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000003",
+            "name": "鈴木 たろう"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000039",
+            "name": "HIRO 柴田"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000023",
+            "name": "岡田 紗佳"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17T15:00:00.000Z",
+        "id": "L001_S025_0056_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000038",
+            "name": "仲林 圭"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000004",
+            "name": "二階堂 亜樹"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000032",
+            "name": "本田 朋広"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000011",
+            "name": "白鳥 翔"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17T15:00:00.000Z",
+        "id": "L001_S025_0056_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000074",
+            "name": "逢川 恵夢"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000064",
+            "name": "渡辺 太"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000033",
+            "name": "伊達 朱里紗"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000030",
+            "name": "堀 慎吾"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17T15:00:00.000Z",
+        "id": "L001_S025_0056_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000010",
+            "name": "多井 隆晴"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000017",
+            "name": "瀬戸熊 直樹"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000022",
+            "name": "内川 幸太郎"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000036",
+            "name": "鈴木 優"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-20T15:00:00.000Z",
+        "id": "L001_S025_0057_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000047",
+            "name": "竹内 元太"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000001",
+            "name": "園田 賢"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000016",
+            "name": "萩原 聖人"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000038",
+            "name": "仲林 圭"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-20T15:00:00.000Z",
+        "id": "L001_S025_0057_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000031",
+            "name": "東城 りお"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000005",
+            "name": "滝沢 和典"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000074",
+            "name": "逢川 恵夢"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000091",
+            "name": "永井 孝典"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-20T15:00:00.000Z",
+        "id": "L001_S025_0057_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000032",
+            "name": "本田 朋広"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000050",
+            "name": "醍醐 大"
+          },
+          {
+            "teamId": "T001",
+            "team": "赤坂ドリブンズ",
+            "slug": "drivens",
+            "playerId": "P0000064",
+            "name": "渡辺 太"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000020",
+            "name": "朝倉 康心"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-20T15:00:00.000Z",
+        "id": "L001_S025_0057_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000065",
+            "name": "三浦 智博"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000060",
+            "name": "鈴木 大介"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000008",
+            "name": "高宮 まり"
+          },
+          {
+            "teamId": "T002",
+            "team": "EX風林火山",
+            "slug": "furinkazan",
+            "playerId": "P0000004",
+            "name": "二階堂 亜樹"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-21T15:00:00.000Z",
+        "id": "L001_S025_0058_01A",
+        "desk": 0,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000047",
+            "name": "竹内 元太"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000018",
+            "name": "黒沢 咲"
+          },
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000039",
+            "name": "HIRO 柴田"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000113",
+            "name": "尻無濱 航"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-21T15:00:00.000Z",
+        "id": "L001_S025_0058_01B",
+        "desk": 1,
+        "no": 1,
+        "players": [
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000012",
+            "name": "松本 吉弘"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000075",
+            "name": "下石 戟"
+          },
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000036",
+            "name": "鈴木 優"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000007",
+            "name": "佐々木 寿人"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-21T15:00:00.000Z",
+        "id": "L001_S025_0058_02A",
+        "desk": 0,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T011",
+            "team": "EARTH JETS",
+            "slug": "jets",
+            "playerId": "P0000065",
+            "name": "三浦 智博"
+          },
+          {
+            "teamId": "T008",
+            "team": "KADOKAWAサクラナイツ",
+            "slug": "sakuraknights",
+            "playerId": "P0000030",
+            "name": "堀 慎吾"
+          },
+          {
+            "teamId": "T006",
+            "team": "TEAM RAIDEN / 雷電",
+            "slug": "raiden",
+            "playerId": "P0000017",
+            "name": "瀬戸熊 直樹"
+          },
+          {
+            "teamId": "T005",
+            "team": "セガサミーフェニックス",
+            "slug": "phoenix",
+            "playerId": "P0000015",
+            "name": "茅森 早香"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-21T15:00:00.000Z",
+        "id": "L001_S025_0058_02B",
+        "desk": 1,
+        "no": 2,
+        "players": [
+          {
+            "teamId": "T007",
+            "team": "U-NEXT Pirates",
+            "slug": "pirates",
+            "playerId": "P0000026",
+            "name": "瑞原 明奈"
+          },
+          {
+            "teamId": "T003",
+            "team": "KONAMI 麻雀格闘倶楽部",
+            "slug": "fightclub",
+            "playerId": "P0000033",
+            "name": "伊達 朱里紗"
+          },
+          {
+            "teamId": "T004",
+            "team": "渋谷ABEMAS",
+            "slug": "abemas",
+            "playerId": "P0000010",
+            "name": "多井 隆晴"
+          },
+          {
+            "teamId": "T010",
+            "team": "BEAST X",
+            "slug": "beast",
+            "playerId": "P0000060",
+            "name": "鈴木 大介"
+          }
+        ]
+      }
+    ]
+  },
+  "rooms": {
+    "202437": {
+      "nickname": "立直解说卡卡",
+      "room_id": 202437,
+      "up_id": "OVAOb3zyrdQk"
+    },
+    "12659282": {
+      "nickname": "优衣先辈",
+      "room_id": 12659282,
+      "up_id": "1q72ep2bB6A9"
+    },
+    "2967459": {
+      "nickname": "Alisa丶sama",
+      "room_id": 2967459,
+      "up_id": "Y578OaVrQAEM"
+    }
+  },
+  "archive": {
+    "1q72ep2bB6A9": [
+      {
+        "show_id": 439960060,
+        "time": "2026-12-22 17点场",
+        "time_format": "17:53",
+        "title": "和蜜瓜小姐姐连麦！今天看黑桌",
+        "re_num": 3,
+        "replay_duration": "04:20:59",
+        "video_list": [
+          {
+            "title": "【2026-12-22 17点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+            "hash_id": "Qyz171rDw1JMBJj9",
+            "author": "优衣先辈",
+            "start_time": 1797933185,
+            "is_replay": "612325965",
+            "video_str_duration": "120:08"
+          }
+        ]
+      },
+      {
+        "show_id": 439922113,
+        "time": "2026-12-21 17点场",
+        "time_format": "17:53",
+        "title": "女流名人的直播间！今天看黑桌",
+        "re_num": 2,
+        "replay_duration": "03:55:52",
+        "video_list": [
+          {
+            "title": "【2026-12-21 17点场】优衣先辈:女流名人的直播间！今天看黑桌",
+            "hash_id": "DO84vrGKD197edGr",
+            "author": "优衣先辈",
+            "start_time": 1797846786,
+            "is_replay": "612290536",
+            "video_str_duration": "120:08"
+          }
+        ]
+      },
+      {
+        "show_id": 439802359,
+        "time": "2026-12-18 17点场",
+        "time_format": "17:49",
+        "title": "M.League白桌~本周主播能正分吗？",
+        "re_num": 3,
+        "replay_duration": "04:28:46",
+        "video_list": [
+          {
+            "title": "【2026-12-18 17点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+            "hash_id": "Yo4evyGxXY2M8L62",
+            "author": "优衣先辈",
+            "start_time": 1797587394,
+            "is_replay": "612178930",
+            "video_str_duration": "120:08"
+          }
+        ]
+      },
+      {
+        "show_id": 439763899,
+        "time": "2026-12-17 17点场",
+        "time_format": "17:49",
+        "title": "M.League黑桌~钻粉双倍已开",
+        "re_num": 3,
+        "replay_duration": "04:01:09",
+        "video_list": [
+          {
+            "title": "【2026-12-17 17点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+            "hash_id": "XqeO74aA1XnMxywG",
+            "author": "优衣先辈",
+            "start_time": 1797500989,
+            "is_replay": "612142239",
+            "video_str_duration": "120:08"
+          }
+        ]
+      },
+      {
+        "show_id": 439706654,
+        "time": "2026-12-16 11点场",
+        "time_format": "11:03",
+        "title": "复盘昨天ML白桌",
+        "re_num": 2,
+        "replay_duration": "03:06:27",
+        "video_list": [
+          {
+            "title": "【2026-12-16 17点场】优衣先辈:复盘昨天ML白桌",
+            "hash_id": "kDe0W2km80RvA4Bz",
+            "author": "优衣先辈",
+            "start_time": 1797411836,
+            "is_replay": "612104563",
+            "video_str_duration": "120:08"
+          }
+        ]
+      },
+      {
+        "show_id": 439686052,
+        "time": "2026-12-15 17点场",
+        "time_format": "17:54",
+        "title": "ML黑桌~那位大人今天能吃一吗",
+        "re_num": 3,
+        "replay_duration": "04:54:20",
+        "video_list": [
+          {
+            "title": "【2026-12-15 17点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+            "hash_id": "0Q8mMYx9me5749Ad",
+            "author": "优衣先辈",
+            "start_time": 1797328453,
+            "is_replay": "612069245",
+            "video_str_duration": "120:08"
+          }
+        ]
+      },
+      {
+        "show_id": 439647329,
+        "time": "2026-12-14 17点场",
+        "time_format": "17:51",
+        "title": "ML黑桌~钻粉宠粉&amp;双倍已开",
+        "re_num": 3,
+        "replay_duration": "05:55:02",
+        "video_list": [
+          {
+            "title": "【2026-12-14 17点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开",
+            "hash_id": "a4Jj7lxJKmj7Dk01",
+            "author": "优衣先辈",
+            "start_time": 1797241915,
+            "is_replay": "612033501",
+            "video_str_duration": "120:09"
+          }
+        ]
+      },
+      {
+        "show_id": 439522709,
+        "time": "2026-12-11 17点场",
+        "time_format": "17:53",
+        "title": "M.League白桌~今天圣人能吃1吗？",
+        "re_num": 3,
+        "replay_duration": "05:27:50",
+        "video_list": [
+          {
+            "title": "【2026-12-11 17点场】优衣先辈:M.League白桌~今天圣人能吃1吗？",
+            "hash_id": "jwzOvpRGbDqMZVRm",
+            "author": "优衣先辈",
+            "start_time": 1796982809,
+            "is_replay": "611916197",
+            "video_str_duration": "120:08"
+          }
+        ]
+      }
+    ],
+    "OVAOb3zyrdQk": [
+      {
+        "show_id": 439960169,
+        "time": "2026-12-22 17点场",
+        "time_format": "17:58",
+        "title": "B桌格斗野兽海盗涉谷",
+        "re_num": 3,
+        "replay_duration": "05:47:58",
+        "video_list": [
+          {
+            "title": "【2026-12-22 17点场】立直解说卡卡：B桌格斗野兽海盗涉谷",
+            "hash_id": "LDBbMAAN4VBMyJRP",
+            "author": "立直解说卡卡",
+            "start_time": 1797933481,
+            "is_replay": "612326144",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439922163,
+        "time": "2026-12-21 17点场",
+        "time_format": "17:56",
+        "title": "B桌格斗地球野兽火山",
+        "re_num": 3,
+        "replay_duration": "05:02:49",
+        "video_list": [
+          {
+            "title": "【2026-12-21 17点场】立直解说卡卡：B桌格斗地球野兽火山",
+            "hash_id": "a4Jj7lxJqG47Dk01",
+            "author": "立直解说卡卡",
+            "start_time": 1797846996,
+            "is_replay": "612290615",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439842523,
+        "time": "2026-12-19 18点场",
+        "time_format": "18:01",
+        "title": "最高位战女流名人战决赛",
+        "re_num": 2,
+        "replay_duration": "02:55:15",
+        "video_list": [
+          {
+            "title": "【2026-12-19 18点场】立直解说卡卡：最高位战女流名人战决赛",
+            "hash_id": "n8GzMX1mOebW6qyP",
+            "author": "立直解说卡卡",
+            "start_time": 1797674516,
+            "is_replay": "612217709",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439824829,
+        "time": "2026-12-19 12点场",
+        "time_format": "12:05",
+        "title": "最高位战女流名人战决赛",
+        "re_num": 3,
+        "replay_duration": "04:56:32",
+        "video_list": [
+          {
+            "title": "【2026-12-19 12点场】立直解说卡卡：最高位战女流名人战决赛",
+            "hash_id": "8pa9v5zP82a7VrqA",
+            "author": "立直解说卡卡",
+            "start_time": 1797653144,
+            "is_replay": "612207844",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439802470,
+        "time": "2026-12-18 17点场",
+        "time_format": "17:57",
+        "title": "B桌雷电火山海盗涉谷",
+        "re_num": 3,
+        "replay_duration": "05:49:02",
+        "video_list": [
+          {
+            "title": "【2026-12-18 17点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+            "hash_id": "X3JzMaxOrZ17PQro",
+            "author": "立直解说卡卡",
+            "start_time": 1797587829,
+            "is_replay": "612179113",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439764000,
+        "time": "2026-12-17 17点场",
+        "time_format": "17:58",
+        "title": "A桌樱花野兽海盗涉谷",
+        "re_num": 2,
+        "replay_duration": "03:58:32",
+        "video_list": [
+          {
+            "title": "【2026-12-17 17点场】立直解说卡卡:A桌樱花野兽海盗涉谷",
+            "hash_id": "ZB5Kv9OeAPqMa93x",
+            "author": "立直解说卡卡",
+            "start_time": 1797501499,
+            "is_replay": "612142517",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439686112,
+        "time": "2026-12-15 17点场",
+        "time_format": "17:58",
+        "title": "B桌赤坂樱花雷电AB",
+        "re_num": 4,
+        "replay_duration": "06:02:04",
+        "video_list": [
+          {
+            "title": "【2026-12-15 17点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+            "hash_id": "85BAvqGKg3yMG4Lm",
+            "author": "立直解说卡卡",
+            "start_time": 1797328698,
+            "is_replay": "612069359",
+            "video_str_duration": "120:04"
+          }
+        ]
+      },
+      {
+        "show_id": 439647406,
+        "time": "2026-12-14 17点场",
+        "time_format": "17:58",
+        "title": "B桌赤坂地球海盗AB",
+        "re_num": 3,
+        "replay_duration": "05:32:13",
+        "video_list": [
+          {
+            "title": "【2026-12-14 17点场】立直解说卡卡：B桌赤坂地球海盗AB",
+            "hash_id": "2V0JMV1V5rD7RY5k",
+            "author": "立直解说卡卡",
+            "start_time": 1797242287,
+            "is_replay": "612033571",
+            "video_str_duration": "119:59"
+          }
+        ]
+      },
+      {
+        "show_id": 439522790,
+        "time": "2026-12-11 17点场",
+        "time_format": "17:59",
+        "title": "B桌樱花凤凰海盗火山",
+        "re_num": 3,
+        "replay_duration": "05:37:50",
+        "video_list": [
+          {
+            "title": "【2026-12-11 17点场】立直解说卡卡：B桌樱花凤凰海盗火山",
+            "hash_id": "Qyz171rZq85MBJj9",
+            "author": "立直解说卡卡",
+            "start_time": 1796983182,
+            "is_replay": "611916355",
+            "video_str_duration": "119:59"
+          }
+        ]
+      }
+    ],
+    "Y578OaVrQAEM": []
+  },
+  "shows": {
+    "LDBbMAAN4VBMyJRP": {
+      "date": "2026-12-22",
+      "list": [
+        {
+          "show_id": 439960169,
+          "hash_id": "LDBbMAAN4VBMyJRP",
+          "title": "【2026-12-22 17点场】立直解说卡卡：B桌格斗野兽海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439960169,
+          "hash_id": "aRbBv3wA0kbv6PYV",
+          "title": "【2026-12-22 19点场】立直解说卡卡：B桌格斗野兽海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439960169,
+          "hash_id": "2Bj8vGAp5jqMObnd",
+          "title": "【2026-12-22 21点场】立直解说卡卡:B桌格斗野兽海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:47:54"
+        }
+      ]
+    },
+    "X3JzMaxOrZ17PQro": {
+      "date": "2026-12-18",
+      "list": [
+        {
+          "show_id": 439802470,
+          "hash_id": "X3JzMaxOrZ17PQro",
+          "title": "【2026-12-18 17点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439802470,
+          "hash_id": "Aox276q2Va2vVz8Z",
+          "title": "【2026-12-18 19点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439802470,
+          "hash_id": "2V0JMV1Vp557RY5k",
+          "title": "【2026-12-18 21点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:48:57"
+        }
+      ]
+    },
+    "kDe0W2km80RvA4Bz": {
+      "date": "2026-12-16",
+      "list": [
+        {
+          "show_id": 439706654,
+          "hash_id": "kDe0W2km80RvA4Bz",
+          "title": "【2026-12-16 17点场】优衣先辈:复盘昨天ML白桌",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439706654,
+          "hash_id": "0zZVvP19Lzm7O4E2",
+          "title": "【2026-12-16 19点场】优衣先辈:复盘昨天ML白桌",
+          "nickname": "优衣先辈",
+          "video_duration": "01:06:18"
+        }
+      ]
+    },
+    "DO84vrGKD197edGr": {
+      "date": "2026-12-21",
+      "list": [
+        {
+          "show_id": 439922113,
+          "hash_id": "DO84vrGKD197edGr",
+          "title": "【2026-12-21 17点场】优衣先辈:女流名人的直播间！今天看黑桌",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439922113,
+          "hash_id": "4xq3WDAp4xNvLGNz",
+          "title": "【2026-12-21 19点场】优衣先辈:女流名人的直播间！今天看黑桌",
+          "nickname": "优衣先辈",
+          "video_duration": "01:55:43"
+        }
+      ]
+    },
+    "Qyz171rZq85MBJj9": {
+      "date": "2026-12-11",
+      "list": [
+        {
+          "show_id": 439522790,
+          "hash_id": "Qyz171rZq85MBJj9",
+          "title": "【2026-12-11 17点场】立直解说卡卡：B桌樱花凤凰海盗火山",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439522790,
+          "hash_id": "0Q8mMYx9XZJ749Ad",
+          "title": "【2026-12-11 19点场】立直解说卡卡：B桌樱花凤凰海盗火山",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439522790,
+          "hash_id": "0Q8mMYx9X2L749Ad",
+          "title": "【2026-12-11 21点场】立直解说卡卡：B桌樱花凤凰海盗火山",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:37:46"
+        }
+      ]
+    },
+    "ZB5Kv9OeAPqMa93x": {
+      "date": "2026-12-17",
+      "list": [
+        {
+          "show_id": 439764000,
+          "hash_id": "ZB5Kv9OeAPqMa93x",
+          "title": "【2026-12-17 17点场】立直解说卡卡:A桌樱花野兽海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439764000,
+          "hash_id": "85BAvqGKDYeMG4Lm",
+          "title": "【2026-12-17 19点场】立直解说卡卡:A桌樱花野兽海盗涉谷",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:58:32"
+        }
+      ]
+    },
+    "a4Jj7lxJKmj7Dk01": {
+      "date": "2026-12-14",
+      "list": [
+        {
+          "show_id": 439647329,
+          "hash_id": "a4Jj7lxJKmj7Dk01",
+          "title": "【2026-12-14 17点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:09"
+        },
+        {
+          "show_id": 439647329,
+          "hash_id": "yVY8WwG6VdLWLOz9",
+          "title": "【2026-12-14 19点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439647329,
+          "hash_id": "aRbBv3wPBxYv6PYV",
+          "title": "【2026-12-14 21点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开",
+          "nickname": "优衣先辈",
+          "video_duration": "01:54:45"
+        }
+      ]
+    },
+    "0Q8mMYx9me5749Ad": {
+      "date": "2026-12-15",
+      "list": [
+        {
+          "show_id": 439686052,
+          "hash_id": "0Q8mMYx9me5749Ad",
+          "title": "【2026-12-15 17点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439686052,
+          "hash_id": "Qyz171rZNpBMBJj9",
+          "title": "【2026-12-15 19点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439686052,
+          "hash_id": "NbwE7ZxJ4ykWn5Zz",
+          "title": "【2026-12-15 21点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+          "nickname": "优衣先辈",
+          "video_duration": "54:03"
+        }
+      ]
+    },
+    "2V0JMV1V5rD7RY5k": {
+      "date": "2026-12-14",
+      "list": [
+        {
+          "show_id": 439647406,
+          "hash_id": "2V0JMV1V5rD7RY5k",
+          "title": "【2026-12-14 17点场】立直解说卡卡：B桌赤坂地球海盗AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439647406,
+          "hash_id": "kDe0W2kmYgPvA4Bz",
+          "title": "【2026-12-14 19点场】立直解说卡卡：B桌赤坂地球海盗AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439647406,
+          "hash_id": "a4Jj7lxJEx57Dk01",
+          "title": "【2026-12-14 21点场】立直解说卡卡：B桌赤坂地球海盗AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:32:09"
+        }
+      ]
+    },
+    "jwzOvpRGbDqMZVRm": {
+      "date": "2026-12-11",
+      "list": [
+        {
+          "show_id": 439522709,
+          "hash_id": "jwzOvpRGbDqMZVRm",
+          "title": "【2026-12-11 17点场】优衣先辈:M.League白桌~今天圣人能吃1吗？",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439522709,
+          "hash_id": "1LDR7Q1JXwm7Jzx8",
+          "title": "【2026-12-11 19点场】优衣先辈:M.League白桌~今天圣人能吃1吗？",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439522709,
+          "hash_id": "r90XWgRq4PbMgk25",
+          "title": "【2026-12-11 21点场】优衣先辈:M.League白桌~今天圣人能吃1吗？",
+          "nickname": "优衣先辈",
+          "video_duration": "01:27:33"
+        }
+      ]
+    },
+    "Qyz171rDw1JMBJj9": {
+      "date": "2026-12-22",
+      "list": [
+        {
+          "show_id": 439960060,
+          "hash_id": "Qyz171rDw1JMBJj9",
+          "title": "【2026-12-22 17点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439960060,
+          "hash_id": "Bjq4MeKlDPQv5Ea8",
+          "title": "【2026-12-22 19点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439960060,
+          "hash_id": "jNBdvnR8pYJvE2yw",
+          "title": "【2026-12-22 21点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+          "nickname": "优衣先辈",
+          "video_duration": "20:42"
+        }
+      ]
+    },
+    "n8GzMX1mOebW6qyP": {
+      "date": "2026-12-19",
+      "list": [
+        {
+          "show_id": 439842523,
+          "hash_id": "n8GzMX1mOebW6qyP",
+          "title": "【2026-12-19 18点场】立直解说卡卡：最高位战女流名人战决赛",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439842523,
+          "hash_id": "yVmjvBAb3eQWqkNb",
+          "title": "【2026-12-19 20点场】立直解说卡卡：最高位战女流名人战决赛",
+          "nickname": "立直解说卡卡",
+          "video_duration": "55:15"
+        }
+      ]
+    },
+    "XqeO74aA1XnMxywG": {
+      "date": "2026-12-17",
+      "list": [
+        {
+          "show_id": 439763899,
+          "hash_id": "XqeO74aA1XnMxywG",
+          "title": "【2026-12-17 17点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439763899,
+          "hash_id": "DrwnvzGZ10n7PNaX",
+          "title": "【2026-12-17 19点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439763899,
+          "hash_id": "yVY8WwG6R0PWLOz9",
+          "title": "【2026-12-17 21点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+          "nickname": "优衣先辈",
+          "video_duration": "00:53"
+        }
+      ]
+    },
+    "8pa9v5zP82a7VrqA": {
+      "date": "2026-12-19",
+      "list": [
+        {
+          "show_id": 439824829,
+          "hash_id": "8pa9v5zP82a7VrqA",
+          "title": "【2026-12-19 12点场】立直解说卡卡：最高位战女流名人战决赛",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439824829,
+          "hash_id": "DO84vrGKDO97edGr",
+          "title": "【2026-12-19 14点场】立直解说卡卡：最高位战女流名人战决赛",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439824829,
+          "hash_id": "a2JEMJAbR8D7Nxml",
+          "title": "【2026-12-19 16点场】立直解说卡卡：最高位战女流名人战决赛",
+          "nickname": "立直解说卡卡",
+          "video_duration": "56:28"
+        }
+      ]
+    },
+    "85BAvqGKg3yMG4Lm": {
+      "date": "2026-12-15",
+      "list": [
+        {
+          "show_id": 439686112,
+          "hash_id": "85BAvqGKg3yMG4Lm",
+          "title": "【2026-12-15 17点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439686112,
+          "hash_id": "DrwnvzGZrkm7PNaX",
+          "title": "【2026-12-15 19点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439686112,
+          "hash_id": "yVY8WwG621BWLOz9",
+          "title": "【2026-12-15 21点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439686112,
+          "hash_id": "brN0MmR403ZWpyxA",
+          "title": "【2026-12-15 23点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:52"
+        }
+      ]
+    },
+    "a4Jj7lxJqG47Dk01": {
+      "date": "2026-12-21",
+      "list": [
+        {
+          "show_id": 439922163,
+          "hash_id": "a4Jj7lxJqG47Dk01",
+          "title": "【2026-12-21 17点场】立直解说卡卡：B桌格斗地球野兽火山",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:59:59"
+        },
+        {
+          "show_id": 439922163,
+          "hash_id": "jNBdvnRr9eZvE2yw",
+          "title": "【2026-12-21 19点场】立直解说卡卡：B桌格斗地球野兽火山",
+          "nickname": "立直解说卡卡",
+          "video_duration": "02:00:04"
+        },
+        {
+          "show_id": 439922163,
+          "hash_id": "2V0JMV1Vzo47RY5k",
+          "title": "【2026-12-21 21点场】立直解说卡卡：B桌格斗地球野兽火山",
+          "nickname": "立直解说卡卡",
+          "video_duration": "01:02:45"
+        }
+      ]
+    },
+    "Yo4evyGxXY2M8L62": {
+      "date": "2026-12-18",
+      "list": [
+        {
+          "show_id": 439802359,
+          "hash_id": "Yo4evyGxXY2M8L62",
+          "title": "【2026-12-18 17点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439802359,
+          "hash_id": "EO0XvNx30qaMDrBd",
+          "title": "【2026-12-18 19点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+          "nickname": "优衣先辈",
+          "video_duration": "02:00:08"
+        },
+        {
+          "show_id": 439802359,
+          "hash_id": "6Aw87OgOAzD7YGkg",
+          "title": "【2026-12-18 21点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+          "nickname": "优衣先辈",
+          "video_duration": "28:30"
+        }
+      ]
+    }
+  },
+  "search": {
+    "OVAOb3zyrdQk": [
+      {
+        "hashId": "LDBbMAAN4VBMyJRP",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-22 17点场】立直解说卡卡：B桌格斗野兽海盗涉谷",
+        "uploadDate": "2026-12-22",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "a4Jj7lxJqG47Dk01",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-21 17点场】立直解说卡卡：B桌格斗地球野兽火山",
+        "uploadDate": "2026-12-21",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "aRbBv3wA0kbv6PYV",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-22 19点场】立直解说卡卡：B桌格斗野兽海盗涉谷",
+        "uploadDate": "2026-12-22",
+        "durationData": 7204.159
+      },
+      {
+        "hashId": "n8GzMX1mOebW6qyP",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-19 18点场】立直解说卡卡：最高位战女流名人战决赛",
+        "uploadDate": "2026-12-21",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "jNBdvnRr9eZvE2yw",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-21 19点场】立直解说卡卡：B桌格斗地球野兽火山",
+        "uploadDate": "2026-12-21",
+        "durationData": 7204.159
+      },
+      {
+        "hashId": "a2JEMJAbR8D7Nxml",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-19 16点场】立直解说卡卡：最高位战女流名人战决赛",
+        "uploadDate": "2026-12-21",
+        "durationData": 3388.355
+      },
+      {
+        "hashId": "2V0JMV1Vzo47RY5k",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-21 21点场】立直解说卡卡：B桌格斗地球野兽火山",
+        "uploadDate": "2026-12-22",
+        "durationData": 3765.755
+      },
+      {
+        "hashId": "yVmjvBAb3eQWqkNb",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-19 20点场】立直解说卡卡：最高位战女流名人战决赛",
+        "uploadDate": "2026-12-21",
+        "durationData": 3315.655
+      },
+      {
+        "hashId": "2Bj8vGAp5jqMObnd",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-22 21点场】立直解说卡卡:B桌格斗野兽海盗涉谷",
+        "uploadDate": "2026-12-23",
+        "durationData": 6474.688
+      },
+      {
+        "hashId": "Aox276q2Va2vVz8Z",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-18 19点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+        "uploadDate": "2026-12-18",
+        "durationData": 7204.159
+      },
+      {
+        "hashId": "DO84vrGKDO97edGr",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-19 14点场】立直解说卡卡：最高位战女流名人战决赛",
+        "uploadDate": "2026-12-21",
+        "durationData": 7204.159
+      },
+      {
+        "hashId": "X3JzMaxOrZ17PQro",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-18 17点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+        "uploadDate": "2026-12-18",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "ZB5Kv9OeAPqMa93x",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-17 17点场】立直解说卡卡:A桌樱花野兽海盗涉谷",
+        "uploadDate": "2026-12-17",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "8pa9v5zP82a7VrqA",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-19 12点场】立直解说卡卡：最高位战女流名人战决赛",
+        "uploadDate": "2026-12-21",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "2V0JMV1Vp557RY5k",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-18 21点场】立直解说卡卡：B桌雷电火山海盗涉谷",
+        "uploadDate": "2026-12-19",
+        "durationData": 6537.922
+      },
+      {
+        "hashId": "85BAvqGKDYeMG4Lm",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-17 19点场】立直解说卡卡:A桌樱花野兽海盗涉谷",
+        "uploadDate": "2026-12-17",
+        "durationData": 7112.405
+      },
+      {
+        "hashId": "yVY8WwG621BWLOz9",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-15 21点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+        "uploadDate": "2026-12-16",
+        "durationData": 7204.159
+      },
+      {
+        "hashId": "DrwnvzGZrkm7PNaX",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-15 19点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+        "uploadDate": "2026-12-15",
+        "durationData": 7204.155
+      },
+      {
+        "hashId": "2V0JMV1V5rD7RY5k",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-14 17点场】立直解说卡卡：B桌赤坂地球海盗AB",
+        "uploadDate": "2026-12-14",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "85BAvqGKg3yMG4Lm",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-15 17点场】立直解说卡卡：B桌赤坂樱花雷电AB",
+        "uploadDate": "2026-12-15",
+        "durationData": 7204.154
+      },
+      {
+        "hashId": "a4Jj7lxJEx57Dk01",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-14 21点场】立直解说卡卡：B桌赤坂地球海盗AB",
+        "uploadDate": "2026-12-14",
+        "durationData": 5529.338
+      },
+      {
+        "hashId": "Qyz171rZq85MBJj9",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-11 17点场】立直解说卡卡：B桌樱花凤凰海盗火山",
+        "uploadDate": "2026-12-11",
+        "durationData": 7199.988
+      },
+      {
+        "hashId": "0Q8mMYx9X2L749Ad",
+        "upId": "OVAOb3zyrdQk",
+        "owner": "立直解说卡卡",
+        "roomId": 202437,
+        "isShort": 0,
+        "title": "【2026-12-11 21点场】立直解说卡卡：B桌樱花凤凰海盗火山",
+        "uploadDate": "2026-12-12",
+        "durationData": 5866.322
+      }
+    ],
+    "1q72ep2bB6A9": [
+      {
+        "hashId": "Bjq4MeKlDPQv5Ea8",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-22 19点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+        "uploadDate": "2026-12-22",
+        "durationData": 7208.325
+      },
+      {
+        "hashId": "DO84vrGKD197edGr",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-21 17点场】优衣先辈:女流名人的直播间！今天看黑桌",
+        "uploadDate": "2026-12-21",
+        "durationData": 7208.304
+      },
+      {
+        "hashId": "Qyz171rDw1JMBJj9",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-22 17点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+        "uploadDate": "2026-12-22",
+        "durationData": 7208.304
+      },
+      {
+        "hashId": "4xq3WDAp4xNvLGNz",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-21 19点场】优衣先辈:女流名人的直播间！今天看黑桌",
+        "uploadDate": "2026-12-22",
+        "durationData": 6943.92
+      },
+      {
+        "hashId": "jNBdvnR8pYJvE2yw",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-22 21点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌",
+        "uploadDate": "2026-12-22",
+        "durationData": 1242.505
+      },
+      {
+        "hashId": "6Aw87OgOAzD7YGkg",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-18 21点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+        "uploadDate": "2026-12-18",
+        "durationData": 1710.085
+      },
+      {
+        "hashId": "XqeO74aA1XnMxywG",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-17 17点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+        "uploadDate": "2026-12-17",
+        "durationData": 7208.304
+      },
+      {
+        "hashId": "Yo4evyGxXY2M8L62",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-18 17点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+        "uploadDate": "2026-12-18",
+        "durationData": 7208.304
+      },
+      {
+        "hashId": "EO0XvNx30qaMDrBd",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-18 19点场】优衣先辈:M.League白桌~本周主播能正分吗？",
+        "uploadDate": "2026-12-18",
+        "durationData": 7208.325
+      },
+      {
+        "hashId": "DrwnvzGZ10n7PNaX",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-17 19点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+        "uploadDate": "2026-12-18",
+        "durationData": 7208.325
+      },
+      {
+        "hashId": "0Q8mMYx9me5749Ad",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-15 17点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+        "uploadDate": "2026-12-15",
+        "durationData": 7208.304
+      },
+      {
+        "hashId": "kDe0W2km80RvA4Bz",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-16 17点场】优衣先辈:复盘昨天ML白桌",
+        "uploadDate": "2026-12-17",
+        "durationData": 7208.325
+      },
+      {
+        "hashId": "Qyz171rZNpBMBJj9",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-15 19点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+        "uploadDate": "2026-12-15",
+        "durationData": 7208.325
+      },
+      {
+        "hashId": "yVY8WwG6R0PWLOz9",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-17 21点场】优衣先辈:M.League黑桌~钻粉双倍已开",
+        "uploadDate": "2026-12-17",
+        "durationData": 53.019
+      },
+      {
+        "hashId": "0zZVvP19Lzm7O4E2",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-16 19点场】优衣先辈:复盘昨天ML白桌",
+        "uploadDate": "2026-12-17",
+        "durationData": 3978.757
+      },
+      {
+        "hashId": "a4Jj7lxJKmj7Dk01",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-14 17点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开",
+        "uploadDate": "2026-12-14",
+        "durationData": 7209.237
+      },
+      {
+        "hashId": "r90XWgRq4PbMgk25",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-11 21点场】优衣先辈:M.League白桌~今天圣人能吃1吗？",
+        "uploadDate": "2026-12-11",
+        "durationData": 5253.405
+      },
+      {
+        "hashId": "yVY8WwG6VdLWLOz9",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-14 19点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开",
+        "uploadDate": "2026-12-14",
+        "durationData": 7208.325
+      },
+      {
+        "hashId": "NbwE7ZxJ4ykWn5Zz",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-15 21点场】优衣先辈:ML黑桌~那位大人今天能吃一吗",
+        "uploadDate": "2026-12-15",
+        "durationData": 3243.871
+      },
+      {
+        "hashId": "1LDR7Q1JXwm7Jzx8",
+        "upId": "1q72ep2bB6A9",
+        "owner": "优衣先辈",
+        "roomId": 12659282,
+        "isShort": 0,
+        "title": "【2026-12-11 19点场】优衣先辈:M.League白桌~今天圣人能吃1吗？",
+        "uploadDate": "2026-12-11",
+        "durationData": 7208.325
+      }
+    ],
+    "Y578OaVrQAEM": []
+  },
+  "pages": {
+    "2Bj8vGAp5jqMObnd": {
+      "show_id": 439960169,
+      "start_time": 1797947888,
+      "video_duration": 6474.688,
+      "create_time": 1798004732,
+      "hash_id": "2Bj8vGAp5jqMObnd",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612334096",
+      "title": "【2026-12-22 21点场】立直解说卡卡:B桌格斗野兽海盗涉谷"
+    },
+    "LDBbMAAN4VBMyJRP": {
+      "show_id": 439960169,
+      "start_time": 1797933481,
+      "video_duration": 7199.988,
+      "create_time": 1797942315,
+      "hash_id": "LDBbMAAN4VBMyJRP",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612326144",
+      "title": "【2026-12-22 17点场】立直解说卡卡：B桌格斗野兽海盗涉谷"
+    },
+    "aRbBv3wA0kbv6PYV": {
+      "show_id": 439960169,
+      "start_time": 1797940684,
+      "video_duration": 7204.159,
+      "create_time": 1797949969,
+      "hash_id": "aRbBv3wA0kbv6PYV",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612329998",
+      "title": "【2026-12-22 19点场】立直解说卡卡：B桌格斗野兽海盗涉谷"
+    },
+    "2V0JMV1Vzo47RY5k": {
+      "show_id": 439922163,
+      "start_time": 1797861402,
+      "video_duration": 3765.755,
+      "create_time": 1797870063,
+      "hash_id": "2V0JMV1Vzo47RY5k",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612297021",
+      "title": "【2026-12-21 21点场】立直解说卡卡：B桌格斗地球野兽火山"
+    },
+    "a4Jj7lxJqG47Dk01": {
+      "show_id": 439922163,
+      "start_time": 1797846996,
+      "video_duration": 7199.988,
+      "create_time": 1797859562,
+      "hash_id": "a4Jj7lxJqG47Dk01",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612290615",
+      "title": "【2026-12-21 17点场】立直解说卡卡：B桌格斗地球野兽火山"
+    },
+    "jNBdvnRr9eZvE2yw": {
+      "show_id": 439922163,
+      "start_time": 1797854198,
+      "video_duration": 7204.159,
+      "create_time": 1797863204,
+      "hash_id": "jNBdvnRr9eZvE2yw",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612294490",
+      "title": "【2026-12-21 19点场】立直解说卡卡：B桌格斗地球野兽火山"
+    },
+    "2V0JMV1Vp557RY5k": {
+      "show_id": 439802470,
+      "start_time": 1797602235,
+      "video_duration": 6537.922,
+      "create_time": 1797610127,
+      "hash_id": "2V0JMV1Vp557RY5k",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612187148",
+      "title": "【2026-12-18 21点场】立直解说卡卡：B桌雷电火山海盗涉谷"
+    },
+    "6Aw87OgOAzD7YGkg": {
+      "show_id": 439802359,
+      "start_time": 1797601809,
+      "video_duration": 1710.085,
+      "create_time": 1797606937,
+      "hash_id": "6Aw87OgOAzD7YGkg",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612183919",
+      "title": "【2026-12-18 21点场】优衣先辈:M.League白桌~本周主播能正分吗？"
+    },
+    "Aox276q2Va2vVz8Z": {
+      "show_id": 439802470,
+      "start_time": 1797595031,
+      "video_duration": 7204.159,
+      "create_time": 1797606915,
+      "hash_id": "Aox276q2Va2vVz8Z",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612182957",
+      "title": "【2026-12-18 19点场】立直解说卡卡：B桌雷电火山海盗涉谷"
+    },
+    "EO0XvNx30qaMDrBd": {
+      "show_id": 439802359,
+      "start_time": 1797594601,
+      "video_duration": 7208.325,
+      "create_time": 1797608234,
+      "hash_id": "EO0XvNx30qaMDrBd",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612182718",
+      "title": "【2026-12-18 19点场】优衣先辈:M.League白桌~本周主播能正分吗？"
+    },
+    "X3JzMaxOrZ17PQro": {
+      "show_id": 439802470,
+      "start_time": 1797587829,
+      "video_duration": 7199.988,
+      "create_time": 1797600574,
+      "hash_id": "X3JzMaxOrZ17PQro",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612179113",
+      "title": "【2026-12-18 17点场】立直解说卡卡：B桌雷电火山海盗涉谷"
+    },
+    "Yo4evyGxXY2M8L62": {
+      "show_id": 439802359,
+      "start_time": 1797587394,
+      "video_duration": 7208.304,
+      "create_time": 1797606831,
+      "hash_id": "Yo4evyGxXY2M8L62",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612178930",
+      "title": "【2026-12-18 17点场】优衣先辈:M.League白桌~本周主播能正分吗？"
+    },
+    "85BAvqGKDYeMG4Lm": {
+      "show_id": 439764000,
+      "start_time": 1797508702,
+      "video_duration": 7112.405,
+      "create_time": 1797519321,
+      "hash_id": "85BAvqGKDYeMG4Lm",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612146584",
+      "title": "【2026-12-17 19点场】立直解说卡卡:A桌樱花野兽海盗涉谷"
+    },
+    "DrwnvzGZ10n7PNaX": {
+      "show_id": 439763899,
+      "start_time": 1797508196,
+      "video_duration": 7208.325,
+      "create_time": 1797523514,
+      "hash_id": "DrwnvzGZ10n7PNaX",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612146191",
+      "title": "【2026-12-17 19点场】优衣先辈:M.League黑桌~钻粉双倍已开"
+    },
+    "XqeO74aA1XnMxywG": {
+      "show_id": 439763899,
+      "start_time": 1797500989,
+      "video_duration": 7208.304,
+      "create_time": 1797515625,
+      "hash_id": "XqeO74aA1XnMxywG",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612142239",
+      "title": "【2026-12-17 17点场】优衣先辈:M.League黑桌~钻粉双倍已开"
+    },
+    "ZB5Kv9OeAPqMa93x": {
+      "show_id": 439764000,
+      "start_time": 1797501499,
+      "video_duration": 7199.988,
+      "create_time": 1797519405,
+      "hash_id": "ZB5Kv9OeAPqMa93x",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612142517",
+      "title": "【2026-12-17 17点场】立直解说卡卡:A桌樱花野兽海盗涉谷"
+    },
+    "yVY8WwG6R0PWLOz9": {
+      "show_id": 439763899,
+      "start_time": 1797515404,
+      "video_duration": 53.019,
+      "create_time": 1797522843,
+      "hash_id": "yVY8WwG6R0PWLOz9",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612146341",
+      "title": "【2026-12-17 21点场】优衣先辈:M.League黑桌~钻粉双倍已开"
+    },
+    "0Q8mMYx9X2L749Ad": {
+      "show_id": 439522790,
+      "start_time": 1796997588,
+      "video_duration": 5866.322,
+      "create_time": 1797005596,
+      "hash_id": "0Q8mMYx9X2L749Ad",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "611924532",
+      "title": "【2026-12-11 21点场】立直解说卡卡：B桌樱花凤凰海盗火山"
+    },
+    "1LDR7Q1JXwm7Jzx8": {
+      "show_id": 439522709,
+      "start_time": 1796990015,
+      "video_duration": 7208.325,
+      "create_time": 1796998379,
+      "hash_id": "1LDR7Q1JXwm7Jzx8",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "611920366",
+      "title": "【2026-12-11 19点场】优衣先辈:M.League白桌~今天圣人能吃1吗？"
+    },
+    "Qyz171rZq85MBJj9": {
+      "show_id": 439522790,
+      "start_time": 1796983182,
+      "video_duration": 7199.988,
+      "create_time": 1796995339,
+      "hash_id": "Qyz171rZq85MBJj9",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "611916355",
+      "title": "【2026-12-11 17点场】立直解说卡卡：B桌樱花凤凰海盗火山"
+    },
+    "jwzOvpRGbDqMZVRm": {
+      "show_id": 439522709,
+      "start_time": 1796982809,
+      "video_duration": 7208.304,
+      "create_time": 1796992053,
+      "hash_id": "jwzOvpRGbDqMZVRm",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "611916197",
+      "title": "【2026-12-11 17点场】优衣先辈:M.League白桌~今天圣人能吃1吗？"
+    },
+    "r90XWgRq4PbMgk25": {
+      "show_id": 439522709,
+      "start_time": 1796997223,
+      "video_duration": 5253.405,
+      "create_time": 1797004755,
+      "hash_id": "r90XWgRq4PbMgk25",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "611923918",
+      "title": "【2026-12-11 21点场】优衣先辈:M.League白桌~今天圣人能吃1吗？"
+    },
+    "0Q8mMYx9me5749Ad": {
+      "show_id": 439686052,
+      "start_time": 1797328453,
+      "video_duration": 7208.304,
+      "create_time": 1797338558,
+      "hash_id": "0Q8mMYx9me5749Ad",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612069245",
+      "title": "【2026-12-15 17点场】优衣先辈:ML黑桌~那位大人今天能吃一吗"
+    },
+    "0zZVvP19Lzm7O4E2": {
+      "show_id": 439706654,
+      "start_time": 1797419044,
+      "video_duration": 3978.757,
+      "create_time": 1797501699,
+      "hash_id": "0zZVvP19Lzm7O4E2",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612106541",
+      "title": "【2026-12-16 19点场】优衣先辈:复盘昨天ML白桌"
+    },
+    "2V0JMV1V5rD7RY5k": {
+      "show_id": 439647406,
+      "start_time": 1797242287,
+      "video_duration": 7199.988,
+      "create_time": 1797257972,
+      "hash_id": "2V0JMV1V5rD7RY5k",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612033571",
+      "title": "【2026-12-14 17点场】立直解说卡卡：B桌赤坂地球海盗AB"
+    },
+    "4xq3WDAp4xNvLGNz": {
+      "show_id": 439922113,
+      "start_time": 1797853993,
+      "video_duration": 6943.92,
+      "create_time": 1797870132,
+      "hash_id": "4xq3WDAp4xNvLGNz",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612294328",
+      "title": "【2026-12-21 19点场】优衣先辈:女流名人的直播间！今天看黑桌"
+    },
+    "85BAvqGKg3yMG4Lm": {
+      "show_id": 439686112,
+      "start_time": 1797328698,
+      "video_duration": 7204.154,
+      "create_time": 1797341445,
+      "hash_id": "85BAvqGKg3yMG4Lm",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612069359",
+      "title": "【2026-12-15 17点场】立直解说卡卡：B桌赤坂樱花雷电AB"
+    },
+    "8pa9v5zP82a7VrqA": {
+      "show_id": 439824829,
+      "start_time": 1797653144,
+      "video_duration": 7199.988,
+      "create_time": 1797861447,
+      "hash_id": "8pa9v5zP82a7VrqA",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612207844",
+      "title": "【2026-12-19 12点场】立直解说卡卡：最高位战女流名人战决赛"
+    },
+    "Bjq4MeKlDPQv5Ea8": {
+      "show_id": 439960060,
+      "start_time": 1797940391,
+      "video_duration": 7208.325,
+      "create_time": 1797950136,
+      "hash_id": "Bjq4MeKlDPQv5Ea8",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612329786",
+      "title": "【2026-12-22 19点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌"
+    },
+    "DO84vrGKD197edGr": {
+      "show_id": 439922113,
+      "start_time": 1797846786,
+      "video_duration": 7208.304,
+      "create_time": 1797861089,
+      "hash_id": "DO84vrGKD197edGr",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612290536",
+      "title": "【2026-12-21 17点场】优衣先辈:女流名人的直播间！今天看黑桌"
+    },
+    "DO84vrGKDO97edGr": {
+      "show_id": 439824829,
+      "start_time": 1797660346,
+      "video_duration": 7204.159,
+      "create_time": 1797861721,
+      "hash_id": "DO84vrGKDO97edGr",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612211206",
+      "title": "【2026-12-19 14点场】立直解说卡卡：最高位战女流名人战决赛"
+    },
+    "DrwnvzGZrkm7PNaX": {
+      "show_id": 439686112,
+      "start_time": 1797335902,
+      "video_duration": 7204.155,
+      "create_time": 1797349528,
+      "hash_id": "DrwnvzGZrkm7PNaX",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612073623",
+      "title": "【2026-12-15 19点场】立直解说卡卡：B桌赤坂樱花雷电AB"
+    },
+    "NbwE7ZxJ4ykWn5Zz": {
+      "show_id": 439686052,
+      "start_time": 1797342868,
+      "video_duration": 3243.871,
+      "create_time": 1797348114,
+      "hash_id": "NbwE7ZxJ4ykWn5Zz",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612075722",
+      "title": "【2026-12-15 21点场】优衣先辈:ML黑桌~那位大人今天能吃一吗"
+    },
+    "Qyz171rDw1JMBJj9": {
+      "show_id": 439960060,
+      "start_time": 1797933185,
+      "video_duration": 7208.304,
+      "create_time": 1797950061,
+      "hash_id": "Qyz171rDw1JMBJj9",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612325965",
+      "title": "【2026-12-22 17点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌"
+    },
+    "Qyz171rZNpBMBJj9": {
+      "show_id": 439686052,
+      "start_time": 1797335660,
+      "video_duration": 7208.325,
+      "create_time": 1797348949,
+      "hash_id": "Qyz171rZNpBMBJj9",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612073451",
+      "title": "【2026-12-15 19点场】优衣先辈:ML黑桌~那位大人今天能吃一吗"
+    },
+    "a2JEMJAbR8D7Nxml": {
+      "show_id": 439824829,
+      "start_time": 1797667550,
+      "video_duration": 3388.355,
+      "create_time": 1797861845,
+      "hash_id": "a2JEMJAbR8D7Nxml",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612212900",
+      "title": "【2026-12-19 16点场】立直解说卡卡：最高位战女流名人战决赛"
+    },
+    "a4Jj7lxJEx57Dk01": {
+      "show_id": 439647406,
+      "start_time": 1797256693,
+      "video_duration": 5529.338,
+      "create_time": 1797263256,
+      "hash_id": "a4Jj7lxJEx57Dk01",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612041237",
+      "title": "【2026-12-14 21点场】立直解说卡卡：B桌赤坂地球海盗AB"
+    },
+    "a4Jj7lxJKmj7Dk01": {
+      "show_id": 439647329,
+      "start_time": 1797241915,
+      "video_duration": 7209.237,
+      "create_time": 1797250320,
+      "hash_id": "a4Jj7lxJKmj7Dk01",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612033501",
+      "title": "【2026-12-14 17点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开"
+    },
+    "jNBdvnR8pYJvE2yw": {
+      "show_id": 439960060,
+      "start_time": 1797947599,
+      "video_duration": 1242.505,
+      "create_time": 1797950139,
+      "hash_id": "jNBdvnR8pYJvE2yw",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612330786",
+      "title": "【2026-12-22 21点场】优衣先辈:和蜜瓜小姐姐连麦！今天看黑桌"
+    },
+    "kDe0W2km80RvA4Bz": {
+      "show_id": 439706654,
+      "start_time": 1797411836,
+      "video_duration": 7208.325,
+      "create_time": 1797501773,
+      "hash_id": "kDe0W2km80RvA4Bz",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612104563",
+      "title": "【2026-12-16 17点场】优衣先辈:复盘昨天ML白桌"
+    },
+    "n8GzMX1mOebW6qyP": {
+      "show_id": 439842523,
+      "start_time": 1797674516,
+      "video_duration": 7199.988,
+      "create_time": 1797861481,
+      "hash_id": "n8GzMX1mOebW6qyP",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612217709",
+      "title": "【2026-12-19 18点场】立直解说卡卡：最高位战女流名人战决赛"
+    },
+    "yVY8WwG621BWLOz9": {
+      "show_id": 439686112,
+      "start_time": 1797343106,
+      "video_duration": 7204.159,
+      "create_time": 1797361262,
+      "hash_id": "yVY8WwG621BWLOz9",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612078343",
+      "title": "【2026-12-15 21点场】立直解说卡卡：B桌赤坂樱花雷电AB"
+    },
+    "yVY8WwG6VdLWLOz9": {
+      "show_id": 439647329,
+      "start_time": 1797249325,
+      "video_duration": 7208.325,
+      "create_time": 1797261620,
+      "hash_id": "yVY8WwG6VdLWLOz9",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612037441",
+      "title": "【2026-12-14 19点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开"
+    },
+    "yVmjvBAb3eQWqkNb": {
+      "show_id": 439842523,
+      "start_time": 1797681718,
+      "video_duration": 3315.655,
+      "create_time": 1797861360,
+      "hash_id": "yVmjvBAb3eQWqkNb",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612219511",
+      "title": "【2026-12-19 20点场】立直解说卡卡：最高位战女流名人战决赛"
+    },
+    "0Q8mMYx9XZJ749Ad": {
+      "show_id": 439522790,
+      "start_time": 1796990384,
+      "video_duration": 7204.159,
+      "create_time": 1797003062,
+      "hash_id": "0Q8mMYx9XZJ749Ad",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "611920626",
+      "title": "【2026-12-11 19点场】立直解说卡卡：B桌樱花凤凰海盗火山"
+    },
+    "aRbBv3wPBxYv6PYV": {
+      "show_id": 439647329,
+      "start_time": 1797256533,
+      "video_duration": 6885.317,
+      "create_time": 1797267717,
+      "hash_id": "aRbBv3wPBxYv6PYV",
+      "up_id": "1q72ep2bB6A9",
+      "room_id": 12659282,
+      "author": "优衣先辈",
+      "is_short": 0,
+      "is_replay": "612041920",
+      "title": "【2026-12-14 21点场】优衣先辈:ML黑桌~钻粉宠粉&amp;amp;双倍已开"
+    },
+    "brN0MmR403ZWpyxA": {
+      "show_id": 439686112,
+      "start_time": 1797350310,
+      "video_duration": 112.339,
+      "create_time": 1797355142,
+      "hash_id": "brN0MmR403ZWpyxA",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612078574",
+      "title": "【2026-12-15 23点场】立直解说卡卡：B桌赤坂樱花雷电AB"
+    },
+    "kDe0W2kmYgPvA4Bz": {
+      "show_id": 439647406,
+      "start_time": 1797249489,
+      "video_duration": 7204.159,
+      "create_time": 1797263132,
+      "hash_id": "kDe0W2kmYgPvA4Bz",
+      "up_id": "OVAOb3zyrdQk",
+      "room_id": 202437,
+      "author": "立直解说卡卡",
+      "is_short": 0,
+      "is_replay": "612037543",
+      "title": "【2026-12-14 19点场】立直解说卡卡：B桌赤坂地球海盗AB"
+    }
+  },
+  "baseline": {
+    "captured_at": "2026-12-24T09:51:13.777070+00:00",
+    "resources": [
+      {
+        "id": "0Q8mMYx9X2L749Ad",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/0Q8mMYx9X2L749Ad",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0052_01B",
+          "L001_S025_0052_02B"
+        ]
+      },
+      {
+        "id": "0Q8mMYx9XZJ749Ad",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/0Q8mMYx9XZJ749Ad",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0052_01B",
+          "L001_S025_0052_02B"
+        ]
+      },
+      {
+        "id": "1LDR7Q1JXwm7Jzx8",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/1LDR7Q1JXwm7Jzx8",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0052_01A",
+          "L001_S025_0052_02A"
+        ]
+      },
+      {
+        "id": "2Bj8vGAp5jqMObnd",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/2Bj8vGAp5jqMObnd",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0058_01B",
+          "L001_S025_0058_02B"
+        ]
+      },
+      {
+        "id": "2V0JMV1Vp557RY5k",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/2V0JMV1Vp557RY5k",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0056_01B",
+          "L001_S025_0056_02B"
+        ]
+      },
+      {
+        "id": "2V0JMV1Vzo47RY5k",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/2V0JMV1Vzo47RY5k",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0057_01B",
+          "L001_S025_0057_02B"
+        ]
+      },
+      {
+        "id": "6Aw87OgOAzD7YGkg",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/6Aw87OgOAzD7YGkg",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0056_01A",
+          "L001_S025_0056_02A"
+        ]
+      },
+      {
+        "id": "85BAvqGKDYeMG4Lm",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/85BAvqGKDYeMG4Lm",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0055_01A",
+          "L001_S025_0055_02A"
+        ]
+      },
+      {
+        "id": "Aox276q2Va2vVz8Z",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/Aox276q2Va2vVz8Z",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0056_01B",
+          "L001_S025_0056_02B"
+        ]
+      },
+      {
+        "id": "DrwnvzGZ10n7PNaX",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/DrwnvzGZ10n7PNaX",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0055_01B",
+          "L001_S025_0055_02B"
+        ]
+      },
+      {
+        "id": "EO0XvNx30qaMDrBd",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/EO0XvNx30qaMDrBd",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0056_01A",
+          "L001_S025_0056_02A"
+        ]
+      },
+      {
+        "id": "LDBbMAAN4VBMyJRP",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/LDBbMAAN4VBMyJRP",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0058_01B",
+          "L001_S025_0058_02B"
+        ]
+      },
+      {
+        "id": "Qyz171rZq85MBJj9",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/Qyz171rZq85MBJj9",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0052_01B",
+          "L001_S025_0052_02B"
+        ]
+      },
+      {
+        "id": "X3JzMaxOrZ17PQro",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/X3JzMaxOrZ17PQro",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0056_01B",
+          "L001_S025_0056_02B"
+        ]
+      },
+      {
+        "id": "XqeO74aA1XnMxywG",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/XqeO74aA1XnMxywG",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0055_01B",
+          "L001_S025_0055_02B"
+        ]
+      },
+      {
+        "id": "Yo4evyGxXY2M8L62",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/Yo4evyGxXY2M8L62",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0056_01A",
+          "L001_S025_0056_02A"
+        ]
+      },
+      {
+        "id": "ZB5Kv9OeAPqMa93x",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/ZB5Kv9OeAPqMa93x",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0055_01A",
+          "L001_S025_0055_02A"
+        ]
+      },
+      {
+        "id": "a4Jj7lxJqG47Dk01",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/a4Jj7lxJqG47Dk01",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0057_01B",
+          "L001_S025_0057_02B"
+        ]
+      },
+      {
+        "id": "aRbBv3wA0kbv6PYV",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/aRbBv3wA0kbv6PYV",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0058_01B",
+          "L001_S025_0058_02B"
+        ]
+      },
+      {
+        "id": "jNBdvnRr9eZvE2yw",
+        "kind": "replay",
+        "author": "立直解说卡卡",
+        "url": "https://v.douyu.com/show/jNBdvnRr9eZvE2yw",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0057_01B",
+          "L001_S025_0057_02B"
+        ]
+      },
+      {
+        "id": "jwzOvpRGbDqMZVRm",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/jwzOvpRGbDqMZVRm",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0052_01A",
+          "L001_S025_0052_02A"
+        ]
+      },
+      {
+        "id": "r90XWgRq4PbMgk25",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/r90XWgRq4PbMgk25",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0052_01A",
+          "L001_S025_0052_02A"
+        ]
+      },
+      {
+        "id": "yVY8WwG6R0PWLOz9",
+        "kind": "replay",
+        "author": "优衣先辈",
+        "url": "https://v.douyu.com/show/yVY8WwG6R0PWLOz9",
+        "status": "table_metadata",
+        "granularity": "recording_part",
+        "page_status": "metadata_consistent",
+        "match_ids": [
+          "L001_S025_0055_01B",
+          "L001_S025_0055_02B"
+        ]
+      }
+    ]
+  }
+}

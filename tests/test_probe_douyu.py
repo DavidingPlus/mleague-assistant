@@ -17,6 +17,12 @@ from urllib.error import HTTPError
 from scripts.probe_douyu import Capture, CollectionTimeout, DouyuApplicationError, OFFICIAL, SEARCH, SEARCH_DELAY_SECONDS, associate, identity, match_rows, merge_replays, run, tls_context
 
 
+def watch_fixture(vid, title, sid=123):
+    content = {'hash_id': vid, 'title': title, 'author': 'Commentator', 'room_id': 12,
+               'up_id': 'author', 'show_id': sid, 'is_replay': '12'}
+    return '<script>window.$DATA={DATA:{content: ' + json.dumps(content) + '}}</script>'
+
+
 def official_fixture():
     games = []
     for day in (7, 8):
@@ -49,6 +55,35 @@ class DouyuProbeTest(unittest.TestCase):
                 with self.assertRaises(CollectionTimeout):
                     capture.get(OFFICIAL)
                 request.assert_not_called()
+
+    def test_budget_skipped_show_is_due_on_next_batch(self):
+        def reply(payload):
+            response = BytesIO(json.dumps(payload).encode())
+            response.status = 200
+            return response
+        with tempfile.TemporaryDirectory() as folder:
+            args = argparse.Namespace(date=date(2026, 12, 8), output=folder, offline=False, request_budget=3,
+                                      search_pages=0, request_interval_ms=1500)
+            room = {'room': {'nickname': 'Commentator', 'up_id': 'author'}}
+            entry = {'show_id': 42, 'time': '2026-12-07', 'title': 'ML白桌', 're_num': 2,
+                     'video_list': [{'hash_id': 'v1', 'author': 'Commentator'}]}
+            archive = {'data': {'list': [entry]}}
+            with patch('scripts.probe_douyu.urlopen', side_effect=list(map(reply, [official_fixture(), room, archive]))), \
+                    patch('scripts.probe_douyu.time.sleep') as sleep, redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 0)
+                self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.5] * 3)
+            args.state = Path(folder, 'replay-state.json')
+            args.previous = Path(folder, 'viewing.json')
+            self.assertNotIn('lookup_at', json.loads(args.state.read_text())['sessions']['12/42'])
+            args.request_budget = 4
+            rows = {'data': {'list': [{'hash_id': 'v2', 'nickname': 'Commentator', 'show_id': 42}]}}
+            with patch('scripts.probe_douyu.urlopen', side_effect=list(map(reply, [official_fixture(), room, archive, rows]))) as requests, \
+                    patch('scripts.probe_douyu.time.sleep'), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 0)
+                self.assertIn('getShowReplayList?', requests.call_args.args[0].full_url)
+            resumed = json.loads(args.state.read_text())
+            self.assertIn('v2', resumed['videos'])
+            self.assertNotIn('attempt_at', resumed['videos']['v2'])
 
     def setUp(self):
         config = patch('scripts.probe_douyu.COMMENTATORS', [{'name': 'Commentator', 'room_id': '12'}])
@@ -124,14 +159,14 @@ class DouyuProbeTest(unittest.TestCase):
             if url == OFFICIAL:
                 return source
             if '/betard/' in url:
-                return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'nickname': 'Commentator',
+                return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'nickname': 'Commentator', 'up_id': 'author',
                                  'show_status': 1, 'videoLoop': 0}}
             if '/searchVideo?' in url:
                 return {'data': {'relateVideo': [{'hashId': 'part1', 'roomId': 12,
                                                 'owner': 'Commentator', 'title': title}]}}
             if '/show/' in url:
-                return '<title>' + title + '</title>'
-            return {'data': {}}
+                return watch_fixture(url.rsplit('/', 1)[-1], title)
+            return {'data': {'list': [], 'relateVideo': []}}
 
         with tempfile.TemporaryDirectory() as directory:
             args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
@@ -164,9 +199,9 @@ class DouyuProbeTest(unittest.TestCase):
             if url == OFFICIAL:
                 return source
             if '/betard/' in url:
-                return {'room': {'room_name': 'M联赛 A桌', 'nickname': 'Commentator',
+                return {'room': {'room_name': 'M联赛 A桌', 'nickname': 'Commentator', 'up_id': 'author',
                                  'show_status': 1, 'videoLoop': 0}}
-            return {'data': {}}
+            return {'data': {'list': [], 'relateVideo': []}}
 
         for timestamp in ('2026-12-07T15:05:00Z', '2026-12-07T15:05:00+00:00',
                           '2026-12-08T00:05:00+09:00'):
@@ -198,7 +233,7 @@ class DouyuProbeTest(unittest.TestCase):
             if '/betard/' in url:
                 return {'room': {'nickname': 'Commentator', 'up_id': 'author', 'show_status': 0}}
             if '/searchVideo?' in url:
-                return {'data': {}}
+                return {'data': {'list': [], 'relateVideo': []}}
             if '/authorShowVideoList?' in url:
                 page = int(url.split('page=')[1].split('&')[0])
                 pages.append(page)
@@ -207,7 +242,7 @@ class DouyuProbeTest(unittest.TestCase):
                     {'hash_id': key, 'author': 'Commentator', 'title': titles[key]}]}]}}
             if '/show/' in url:
                 checked.append(url.rsplit('/', 1)[1])
-                return '<title>' + titles[url.rsplit('/', 1)[1]] + '</title>'
+                return watch_fixture(checked[-1], titles[checked[-1]], 1 if checked[-1] == 'early' else 2)
             raise AssertionError(url)
         def init(capture, directory, offline=False):
             capture.directory, capture.offline = directory, offline
@@ -345,6 +380,49 @@ class DouyuProbeTest(unittest.TestCase):
                 self.assertEqual(len(sample['matches']), 8)
                 self.assertEqual(sample['resources'], [])
 
+    def test_blocked_show_list_stops_search_and_watch_pages_without_retries(self):
+        def response(value):
+            body = BytesIO(json.dumps(value).encode())
+            body.status = 200
+            return body
+
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False, retries=2)
+            replies = [response(official_fixture()), response({'room': {'nickname': 'Commentator', 'up_id': 'up'}}),
+                       response({'data': {'list': [{'show_id': 42, 'time': '2026-12-07', 're_num': 2,
+                                'title': 'ML白桌', 'video_list': [{'hash_id': 'a', 'author': 'Commentator'}]}]}}),
+                       response({'error': 8, 'msg': 'SECRET_ERROR'})]
+            with patch('scripts.probe_douyu.urlopen', side_effect=replies) as network, \
+                    patch('scripts.probe_douyu.time.sleep'), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 1)
+            self.assertEqual(network.call_count, 4)
+            result = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(result['discovery'], {'status': 'blocked', 'skipped_searches': 1})
+            self.assertEqual(result['metrics']['watch_checks'], 0)
+            self.assertNotIn('SECRET_ERROR', json.dumps(result))
+
+    def test_one_retry_after_timeout_is_counted_and_respects_budget(self):
+        def response(value):
+            body = BytesIO(json.dumps(value).encode())
+            body.status = 200
+            return body
+
+        with tempfile.TemporaryDirectory() as directory:
+            args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False,
+                                      retries=1, timeout=6, request_budget=4)
+            replies = [response(official_fixture()), TimeoutError(),
+                       response({'room': {'nickname': 'Commentator', 'up_id': 'up'}}),
+                       response({'data': {'list': []}})]
+            with patch('scripts.probe_douyu.urlopen', side_effect=replies) as network, \
+                    patch('scripts.probe_douyu.time.sleep'), redirect_stdout(StringIO()):
+                self.assertEqual(run(args), 0)
+            self.assertEqual(network.call_count, 4)
+            self.assertEqual(network.call_args.kwargs['timeout'], 6)
+            report = json.loads((Path(directory) / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(report['metrics']['request_count'], 4)
+            self.assertEqual(report['discovery']['status'], 'budget')
+            self.assertEqual(report['collection']['warning_count'], 1)
+
     def test_collection_success_is_independent_of_coverage_and_supplementary_warnings(self):
         title = '2026-12-7 B桌 Team10 Team11 Team12 Team13'
         cases = [
@@ -352,7 +430,7 @@ class DouyuProbeTest(unittest.TestCase):
             ('video search', 'searchVideo?', 0, 1),
             ('room metadata', '/betard/', 1, 1),
             ('author replays', '/authorShowVideoList?', 1, 1),
-            ('watch page', '/show/', 1, 1),
+            ('watch page', '/show/', 0, 1),
             ('search block', 'searchVideo?', 1, 9),
         ]
         for name, failed_path, exit_code, error_code in cases:
@@ -369,10 +447,10 @@ class DouyuProbeTest(unittest.TestCase):
                         return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'nickname': 'Commentator',
                                          'up_id': 'author', 'show_status': 0, 'videoLoop': 0}}
                     if '/show/' in url:
-                        return '<title>' + title + '</title>'
+                        return watch_fixture(url.rsplit('/', 1)[-1], title)
                     if '/authorShowVideoList?' in url:
                         return {'data': {'list': []}}
-                    return {'data': {}}
+                    return {'data': {'list': [], 'relateVideo': []}}
                 def init(capture, directory, offline=False):
                     capture.directory, capture.offline = directory, offline
                     capture.requests = [{'requested_at': '2026-12-08T02:00:00Z'}]
@@ -411,14 +489,14 @@ class DouyuProbeTest(unittest.TestCase):
                 return {'data': {'relateVideo': [{'hashId': 'abc123', 'roomId': 12, 'upId': 'author',
                     'owner': 'Commentator', 'title': title, 'uploadDate': '2026-12-08'}]}}
             if '/search' in url:
-                return {'data': {}}
+                return {'data': {'list': [], 'relateVideo': []}}
             if '/authorShowVideoList?' in url:
                 return {'data': {'list': []}}
             if '/betard/' in url:
                 return {'room': {'room_name': '2026-12-8 M联赛 A桌', 'nickname': 'Commentator',
                                  'up_id': 'author', 'show_status': 1, 'videoLoop': 0}}
             if '/show/' in url:
-                return '<title>' + title + '</title>'
+                return watch_fixture(url.rsplit('/', 1)[-1], title)
             raise AssertionError(url)
         with tempfile.TemporaryDirectory() as directory:
             args = argparse.Namespace(date=date(2026, 12, 8), output=directory, offline=False)
@@ -446,7 +524,7 @@ class DouyuProbeTest(unittest.TestCase):
 
             def stale_live(capture, url, as_json=True):
                 if '/betard/' in url:
-                    return {'room': {'room_name': '2026-12-7 M联赛 A桌', 'nickname': 'Commentator',
+                    return {'room': {'room_name': '2026-12-7 M联赛 A桌', 'nickname': 'Commentator', 'up_id': 'author',
                                      'show_status': 1, 'videoLoop': 0}}
                 return get(capture, url, as_json)
             with patch.object(Capture, '__init__', init), patch.object(Capture, 'get', stale_live), redirect_stdout(StringIO()):
@@ -478,7 +556,7 @@ class DouyuProbeTest(unittest.TestCase):
 
             def direct_replays(capture, url, as_json=True):
                 if '/searchVideo?' in url:
-                    return {'data': {}}
+                    return {'data': {'list': [], 'relateVideo': []}}
                 if '/authorShowVideoList?' in url:
                     return {'data': {'list': [{'video_list': [
                         {'hash_id': 'abc123', 'author': 'Commentator', 'title': title},
